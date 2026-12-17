@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Svi proizvodi · Supervet Plus</title>
+  <meta name="description" content="Prirodni proizvodi Supervet Plus za pse i mačke: nega i lepota, prirodna zaštita, higijena doma, poslastice i grooming pakovanja za salone." />
+
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#allGrid" data-i18n="skip">Preskoči na proizvode</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header__inner">
+      <button class="hamburger" id="hamburger" aria-label="Meni" data-i18n-aria="menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a class="brand" href="index.html" aria-label="Supervet Plus, početna">
+        <img class="brand__logo" src="assets/images/logo-transparent.webp" alt="Supervet Plus logo" width="141" height="56" fetchpriority="high" />
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Glavna navigacija">
+        <ul class="nav__list">
+          <li><a class="nav__link is-active" href="proizvodi.html" data-i18n="nav_products">Proizvodi</a></li>
+          <li><a class="nav__link" href="proizvodi.html#distribucija" data-i18n="nav_partnership">Poslovna saradnja</a></li>
+          <li><a class="nav__link" href="proizvodi.html#robna-marka" data-i18n="nav_private">Vaš brend</a></li>
+          <li><a class="nav__link" href="index.html#onama" data-i18n="nav_about">O nama</a></li>
+          <li><a class="nav__link" href="index.html#kontakt" data-i18n="nav_contact">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <div class="lang" role="group" aria-label="Jezik / Language">
+          <button class="lang__btn is-active" type="button" data-lang="sr">SR</button>
+          <span class="lang__sep" aria-hidden="true">|</span>
+          <button class="lang__btn" type="button" data-lang="en">EN</button>
+          <span class="lang__sep" aria-hidden="true">|</span>
+          <button class="lang__btn" type="button" data-lang="ru">RU</button>
+        </div>
+        <a class="sv-btn sv-btn--primary sv-btn--compact" href="tel:+381640362230" aria-label="Pozovite" data-i18n-aria="call_aria">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.24 1z" fill="currentColor"/></svg>
+          <span class="btn--call__label" data-i18n="call_btn">Pozovite</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
+
+  <main>
+    <!-- ============ NASLOV + FILTERI + GRID ============ -->
+    <section class="section allproducts">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="pp_eyebrow">SVI PROIZVODI</span></p>
+        <h1 class="section__title" data-i18n="pp_title">Prirodni proizvodi za pse i mačke</h1>
+        <p class="section__lead pp__intro" data-i18n="pp_intro">Naša linija za negu, zaštitu i higijenu. Pravimo je od sastojaka bezbednih za životinje i ljude.</p>
+
+        <div class="filters" id="allFilters" role="group" aria-label="Filter po kategoriji" data-i18n-aria="pp_filter_label"></div>
+
+        <div class="pcard-grid" id="allGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ DISTRIBUCIJA + ROBNA MARKA ============ -->
+    <section class="section b2b" aria-label="Saradnja">
+      <div class="container b2b__grid">
+        <div class="b2b__card" id="distribucija">
+          <h2 class="b2b__title" data-i18n="dist_title">Distribucija</h2>
+          <p class="b2b__text" data-i18n="dist_text">Radimo sa pet šopovima, ambulantama i salonima koji žele naše proizvode u ponudi. Javite se za uslove saradnje.</p>
+          <a class="btn btn--primary btn--pill" href="mailto:office@supervetplus.rs?subject=Distribucija" data-i18n="dist_btn">Pišite nam</a>
+        </div>
+        <div class="b2b__card" id="robna-marka">
+          <h2 class="b2b__title" data-i18n="brand2_title">Robna marka</h2>
+          <p class="b2b__text" data-i18n="brand2_text">Možemo da napravimo proizvode pod Vašim imenom. Recite nam šta Vam treba, pa ćemo se dogovoriti.</p>
+          <a class="btn btn--primary btn--pill" href="tel:+381640362230" data-i18n="brand2_btn">Pozovite nas</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRAKA ZA PARTNERE ============ -->
+    <section class="partner-band" aria-label="Partneri">
+      <div class="container partner-band__inner">
+        <div>
+          <h2 class="partner-band__title" data-i18n="partner_title">Distribucija i robna marka?</h2>
+          <p class="partner-band__text" data-i18n="partner_text">Javite nam se, rešićemo zajedno.</p>
+        </div>
+        <a class="btn btn--accent btn--pill btn--lg" href="index.html?tema=dist#kontakt">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="partner_btn">Kontakt</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ SLOGAN BRENDA ============ -->
+  <section class="brand-band" aria-label="Supervet Plus">
+    <div class="container">
+      <p class="brand-band__text" data-i18n="brand_slogan">Priroda zna kako da otera nepoželjne životinje, a da ih ne ubije.</p>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img class="footer__logo" src="assets/images/logo-transparent.webp" alt="Supervet Plus logo" width="141" height="56" loading="lazy" />
+        <p data-i18n="footer_about">Veterinarska ambulanta, pet shop i salon za šišanje u Šapcu. Tu su i naši prirodni proizvodi za pse i mačke.</p>
+        <div class="socials" aria-label="Društvene mreže">
+          <a href="https://www.instagram.com/supervet.plus/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/></svg></a>
+          <a href="https://facebook.com/supervetplus" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M14 8.5V7c0-.7.4-1 1.2-1H17V3h-2.4C12.3 3 11 4.4 11 6.6V8.5H9V12h2v9h3v-9h2.3l.5-3.5z" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+
+      <nav class="footer__col" aria-label="Proizvodi">
+        <h3 data-i18n="footer_products_h">Proizvodi</h3>
+        <a href="proizvodi.html" data-i18n="cat_nega">Nega i lepota</a>
+        <a href="proizvodi.html" data-i18n="cat_zastita">Prirodna zaštita</a>
+        <a href="proizvodi.html" data-i18n="cat_poslastice">Poslastice</a>
+        <a href="proizvodi.html" data-i18n="footer_allproducts">Svi proizvodi</a>
+      </nav>
+
+      <nav class="footer__col" aria-label="Usluge">
+        <h3 data-i18n="footer_services_h">Usluge</h3>
+        <a href="usluge.html#veterinar" data-i18n="nav_vet">Veterinar</a>
+        <a href="usluge.html#grooming" data-i18n="nav_grooming">Grooming</a>
+        <a href="index.html#kontakt" data-i18n="nav_contact">Kontakt</a>
+      </nav>
+
+      <div class="footer__col">
+        <h3 data-i18n="footer_contact_h">Kontakt</h3>
+        <a href="tel:+381640362230">+381 64 03 62 230</a>
+        <a href="mailto:office@supervetplus.rs">office@supervetplus.rs</a>
+        <p class="footer__muted"><span data-i18n="footer_addr">Oslobođenja 10, 15000 Šabac</span><br/><span data-i18n="footer_hours">Pon–Pet 9–19h, Sub 9–15h, nedeljom ne radimo</span></p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>© <span id="year"></span> Supervet Plus. <span data-i18n="footer_rights">Sva prava zadržana.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
