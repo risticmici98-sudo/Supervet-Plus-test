@@ -6,20 +6,13 @@
 (function () {
   "use strict";
 
-  /* ----- SV-BTN: ugaone linije + svetlosni odsjaj (jedinstven sistem dugmića) ----- */
+  /* ----- SV-BTN: svetlosni odsjaj (jedinstven sistem dugmića) ----- */
   (function enhanceSvBtns() {
-    var CORNERS = ["tl", "tr", "bl", "br"];
     document.querySelectorAll(".sv-btn:not(.sv-btn--ready)").forEach(function (btn) {
       var content = document.createElement("span");
       content.className = "sv-btn__content";
       while (btn.firstChild) content.appendChild(btn.firstChild);
       btn.appendChild(content);
-      CORNERS.forEach(function (c) {
-        var span = document.createElement("span");
-        span.className = "sv-btn__corner sv-btn__corner--" + c;
-        span.setAttribute("aria-hidden", "true");
-        btn.appendChild(span);
-      });
       var shine = document.createElement("span");
       shine.className = "sv-btn__shine";
       shine.setAttribute("aria-hidden", "true");
@@ -86,8 +79,25 @@
     update();
   })();
 
+  /* ----- Klik na linkove u headeru -> tačan skrol, ivica sekcije tačno ispod headera ----- */
+  (function headerNavScroll() {
+    var headerEl = document.querySelector("header");
+    if (!headerEl) return;
+    document.querySelectorAll('.nav__link[href^="#"]').forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        var id = link.getAttribute("href").slice(1);
+        var target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        var headerH = headerEl.getBoundingClientRect().height;
+        var y = target.getBoundingClientRect().top + window.scrollY - headerH;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      });
+    });
+  })();
+
   /* ----- Aktivan link u navigaciji na skrol ----- */
-  var sections = ["proizvodi", "veterinar", "grooming", "kontakt", "saradnja"]
+  var sections = ["proizvodi", "veterinar", "grooming", "kontakt", "poslovna-saradnja"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav__link"));
@@ -284,6 +294,24 @@
     document.querySelectorAll(".hero .reveal-pop").forEach(function (el, i) {
       el.style.setProperty("--d", (0.6 + 0.14 * i).toFixed(2) + "s");
     });
+  })();
+
+  /* ----- Vaš brend: bočice padaju redom kad sekcija uđe u ekran, resetuju se kad izađe ----- */
+  (function vasBrendDrop() {
+    var section = document.getElementById("vas-brend");
+    if (!section) return;
+
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      section.classList.add("is-visible");
+      return;
+    }
+
+    var vbObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        section.classList.toggle("is-visible", entry.isIntersecting);
+      });
+    }, { threshold: 0.25 });
+    vbObserver.observe(section);
   })();
 
   /* ----- Godina u footeru ----- */

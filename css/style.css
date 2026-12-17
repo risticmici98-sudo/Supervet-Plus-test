@@ -38,7 +38,7 @@
   --shadow-lg: 0 24px 60px -20px rgba(36, 53, 43, 0.28);
 
   /* Tipografija */
-  --font-serif: "Playfair Display", Georgia, serif;
+  --font-serif: "Lora", Georgia, serif;
   --font-sans: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 
   --container: 1280px;
@@ -70,7 +70,7 @@ a { color: inherit; text-decoration: none; }
 ul { list-style: none; padding: 0; }
 button { font-family: inherit; cursor: pointer; }
 
-h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08; letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; overflow: visible; }
 
 .container { max-width: var(--container); width: 100%; margin: 0 auto; padding: 0 24px; }
 
@@ -127,22 +127,12 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
 .sv-btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
   overflow: hidden; isolation: isolate;
-  padding: .85rem 1.6rem; border: none; border-radius: 8px;
-  font-family: var(--font-sans); font-weight: 600; font-size: .95rem; line-height: 1;
+  min-height: 46px; padding: 12px 22px; border: 1.5px solid transparent; border-radius: 8px;
+  font-family: var(--font-sans); font-weight: 600; font-size: 14px; line-height: 1;
   white-space: nowrap; cursor: pointer;
-  transition: background-color .3s ease, color .3s ease, box-shadow .3s ease;
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease;
 }
-.sv-btn__content { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: .55rem; }
-.sv-btn__corner {
-  position: absolute; left: 0; width: 100%; z-index: 1; pointer-events: none;
-  border: 0 solid var(--sv-corner, #FAF8F3);
-  transition: height .3s ease, border-color .3s ease;
-}
-.sv-btn__corner--tl { top: 0; height: 20%; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 8px; }
-.sv-btn__corner--br { bottom: 0; height: 20%; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 8px; }
-.sv-btn__corner--tr { top: 0; height: 60%; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 8px; }
-.sv-btn__corner--bl { bottom: 0; height: 60%; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 8px; }
-.sv-btn:hover .sv-btn__corner--tr, .sv-btn:hover .sv-btn__corner--bl { height: 90%; }
+.sv-btn__content { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; }
 .sv-btn__shine {
   position: absolute; top: -10%; left: -75%; width: 45%; height: 120%; z-index: 1; pointer-events: none;
   background: var(--sv-shine, rgba(255, 255, 255, .24));
@@ -153,15 +143,20 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
 
 .sv-btn--primary { --sv-shine: rgba(255, 255, 255, .24); background-color: #2E9B4E; color: #FFFFFF; }
 .sv-btn--primary:hover { background-color: #24803F; }
-.sv-btn--primary .sv-btn__corner { display: none; }
 
-.sv-btn--secondary { --sv-corner: #132B1E; --sv-shine: rgba(46, 155, 78, .14); background-color: transparent; color: #132B1E; }
-.sv-btn--secondary:hover { --sv-corner: #2E9B4E; }
+.sv-btn--secondary {
+  --sv-shine: rgba(46, 155, 78, .14);
+  background-color: transparent; color: #132B1E; border-color: rgba(22, 38, 30, .8);
+}
+.sv-btn--secondary:hover { border-color: #2E9B4E; }
 
-.sv-btn--on-dark { --sv-corner: #FAF8F3; --sv-shine: rgba(255, 255, 255, .24); background-color: transparent; color: #FAF8F3; }
+.sv-btn--on-dark {
+  --sv-shine: rgba(255, 255, 255, .24);
+  background-color: transparent; color: #FAF8F3; border-color: rgba(255, 255, 255, .82);
+}
 .sv-btn--on-dark:hover { background-color: #2E9B4E; color: #FFFFFF; }
 
-.sv-btn--compact { padding: .55rem 1.1rem; font-size: .88rem; }
+.sv-btn--compact { min-height: 38px; padding: .5rem 1rem; font-size: .88rem; }
 
 .link-arrow {
   display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; font-size: .9rem;
@@ -259,7 +254,6 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
   position: relative; width: 100%; max-width: none; margin: 0;
   min-height: calc(100svh - var(--header-h));
   display: flex; flex-direction: column; justify-content: center;
-  scroll-margin-top: var(--header-h);
   border-radius: 0; border: none; overflow: hidden;
   background-color: #F5F1E8;
   background-image: url("../assets/images/hero-svetli.png");
@@ -273,13 +267,19 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
 .hero__overlay {
   position: absolute; inset: 0; z-index: 2;
   width: 100%; max-width: 1240px; margin-inline: auto;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 28px 24px clamp(2.6rem, 5vh, 3.4rem);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  min-height: calc(100svh - var(--header-h));
+  text-align: center;
+  padding: 26px 24px 16px;
 }
-/* Naslov/podnaslov smeju biti širi (gore, iznad nivoa bočica); kartice ostaju
-   uske (hero__coop max-width 460) da ne dodiruju bočice/senke levo i desno. */
-.hero__copy {
-  width: 100%; max-width: 720px;
+/* .hero__copy nema sopstveni bok — njegova deca (hero__top / hero__coop / hero__bottom)
+   postaju direktna deca .hero__overlay. Srednji blok (hero__coop) ima margin-block:auto,
+   pa automatski upija sav preostali prostor podjednako gore i dole — jednak razmak
+   iznad "GRADIMO USPEŠNU SARADNJU" i ispod kartica do "POGLEDAJTE SVE PROIZVODE". */
+.hero__copy { display: contents; }
+/* Gornja celina: naslov + podnaslov + dugmići (deo tačno kao ranije, max-width 720). */
+.hero__top {
+  width: 100%; max-width: 720px; margin: 0 auto;
   display: flex; flex-direction: column; align-items: center; text-align: center;
 }
 
@@ -287,24 +287,27 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
 /* Napomena: blok je ograničen na 460px, pa su gornje granice clamp-a podešene
    da naslov/podnaslov ostanu u jednom (odn. dva) reda i ne naležu na bočice. */
 .hero__title {
-  margin: 0; max-width: 720px; font-family: var(--font-serif); font-weight: 600;
-  font-size: clamp(50px, 4.4vw, 62px); line-height: 1.12; color: #0D1F15;
-  text-transform: uppercase; letter-spacing: 1px; white-space: nowrap;
+  margin: 0 auto; max-width: none; font-family: var(--font-serif); font-weight: 600;
+  font-size: clamp(2rem, 3.5vw, 3.2rem); line-height: 1.12; color: #0D1F15;
+  text-transform: uppercase; letter-spacing: 0.02em;
+}
+@media (min-width: 768px) {
+  .hero__title { white-space: nowrap; }
 }
 .hero__sub {
-  margin: 12px 0 0; max-width: 580px; font-family: var(--font-sans); font-weight: 600;
+  margin: 10px 0 0; max-width: 580px; font-family: var(--font-sans); font-weight: 600;
   font-size: 19.5px; line-height: 1.4; letter-spacing: .01em;
   text-transform: uppercase; color: #D97316;
 }
 
-/* Dugmad — side by side, sa razmakom od teksta iznad */
-.hero__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 44px; margin-bottom: 44px; }
-.hero__btns .sv-btn { font-size: 15.5px; }
+/* Dugmad — mreža 1fr 1fr, u piksel iste širine/visine */
+.hero__btns { display: grid; grid-template-columns: 1fr 1fr; width: 380px; max-width: 100%; gap: 14px; margin-top: 34px; }
+.hero__btns .sv-btn { width: 100%; min-width: 0; box-sizing: border-box; font-size: 15.5px; }
 
-/* Diskretan podvučen link na dnu sredine hero kartice (bez kutije) */
+/* Diskretan podvučen link ispod kartica saradnje (bez kutije) — donja celina, uz sam dno */
 .hero__bottom {
-  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 3;
   display: flex; flex-direction: column; align-items: center; gap: 8px;
+  margin: 0;
 }
 .hero__seeall {
   display: inline-flex; align-items: center; gap: 7px;
@@ -325,7 +328,7 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
 .hero__addr svg { width: 15px; height: 15px; color: #2E9B4E; flex: none; }
 
 /* Blok „Gradimo uspešnu saradnju" + 4 kartice — unutar hero kartice */
-.hero__coop { width: 100%; max-width: 460px; margin-top: 0; display: flex; flex-direction: column; align-items: center; }
+.hero__coop { width: 100%; max-width: 460px; margin-block: auto; display: flex; flex-direction: column; align-items: center; }
 .hero__coop-kicker {
   margin: 0 0 10px; font-family: var(--font-sans); font-weight: 600;
   font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #5C6B60;
@@ -337,7 +340,7 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
 .hero__coop-card {
   display: flex; align-items: center; justify-content: flex-start; gap: 12px; text-align: left;
   background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-  border: 1px solid rgba(13, 31, 21, .08); border-radius: 12px; padding: 14px 18px;
+  border: 1px solid rgba(13, 31, 21, .08); border-radius: 12px; padding: 11px 16px;
   font-family: var(--font-sans); font-weight: 600; font-size: clamp(.68rem, .78vw, .78rem);
   letter-spacing: 0.04em; text-transform: uppercase; color: #0D1F15; line-height: 1.25;
 }
@@ -462,7 +465,7 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
 .about__inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .stat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.6rem 1.4rem; box-shadow: var(--shadow-sm); }
-.stat__num { display: block; font-family: var(--font-serif); font-size: 2.3rem; font-weight: 600; color: var(--primary-dark); line-height: 1; }
+.stat__num { display: block; font-family: var(--font-serif); font-size: 2.3rem; font-weight: 600; color: var(--primary-dark); line-height: 1.2; }
 .stat__label { display: block; margin-top: .5rem; font-size: .9rem; color: var(--muted-foreground); font-weight: 500; }
 
 /* =========================================================
@@ -498,7 +501,6 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
    ========================================================= */
 .products-teaser {
   width: 100%; max-width: none; margin: 0; padding: 0; border-radius: 0;
-  scroll-margin-top: var(--header-h);
   background: radial-gradient(circle at 18% 22%, #EDF3EC 0%, #E3EDE4 55%, #DCE8DE 100%);
   display: flex; flex-direction: column; justify-content: center;
 }
@@ -506,10 +508,12 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
   .products-teaser { min-height: calc(100svh - var(--header-h)); }
 }
 .products-teaser__inner {
-  width: 100%; max-width: 1200px; margin: 0 auto;
-  padding-block: clamp(20px, 3vh, 36px); padding-inline: 24px;
-  display: flex; flex-direction: column; align-items: center; text-align: center;
+  width: 100%; max-width: min(94vw, 1360px); margin: 0 auto;
+  padding: clamp(20px, 3vh, 36px) clamp(28px, 4.5vw, 64px);
+  display: grid; grid-template-columns: minmax(330px, 0.78fr) 1.42fr; align-items: stretch;
+  gap: clamp(20px, 3vw, 44px);
 }
+.products-teaser__text { text-align: left; }
 .products-teaser__eyebrow {
   display: inline-flex; align-items: center; gap: 9px;
   background: rgba(250, 248, 243, 0.92); border-radius: 999px; padding: 7px 15px;
@@ -519,28 +523,51 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
 }
 .products-teaser__dot { width: 7px; height: 7px; border-radius: 50%; background: #D97316; flex: none; }
 .products-teaser__title {
-  margin: 12px 0 0; font-family: var(--font-serif); font-weight: 600;
-  font-size: clamp(32px, 3.2vw, 46px); line-height: 1.1; color: #0D1F15;
+  margin: 12px 0 16px; font-family: var(--font-serif); font-weight: 600;
+  font-size: clamp(2.8rem, 4.3vw, 3.9rem); line-height: 1.12; color: #0D1F15; overflow: visible;
 }
 .products-teaser__title em { font-style: italic; color: #1E6B38; }
 .products-teaser__sub {
-  margin: 6px 0 0; font-family: var(--font-sans); font-weight: 500; font-size: 18px; color: #365242;
+  margin: 0 0 26px; font-family: var(--font-sans); font-weight: 500; font-size: 18px; color: #365242;
 }
-.products-teaser__media { width: 100%; margin: clamp(16px, 2.5vh, 28px) auto 0; display: flex; justify-content: center; }
+.products-teaser__btns {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 380px; width: 100%;
+}
+.products-teaser__btns .sv-btn { width: 100%; }
+.products-teaser__btn-all { grid-column: 1 / -1; }
+
+.products-teaser__media { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
 .products-teaser__img {
-  display: block; height: clamp(240px, 46vh, 430px); width: auto; max-width: min(92vw, 860px);
-  aspect-ratio: 16 / 9; object-fit: cover; object-position: center; border-radius: 0;
-  border: 1px solid rgba(19, 43, 30, .08); box-shadow: 0 24px 60px rgba(19, 43, 30, .09);
+  display: block; width: auto; max-width: 100%; height: 100%; max-height: 82vh;
+  object-fit: contain; border-radius: 0; border: none; box-shadow: none;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 9%, black 91%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 9%, black 91%, transparent 100%);
+  mask-composite: intersect;
 }
-.products-teaser__btn { margin-top: clamp(16px, 2.5vh, 28px); }
+.products-teaser__caption {
+  font-family: var(--font-sans); font-size: 13px; color: rgba(22, 38, 30, .58);
+  margin-top: 10px; text-align: center;
+}
 
 @media (max-width: 980px) {
-  .products-teaser__inner { padding-inline: 24px; }
+  .products-teaser__inner {
+    grid-template-columns: 1fr; align-items: center; text-align: center;
+    padding: clamp(28px, 5vh, 48px) 24px;
+  }
+  .products-teaser__text { text-align: center; order: 1; }
+  .products-teaser__media { order: 2; height: auto; }
+  .products-teaser__img { width: 100%; height: auto; }
+  .products-teaser__eyebrow, .products-teaser__btns { margin-inline: auto; }
 }
 @media (max-width: 560px) {
   .products-teaser__inner { padding-inline: 20px; }
-  .products-teaser__img { height: auto; width: 100%; max-width: 100%; }
-  .products-teaser__media { margin-top: 28px; }
+  .products-teaser__btns { grid-template-columns: 1fr; max-width: 320px; }
+  .products-teaser__btn-all { grid-column: auto; }
 }
 
 /* =========================================================
@@ -550,13 +577,19 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
    sa toplom krem pozadinom. */
 .biz {
   width: 100%; max-width: none; margin: 0; padding: 0; border-radius: 0;
-  scroll-margin-top: var(--header-h);
   background: #F5F1E8;
 }
 .biz__inner {
   position: relative; width: 100%; max-width: 1200px; margin: 0 auto;
   padding: 64px 24px;
-  display: grid; grid-template-columns: 1.04fr 1fr; gap: 48px; align-items: center;
+  display: grid; grid-template-columns: 1fr 1.04fr; gap: 48px; align-items: stretch;
+}
+
+/* Buduće sekcije (još nisu napravljene) — ista visina kad se dodaju (skrol ide preko JS klika u headeru) */
+@media (min-width: 981px) {
+  #o-nama, #kontakt {
+    min-height: calc(100svh - var(--header-h));
+  }
 }
 
 /* Desktop: svaka glavna sekcija tačno popuni ekran (bez virenja sledeće).
@@ -566,7 +599,6 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
   .section--full {
     min-height: calc(100svh - var(--header-h));
     display: flex; align-items: center;
-    scroll-margin-top: var(--header-h);
   }
 }
 
@@ -579,9 +611,11 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
   box-shadow: 0 2px 10px -6px rgba(19, 43, 30, .3);
 }
 .biz__dot { width: 7px; height: 7px; border-radius: 50%; background: #D97316; flex: none; }
+/* Oznaka u levoj koloni, iznad slike, u normalnom toku (ne preklapa sliku) */
+.biz__eyebrow--media { margin-bottom: 16px; }
 .biz__title {
-  margin: 14px 0 0; font-family: var(--font-serif); font-weight: 600;
-  font-size: clamp(36px, 3.1vw, 46px); line-height: 1.1; color: #0D1F15; white-space: nowrap;
+  margin: 0; font-family: var(--font-serif); font-weight: 600;
+  font-size: clamp(36px, 3.1vw, 46px); line-height: 1.12; color: #0D1F15; white-space: nowrap;
 }
 .biz__title em { font-style: italic; color: #1E6B38; }
 .biz__sub {
@@ -623,21 +657,32 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
 .biz__item:hover .biz__num { background: #FFFFFF; color: #1E6B38; }
 
 /* Pitanje + dugmad */
-.biz__q { margin: 20px 0 4px; font-family: var(--font-sans); font-weight: 600; font-size: 15.5px; color: #16291D; }
-.biz__q2 { margin: 0 0 14px; font-family: var(--font-sans); font-size: 14.5px; color: #36493D; }
-.biz__btns { display: flex; flex-wrap: wrap; gap: 12px; }
-.biz__btns .sv-btn { font-size: 14.5px; }
+.biz__q { margin: 20px 0 4px; margin-left: 75px; font-family: var(--font-sans); font-weight: 600; font-size: 15.5px; color: #16291D; }
+.biz__q2 { margin: 0 0 14px; margin-left: 75px; font-family: var(--font-sans); font-size: 14.5px; color: #36493D; }
+.biz__btns { display: grid; grid-template-columns: 1fr 1fr; width: 380px; max-width: 100%; gap: 14px; margin-left: 75px; margin-top: auto; }
+.biz__btns .sv-btn { width: 100%; min-width: 0; box-sizing: border-box; font-size: 14.5px; }
 .biz__btns .sv-btn svg { margin-right: 2px; }
 
-/* Desna kolona — fotografija + tamna traka */
-.biz__media { align-self: center; }
+/* Leva kolona — fotografija (raste) + tamna traka tačno ispod nje */
+.biz__media { position: relative; display: flex; flex-direction: column; height: 100%; }
+/* Desna kolona — ista visina kao leva; dugmad se guraju na samo dno (margin-top: auto),
+   tako da donja ivica dugmadi uvek bude u liniji sa donjom ivicom tamne trake levo. */
+.biz__text { height: 100%; display: flex; flex-direction: column; }
 .biz__photo {
-  display: block; width: 100%; height: 390px; object-fit: cover; border-radius: 0;
-  box-shadow: 0 24px 50px -24px rgba(19, 43, 30, .5);
+  display: block; width: 100%; flex: 1; height: 100%; min-height: 0; object-fit: cover; border-radius: 0;
+  border: none; box-shadow: none;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 9%, black 91%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 9%, black 91%, transparent 100%);
+  mask-composite: intersect;
 }
 .biz__bar {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  background: #132B1E; padding: 18px 24px;
+  background: #132B1E; border-radius: 14px; margin-top: 12px; padding: 18px 24px; flex: none;
 }
 .biz__bar-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .biz__bar-kicker { font-family: var(--font-sans); font-weight: 700; font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: #8FD1A0; }
@@ -648,14 +693,138 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
 @media (max-width: 980px) {
   .biz__inner { grid-template-columns: 1fr; gap: 34px; padding: 52px 52px; }
   .biz__title, .biz__sub { white-space: normal; }
-  .biz__media { order: 2; }
+  .biz__media { order: 1; height: auto; }
+  .biz__photo { flex: none; height: 390px; }
+  .biz__text { order: 2; }
 }
 @media (max-width: 560px) {
   .biz__inner { padding: 44px 22px; }
   .biz__photo { height: 260px; }
   .biz__bar { flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px 20px; }
   .biz__bar-btn { align-self: stretch; }
-  .biz__btns .sv-btn { flex: 1 1 auto; justify-content: center; }
+  .biz__q, .biz__q2, .biz__btns { margin-left: 0; }
+  .biz__btns { grid-template-columns: 1fr; width: 100%; }
+}
+
+/* =========================================================
+   VAŠ BREND
+   ========================================================= */
+.vb {
+  position: relative; width: 100%; max-width: none; margin: 0;
+  height: calc(100svh - var(--header-h)); max-height: calc(100svh - var(--header-h));
+  overflow: hidden;
+  background: #BAC8B8;
+}
+
+/* Isti centrirani kontejner kao kod #proizvodi / #poslovna-saradnja, da se leva/desna
+   ivica sadržaja poklope sa ostalim sekcijama. */
+.vb__inner {
+  position: relative; height: 100%;
+  display: flex; align-items: stretch;
+}
+
+/* Okvir — fiksni razmer pozadine, poravnat uz desnu ivicu kontejnera, uvek stane u visinu ekrana
+   (luk i obe stepenice ostaju potpuno vidljive, bočice tačno na mestu).
+   Leva i desna ivica okvira blago se stapaju (maskom) sa pozadinom sekcije. */
+.vb__stage {
+  position: relative; height: 100%; width: auto; max-width: 100%;
+  aspect-ratio: 1344 / 756; margin-left: auto;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 16%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 16%, black 92%, transparent 100%);
+}
+.vb__bg {
+  position: absolute; inset: 0; z-index: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  display: block;
+}
+
+/* Tekst — lebdi preko leve polovine sekcije (dve verzije: desktop overlay / mobilni normalan tok) */
+.vb__text--mobile { display: none; }
+.vb__text--desktop {
+  position: absolute; z-index: 10;
+  left: 0;
+  top: 11%;
+  max-width: 34%;
+  text-align: left;
+}
+.vb__title {
+  margin: 14px 0 26px; font-family: var(--font-serif); font-weight: 600;
+  font-size: clamp(28px, 2.7vw, 42px); line-height: 1.16; color: #0D1F15;
+}
+.vb__btns { display: grid; grid-template-columns: 1fr 1fr; width: 380px; max-width: 100%; gap: 14px; }
+.vb__btns .sv-btn { width: 100%; min-width: 0; box-sizing: border-box; font-size: 14.5px; }
+
+/* Bočice — apsolutno pozicionirane u % okvira; left je sredina (translateX -50%), bottom je dno, height je visina.
+   Potpuno providna pozadina, bez okvira/senke oko same slike. Skrivene dok #vas-brend nema .is-visible. */
+.vb__bottle {
+  position: absolute; left: var(--l); bottom: var(--b); height: var(--h); width: auto;
+  z-index: 1;
+  opacity: 0; transform: translateX(-50%) translateY(-65px);
+  transition: transform .7s cubic-bezier(.34, 1.56, .64, 1), opacity .4s ease;
+}
+#vas-brend.is-visible .vb__bottle { opacity: 1; transform: translateX(-50%) translateY(0); }
+.vb__bottle--pumpica { transition-delay: 0s; }
+.vb__bottle--cilibar { transition-delay: .35s; }
+.vb__bottle--tuba { transition-delay: .7s; }
+.vb__bottle--tegla { transition-delay: 1.05s; }
+.vb__bottle--krema { transition-delay: 1.4s; }
+.vb__bottle--front { z-index: 2; }
+.vb__bottle img {
+  display: block; height: 100%; width: auto;
+  background: transparent; border: none; box-shadow: none;
+}
+.vb__shadow {
+  position: absolute; left: 50%; bottom: -6%; z-index: -1;
+  width: 72%; height: 16%; transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(10, 20, 14, .30) 0%, rgba(10, 20, 14, 0) 72%);
+  filter: blur(2px);
+  opacity: 0; transition: opacity .35s ease;
+}
+#vas-brend.is-visible .vb__bottle .vb__shadow { opacity: 1; }
+.vb__bottle--pumpica .vb__shadow { transition-delay: .5s; }
+.vb__bottle--cilibar .vb__shadow { transition-delay: .85s; }
+.vb__bottle--tuba .vb__shadow { transition-delay: 1.2s; }
+.vb__bottle--tegla .vb__shadow { transition-delay: 1.55s; }
+.vb__bottle--krema .vb__shadow { transition-delay: 1.9s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vb__bottle { transition: none; opacity: 1; transform: translateX(-50%) translateY(0); }
+  .vb__shadow { transition: none; opacity: 1; }
+}
+
+/* Mobilni: tekst ide gore (normalan tok), okvir ispod, preko cele širine, sekcija raste po sadržaju */
+@media (max-width: 899px) {
+  .vb {
+    height: auto; max-height: none; overflow: visible;
+    display: flex; flex-direction: column; padding: 32px 0 0;
+  }
+  .vb__inner { height: auto; display: block; padding: 0; }
+  .vb__text--desktop { display: none; }
+  .vb__text--mobile {
+    display: block;
+    max-width: 520px; margin: 0 auto; padding: 0 24px 28px; text-align: center;
+  }
+  .vb__text--mobile .vb__btns { margin-inline: auto; }
+  .vb__stage {
+    height: auto; width: 100%; margin-left: 0;
+    -webkit-mask-image: none; mask-image: none;
+  }
+}
+
+/* =========================================================
+   TRAKA SA SLIKOM (bez teksta)
+   ========================================================= */
+.vshot {
+  display: block; width: 100%; max-width: none; margin: 0; padding: 0;
+  background: #EAE3D5;
+}
+.vshot__img {
+  display: block; width: 100%;
+  height: calc(100svh - var(--header-h)); max-height: 820px;
+  object-fit: cover; object-position: center;
+}
+@media (max-width: 767px) {
+  .vshot__img { height: auto; max-height: none; aspect-ratio: 16 / 9; }
 }
 
 /* =========================================================
@@ -717,8 +886,8 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
 @media (max-width: 899px) {
   /* Ispod 900px: tekst na svetloj krem pozadini, pa cela slika u punoj širini kartice ispod (bez sečenja) */
   .hero { height: auto; min-height: 0; max-height: none; display: flex; flex-direction: column; background-color: #F5F1E8; background-image: none; }
-  .hero__overlay { position: static; order: 1; padding: 32px 20px 28px; }
-  .hero__copy { max-width: 560px; margin-inline: auto; }
+  .hero__overlay { position: static; order: 1; min-height: 0; justify-content: center; padding: 32px 20px 28px; }
+  .hero__copy { display: flex; flex-direction: column; align-items: center; max-width: 560px; margin-inline: auto; }
   .hero__title { font-size: clamp(2rem, 7.4vw, 2.9rem); white-space: normal; }
   .hero__sub { font-size: clamp(.9rem, 3.6vw, 1.1rem); }
   .hero__img { display: block; order: 2; width: 100%; height: auto; }
@@ -726,12 +895,11 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08
   .catband { padding-top: 24px; }
 
   /* Blok saradnje malo veći razmak od dugmadi na telefonu */
-  .hero__coop { margin-top: 22px; }
+  .hero__coop { margin: 22px 0 0; }
 }
 
 @media (max-width: 767px) {
-  .hero__btns { flex-direction: column; align-items: stretch; width: 100%; max-width: 360px; }
-  .hero__btns .sv-btn { width: 100%; }
+  .hero__btns { grid-template-columns: 1fr; width: 100%; max-width: 360px; }
 }
 
 @media (max-width: 767px) {
@@ -852,8 +1020,8 @@ body.menu-open { overflow: hidden; }
   .btn--hero { width: 100%; height: 52px; justify-content: center; }
 
   /* „Pozovite" kao okrugla ikonica 44×44 */
-  .sv-btn--compact { padding: 0; width: 44px; height: 44px; border-radius: 50%; justify-content: center; }
-  .sv-btn--compact .sv-btn__corner, .sv-btn--compact .sv-btn__shine { display: none; }
+  .sv-btn--compact { padding: 0; width: 44px; height: 44px; min-height: 44px; border-radius: 50%; justify-content: center; }
+  .sv-btn--compact .sv-btn__shine { display: none; }
   .btn--call__label { display: none; }
   .header__actions { gap: .5rem; }
 }
@@ -973,6 +1141,7 @@ body.menu-open { overflow: hidden; }
 /* TELEFON ≤600: prvi ekran — slika + naslov + tekst + dugme + status */
 @media (max-width: 600px) {
   /* Header niži (max 56px) da prvi ekran dobije prostor */
+  :root { --header-h: 56px; }
   .header__inner { height: 56px; }
   .brand__logo { height: 36px; }
   .nav { top: 56px; }

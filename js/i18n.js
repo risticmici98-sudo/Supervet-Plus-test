@@ -58,8 +58,9 @@ window.I18N = {
     /* Sekcija: Proizvodi (teaser) */
     pt_eyebrow: "SUPERVET PROIZVODI",
     pt_title: "Nega sa našim <em>potpisom.</em>",
-    pt_sub: "Izdvajamo iz ponude",
+    pt_sub: "Prirodna linija za negu ljubimaca,<br>razvijena u Srbiji.",
     pt_cta: "Pogledajte sve proizvode",
+    pt_caption: "Deo našeg asortimana",
 
     /* Sekcija: Poslovna saradnja */
     biz_eyebrow: "POSLOVNA SARADNJA",
@@ -79,6 +80,10 @@ window.I18N = {
     biz_bar_kicker: "DIREKTNO IZ PROIZVODNJE",
     biz_bar_title: "Domaća proizvodnja u Šapcu",
     biz_bar_btn: "Detaljnije o saradnji",
+
+    /* Sekcija: Vaš brend */
+    vb_eyebrow: "VAŠ BREND",
+    vb_title: "Od Vaše vizije<br>do gotovog proizvoda.",
 
     /* Traka: kategorije proizvoda */
     cat_title: "KATEGORIJE PROIZVODA",
@@ -289,8 +294,9 @@ window.I18N = {
     /* Section: Products (teaser) */
     pt_eyebrow: "SUPERVET PRODUCTS",
     pt_title: "Care with our <em>signature.</em>",
-    pt_sub: "Featured from our collection",
+    pt_sub: "A natural pet-care line,<br>developed in Serbia.",
     pt_cta: "View all products",
+    pt_caption: "Part of our range",
 
     /* Section: Business partnership */
     biz_eyebrow: "BUSINESS PARTNERSHIP",
@@ -310,6 +316,10 @@ window.I18N = {
     biz_bar_kicker: "STRAIGHT FROM PRODUCTION",
     biz_bar_title: "Made in Šabac",
     biz_bar_btn: "More about partnership",
+
+    /* Section: Your brand */
+    vb_eyebrow: "YOUR BRAND",
+    vb_title: "From your vision<br>to the finished product.",
 
     /* Product categories band */
     cat_title: "PRODUCT CATEGORIES",
@@ -508,8 +518,9 @@ window.I18N = {
     /* Раздел: Продукция (анонс) */
     pt_eyebrow: "ПРОДУКЦИЯ SUPERVET",
     pt_title: "Уход с нашим <em>почерком.</em>",
-    pt_sub: "Избранное из ассортимента",
+    pt_sub: "Натуральная линия ухода за питомцами,<br>созданная в Сербии.",
     pt_cta: "Смотреть все продукты",
+    pt_caption: "Часть нашего ассортимента",
 
     /* Раздел: Деловое сотрудничество */
     biz_eyebrow: "ДЕЛОВОЕ СОТРУДНИЧЕСТВО",
@@ -529,6 +540,10 @@ window.I18N = {
     biz_bar_kicker: "ПРЯМО С ПРОИЗВОДСТВА",
     biz_bar_title: "Производство в Шабаце",
     biz_bar_btn: "Подробнее о сотрудничестве",
+
+    /* Раздел: Ваш бренд */
+    vb_eyebrow: "ВАШ БРЕНД",
+    vb_title: "От Вашей идеи<br>до готового продукта.",
 
     /* Product categories band */
     cat_title: "КАТЕГОРИИ ПРОДУКТОВ",

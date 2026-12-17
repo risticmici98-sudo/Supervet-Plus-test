@@ -8,10 +8,10 @@
 
   <link rel="icon" type="image/png" href="assets/images/logo.png" />
 
-  <!-- Fonts: Playfair Display (naslovi) + Montserrat (telo, meni, dugmad) -->
+  <!-- Fonts: Lora (naslovi) + Montserrat (telo, meni, dugmad) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -31,11 +31,11 @@
 
       <nav class="nav" id="nav" aria-label="Glavna navigacija">
         <ul class="nav__list">
-          <li><a class="nav__link" href="proizvodi.html" data-i18n="nav_products">Proizvodi</a></li>
-          <li><a class="nav__link" href="proizvodi.html#distribucija" data-i18n="nav_partnership">Poslovna saradnja</a></li>
-          <li><a class="nav__link" href="proizvodi.html#robna-marka" data-i18n="nav_private">Vaš brend</a></li>
-          <li><a class="nav__link" href="index.html#onama" data-i18n="nav_about">O nama</a></li>
-          <li><a class="nav__link" href="index.html#kontakt" data-i18n="nav_contact">Kontakt</a></li>
+          <li><a class="nav__link" href="#proizvodi" data-i18n="nav_products">Proizvodi</a></li>
+          <li><a class="nav__link" href="#poslovna-saradnja" data-i18n="nav_partnership">Poslovna saradnja</a></li>
+          <li><a class="nav__link" href="#vas-brend" data-i18n="nav_private">Vaš brend</a></li>
+          <li><a class="nav__link" href="#o-nama" data-i18n="nav_about">O nama</a></li>
+          <li><a class="nav__link" href="#kontakt" data-i18n="nav_contact">Kontakt</a></li>
         </ul>
       </nav>
 
@@ -48,7 +48,7 @@
           <button class="lang__btn" type="button" data-lang="ru">RU</button>
         </div>
         <a class="sv-btn sv-btn--primary sv-btn--compact" href="tel:+381640362230" aria-label="Pozovite" data-i18n-aria="call_aria">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.24 1z" fill="currentColor"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.24 1z"/></svg>
           <span class="btn--call__label" data-i18n="call_btn">Pozovite</span>
         </a>
       </div>
@@ -64,15 +64,20 @@
     <section class="hero" aria-label="Supervet Plus">
       <div class="hero__overlay">
         <div class="hero__copy">
-          <h1 class="hero__title reveal-up" data-i18n="hero_title">Od ideje do police</h1>
-          <p class="hero__sub reveal-up" data-i18n-html="hero_sub">Proizvodimo prirodne preparate za ljubimce,<br>pod našim ili vašim imenom</p>
+          <div class="hero__top">
+            <h1 class="hero__title reveal-up" data-i18n="hero_title">Od ideje do police</h1>
+            <p class="hero__sub reveal-up" data-i18n-html="hero_sub">Proizvodimo prirodne preparate za ljubimce,<br>pod našim ili vašim imenom</p>
 
-          <div class="hero__btns reveal-up">
-            <a class="sv-btn sv-btn--primary" href="tel:+381640362230">
-              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
-              <span data-i18n="hero_cta_call">Pozovite</span>
-            </a>
-            <a class="sv-btn sv-btn--secondary" href="index.html#kontakt"><span data-i18n="hero_cta_ask">Pošaljite upit</span></a>
+            <div class="hero__btns reveal-up">
+              <a class="sv-btn sv-btn--primary" href="tel:+381640362230">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.24 1z"/></svg>
+                <span data-i18n="hero_cta_call">Pozovite</span>
+              </a>
+              <a class="sv-btn sv-btn--secondary" href="index.html#kontakt">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+                <span data-i18n="hero_cta_ask">Pošaljite upit</span>
+              </a>
+            </div>
           </div>
 
           <div class="hero__coop reveal-up">
@@ -96,18 +101,18 @@
               </li>
             </ul>
           </div>
-        </div>
-      </div>
 
-      <div class="hero__bottom">
-        <a class="hero__seeall" href="proizvodi.html">
-          <span data-i18n="hero_seeall">Pogledajte sve proizvode</span>
-          <svg class="hero__seeall-chev" width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="hero__addr" href="https://www.google.com/maps/search/?api=1&amp;query=Oslobo%C4%91enja%2010%2C%2015000%20%C5%A0abac" target="_blank" rel="noopener" aria-label="Otvori na Google Mapama: Oslobođenja 10, 15000 Šabac">
-          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.9 0-7 3-7 6.8 0 4.7 5.6 10.4 6.5 11.3a.7.7 0 0 0 1 0c.9-.9 6.5-6.6 6.5-11.3 0-3.8-3.1-6.8-7-6.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9.3" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-          <span>Oslobođenja 10, 15000 Šabac</span>
-        </a>
+          <div class="hero__bottom">
+            <a class="hero__seeall" href="proizvodi.html">
+              <span data-i18n="hero_seeall">Pogledajte sve proizvode</span>
+              <svg class="hero__seeall-chev" width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="hero__addr" href="https://www.google.com/maps/search/?api=1&amp;query=Oslobo%C4%91enja%2010%2C%2015000%20%C5%A0abac" target="_blank" rel="noopener" aria-label="Otvori na Google Mapama: Oslobođenja 10, 15000 Šabac">
+              <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.9 0-7 3-7 6.8 0 4.7 5.6 10.4 6.5 11.3a.7.7 0 0 0 1 0c.9-.9 6.5-6.6 6.5-11.3 0-3.8-3.1-6.8-7-6.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9.3" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              <span>Oslobođenja 10, 15000 Šabac</span>
+            </a>
+          </div>
+        </div>
       </div>
 
       <img class="hero__img" src="assets/images/hero-svetli.webp" alt="Supervet Plus prirodni preparati za ljubimce — mačka, pas i proizvodi" data-i18n-alt="hero_img_alt" width="1493" height="640" fetchpriority="high" decoding="async" />
@@ -117,31 +122,55 @@
     <!-- ============ PROIZVODI (teaser) ============ -->
     <section class="products-teaser theme-sage" id="proizvodi" aria-label="Proizvodi">
       <div class="products-teaser__inner">
-        <p class="products-teaser__eyebrow" data-reveal>
-          <span class="products-teaser__dot" aria-hidden="true"></span>
-          <span data-i18n="pt_eyebrow">SUPERVET PROIZVODI</span>
-        </p>
-        <h2 class="products-teaser__title" data-reveal data-delay="70" data-i18n-html="pt_title">Nega sa našim <em>potpisom.</em></h2>
-        <p class="products-teaser__sub" data-reveal data-delay="130" data-i18n="pt_sub">Izdvajamo iz ponude</p>
+        <div class="products-teaser__text">
+          <p class="products-teaser__eyebrow" data-reveal>
+            <span class="products-teaser__dot" aria-hidden="true"></span>
+            <span data-i18n="pt_eyebrow">SUPERVET PROIZVODI</span>
+          </p>
+          <h2 class="products-teaser__title" data-reveal data-delay="70" data-i18n-html="pt_title">Nega sa našim <em>potpisom.</em></h2>
+          <p class="products-teaser__sub" data-reveal data-delay="130" data-i18n-html="pt_sub">Prirodna linija za negu ljubimaca,<br>razvijena u Srbiji.</p>
 
-        <div class="products-teaser__media" data-reveal data-delay="180">
-          <img class="products-teaser__img" src="assets/images/proizvodi-kampanja.png" alt="Supervet proizvodi u prvom planu" width="1760" height="990" loading="lazy" decoding="async" />
+          <div class="products-teaser__btns" data-reveal data-delay="180">
+            <a class="sv-btn sv-btn--secondary products-teaser__btn-all" href="proizvodi.html">
+              <span data-i18n="pt_cta">Pogledajte sve proizvode</span>
+            </a>
+            <a class="sv-btn sv-btn--primary" href="tel:+381640362230">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.24 1z"/></svg>
+              <span data-i18n="hero_cta_call">Pozovite</span>
+            </a>
+            <a class="sv-btn sv-btn--secondary" href="index.html#kontakt">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+              <span data-i18n="hero_cta_ask">Pošaljite upit</span>
+            </a>
+          </div>
         </div>
 
-        <a class="sv-btn sv-btn--secondary products-teaser__btn" href="proizvodi.html" data-reveal data-delay="220">
-          <span data-i18n="pt_cta">Pogledajte sve proizvode</span>
-        </a>
+        <div class="products-teaser__media" data-reveal data-delay="220">
+          <img class="products-teaser__img" src="assets/images/proizvodi-kampanja.png" alt="Supervet proizvodi u prvom planu" width="1760" height="990" loading="lazy" decoding="async" />
+          <p class="products-teaser__caption" data-i18n="pt_caption">Deo našeg asortimana</p>
+        </div>
       </div>
     </section>
 
     <!-- ============ POSLOVNA SARADNJA ============ -->
-    <section class="biz" id="saradnja" aria-label="Poslovna saradnja">
+    <section class="biz" id="poslovna-saradnja" aria-label="Poslovna saradnja">
       <div class="biz__inner">
-        <div class="biz__text">
-          <p class="biz__eyebrow" data-reveal>
+        <div class="biz__media" data-reveal data-delay="120">
+          <p class="biz__eyebrow biz__eyebrow--media" data-reveal>
             <span class="biz__dot" aria-hidden="true"></span>
             <span data-i18n="biz_eyebrow">POSLOVNA SARADNJA</span>
           </p>
+          <img class="biz__photo" src="assets/images/saradnja-polica.webp" alt="Prirodni proizvodi Supervet Plus na polici" data-i18n-alt="biz_photo_alt" width="1152" height="864" loading="lazy" decoding="async" />
+          <div class="biz__bar">
+            <div class="biz__bar-text">
+              <span class="biz__bar-kicker" data-i18n="biz_bar_kicker">DIREKTNO IZ PROIZVODNJE</span>
+              <span class="biz__bar-title" data-i18n="biz_bar_title">Domaća proizvodnja u Šapcu</span>
+            </div>
+            <a class="sv-btn sv-btn--on-dark biz__bar-btn" href="proizvodi.html#distribucija"><span data-i18n="biz_bar_btn">Detaljnije o saradnji</span></a>
+          </div>
+        </div>
+
+        <div class="biz__text">
           <h2 class="biz__title" data-reveal data-delay="70" data-i18n-html="biz_title">Zajedno <em>rastemo.</em></h2>
           <p class="biz__sub" data-reveal data-delay="130" data-i18n="biz_sub">Prirodna kozmetika za ljubimce i pouzdan partner za Vaš biznis.</p>
 
@@ -172,25 +201,87 @@
           <p class="biz__q" data-reveal data-i18n="biz_q">Želite naše proizvode u svojoj ponudi?</p>
           <p class="biz__q2" data-reveal data-i18n="biz_q2">Pošaljite upit ili nas kontaktirajte.</p>
           <div class="biz__btns" data-reveal>
-            <a class="sv-btn sv-btn--primary" href="index.html#kontakt"><span data-i18n="biz_cta_ask">Pošaljite upit</span></a>
+            <a class="sv-btn sv-btn--primary" href="index.html#kontakt">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+              <span data-i18n="biz_cta_ask">Pošaljite upit</span>
+            </a>
             <a class="sv-btn sv-btn--secondary" href="tel:+381640362230">
-              <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.24 1z" fill="currentColor"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.24 1z"/></svg>
               <span data-i18n="biz_cta_call">Pozovite</span>
             </a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="biz__media" data-reveal data-delay="120">
-          <img class="biz__photo" src="assets/images/saradnja-polica.webp" alt="Prirodni proizvodi Supervet Plus na polici" data-i18n-alt="biz_photo_alt" width="1152" height="864" loading="lazy" decoding="async" />
-          <div class="biz__bar">
-            <div class="biz__bar-text">
-              <span class="biz__bar-kicker" data-i18n="biz_bar_kicker">DIREKTNO IZ PROIZVODNJE</span>
-              <span class="biz__bar-title" data-i18n="biz_bar_title">Domaća proizvodnja u Šapcu</span>
-            </div>
-            <a class="sv-btn sv-btn--on-dark biz__bar-btn" href="proizvodi.html#distribucija"><span data-i18n="biz_bar_btn">Detaljnije o saradnji</span></a>
+    <!-- ============ VAŠ BREND ============ -->
+    <section class="vb" id="vas-brend" aria-label="Vaš brend">
+      <!-- Mobilni tekst: normalan tok, iznad okvira (vidljiv samo ≤899px) -->
+      <div class="vb__text vb__text--mobile" data-reveal>
+        <p class="biz__eyebrow" data-reveal>
+          <span class="biz__dot" aria-hidden="true"></span>
+          <span data-i18n="vb_eyebrow">VAŠ BREND</span>
+        </p>
+        <h2 class="vb__title" data-i18n-html="vb_title">Od Vaše vizije<br>do gotovog proizvoda.</h2>
+        <div class="vb__btns">
+          <a class="sv-btn sv-btn--primary" href="tel:+381640362230">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.24 1z"/></svg>
+            <span data-i18n="hero_cta_call">Pozovite</span>
+          </a>
+          <a class="sv-btn sv-btn--secondary" href="index.html#kontakt">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+            <span data-i18n="hero_cta_ask">Pošaljite upit</span>
+          </a>
+        </div>
+      </div>
+      <div class="container vb__inner">
+        <!-- Desktop tekst: lebdi preko leve polovine sekcije (vidljiv samo ≥900px) -->
+        <div class="vb__text vb__text--desktop" data-reveal>
+          <p class="biz__eyebrow" data-reveal>
+            <span class="biz__dot" aria-hidden="true"></span>
+            <span data-i18n="vb_eyebrow">VAŠ BREND</span>
+          </p>
+          <h2 class="vb__title" data-i18n-html="vb_title">Od Vaše vizije<br>do gotovog proizvoda.</h2>
+          <div class="vb__btns">
+            <a class="sv-btn sv-btn--primary" href="tel:+381640362230">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.24 1z"/></svg>
+              <span data-i18n="hero_cta_call">Pozovite</span>
+            </a>
+            <a class="sv-btn sv-btn--secondary" href="index.html#kontakt">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+              <span data-i18n="hero_cta_ask">Pošaljite upit</span>
+            </a>
+          </div>
+        </div>
+        <div class="vb__stage" id="vbStage">
+          <img class="vb__bg" src="images/vas-brend-pozadina.png" alt="" aria-hidden="true" width="1344" height="756" loading="lazy" decoding="async" />
+          <div class="vb__bottle vb__bottle--pumpica" style="--l:60.6%; --b:37.0%; --h:31.1%;">
+            <img src="images/pumpica.png" alt="" aria-hidden="true" />
+            <span class="vb__shadow" aria-hidden="true"></span>
+          </div>
+          <div class="vb__bottle vb__bottle--cilibar" style="--l:71.8%; --b:36.8%; --h:34.1%;">
+            <img src="images/cilibar.png" alt="" aria-hidden="true" />
+            <span class="vb__shadow" aria-hidden="true"></span>
+          </div>
+          <div class="vb__bottle vb__bottle--tuba" style="--l:81.8%; --b:37.0%; --h:29.8%;">
+            <img src="images/tuba.png" alt="" aria-hidden="true" />
+            <span class="vb__shadow" aria-hidden="true"></span>
+          </div>
+          <div class="vb__bottle vb__bottle--tegla vb__bottle--front" style="--l:64.4%; --b:22.5%; --h:20.1%;">
+            <img src="images/tegla.png" alt="" aria-hidden="true" />
+            <span class="vb__shadow" aria-hidden="true"></span>
+          </div>
+          <div class="vb__bottle vb__bottle--krema vb__bottle--front" style="--l:77.8%; --b:22.2%; --h:16.4%;">
+            <img src="images/krema.png" alt="" aria-hidden="true" />
+            <span class="vb__shadow" aria-hidden="true"></span>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ============ TRAKA SA SLIKOM (bez teksta) ============ -->
+    <section class="vshot" aria-hidden="true">
+      <img class="vshot__img" src="images/frenci-ceger.png" alt="" width="1344" height="756" loading="lazy" decoding="async" />
     </section>
 
   </main>
