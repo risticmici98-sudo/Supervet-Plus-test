@@ -3,6 +3,7 @@
   var items = document.querySelectorAll(".vbc__item");
   var img = document.getElementById("vbcImg");
   var label = document.getElementById("vbcLabel");
+  /* preload */ Array.prototype.forEach.call(items, function (b) { var i = new Image(); i.src = b.getAttribute("data-img"); });
   Array.prototype.forEach.call(items, function (btn) {
     btn.addEventListener("click", function () {
       Array.prototype.forEach.call(items, function (b) { b.classList.remove("is-active"); });
