@@ -6,8 +6,10 @@
 (function () {
   "use strict";
 
-  /* ----- SV-BTN: svetlosni odsjaj (jedinstven sistem dugmića) ----- */
-  (function enhanceSvBtns() {
+  /* ----- SV-BTN: svetlosni odsjaj (jedinstven sistem dugmića) -----
+     Izložen i kao window.enhanceSvBtns da bi dinamički dodata dugmad
+     (kartice proizvoda, modal) mogla da se obrade i posle ovog prolaza. */
+  function enhanceSvBtns() {
     document.querySelectorAll(".sv-btn:not(.sv-btn--ready)").forEach(function (btn) {
       var content = document.createElement("span");
       content.className = "sv-btn__content";
@@ -19,7 +21,9 @@
       btn.appendChild(shine);
       btn.classList.add("sv-btn--ready");
     });
-  })();
+  }
+  window.enhanceSvBtns = enhanceSvBtns;
+  enhanceSvBtns();
 
   /* ----- Mobilni meni (otvara se sa leve strane) ----- */
   var hamburger = document.getElementById("hamburger");
@@ -187,24 +191,62 @@
   window.renderStatus();
   setInterval(window.renderStatus, 60000);
 
-  /* ----- Kontakt forma: validacija + mailto ----- */
+  /* ----- Kontakt forma: toggle Fizičko/Pravno lice + validacija + mailto ----- */
   var form = document.getElementById("contactForm");
   if (form) {
     var okBox = document.getElementById("formSuccess");
+    var personalFields = form.querySelector(".kontakt__fields--personal");
+    var businessFields = form.querySelector(".kontakt__fields--business");
+    var typeRadios = Array.prototype.slice.call(document.querySelectorAll('input[name="clientType"]'));
+
+    function currentType() {
+      var checked = document.querySelector('input[name="clientType"]:checked');
+      return checked ? checked.value : "personal";
+    }
+    function syncFieldsVisibility() {
+      var isBusiness = currentType() === "business";
+      if (personalFields) personalFields.hidden = isBusiness;
+      if (businessFields) businessFields.hidden = !isBusiness;
+    }
+    typeRadios.forEach(function (r) { r.addEventListener("change", syncFieldsVisibility); });
+    syncFieldsVisibility();
 
     // Ako se do forme stiglo sa dugmeta za saradnju (?tema=dist), unapred izaberi temu
     try {
-      var tema = new URLSearchParams(window.location.search).get("tema");
+      var params = new URLSearchParams(window.location.search);
+      var tema = params.get("tema");
       if (tema) {
-        var topicSel = form.querySelector('select[name="topic"]');
         var temaMap = {
           dist: "Distribucija i robna marka", distribucija: "Distribucija i robna marka",
-          proizvodi: "Proizvodi", veterinar: "Veterinar", grooming: "Grooming"
+          proizvodi: "Proizvodi", veterinar: "Veterinar", grooming: "Grooming",
+          saradnja: "Poslovna saradnja"
         };
         var temaVal = temaMap[tema.toLowerCase()] || tema;
-        if (topicSel) {
-          Array.prototype.forEach.call(topicSel.options, function (o) {
-            if (o.value === temaVal) topicSel.value = temaVal;
+        ["topic", "topic_b"].forEach(function (n) {
+          var sel = form.querySelector('select[name="' + n + '"]');
+          if (!sel) return;
+          Array.prototype.forEach.call(sel.options, function (o) {
+            if (o.value === temaVal) sel.value = temaVal;
+          });
+        });
+      }
+
+      // ?tip=business unapred bira Pravno lice (dugmad sa stranice Poslovna saradnja)
+      var tip = params.get("tip");
+      if (tip === "business") {
+        var bizRadio = form.querySelector('input[name="clientType"][value="business"]');
+        if (bizRadio) { bizRadio.checked = true; syncFieldsVisibility(); }
+      }
+
+      // ?posao= unapred bira Tip poslovanja (samo za pravno lice)
+      var posao = params.get("posao");
+      if (posao) {
+        var posaoMap = { prodavnica: "Prodavnica", distribucija: "Distribucija", grooming: "Grooming" };
+        var posaoVal = posaoMap[posao.toLowerCase()] || posao;
+        var biztypeSel = form.querySelector('select[name="biztype"]');
+        if (biztypeSel) {
+          Array.prototype.forEach.call(biztypeSel.options, function (o) {
+            if (o.value === posaoVal) biztypeSel.value = posaoVal;
           });
         }
       }
@@ -219,24 +261,33 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var fd = new FormData(form);
-      var name = (fd.get("name") || "").toString().trim();
-      var phone = (fd.get("phone") || "").toString().trim();
-      var email = (fd.get("email") || "").toString().trim();
-      var topic = (fd.get("topic") || "").toString().trim();
-      var message = (fd.get("message") || "").toString().trim();
+      var isBusiness = currentType() === "business";
+      var nameKey = isBusiness ? "name_b" : "name";
+      var phoneKey = isBusiness ? "phone_b" : "phone";
+
+      var name = (fd.get(nameKey) || "").toString().trim();
+      var phone = (fd.get(phoneKey) || "").toString().trim();
+      var topic = (fd.get(isBusiness ? "topic_b" : "topic") || "").toString().trim();
+      var message = (fd.get(isBusiness ? "message_b" : "message") || "").toString().trim();
+      var company = isBusiness ? (fd.get("company") || "").toString().trim() : "";
+      var email = isBusiness ? (fd.get("email_b") || "").toString().trim() : "";
+      var biztype = isBusiness ? (fd.get("biztype") || "").toString().trim() : "";
 
       var ok = true;
-      if (!name) { setErr("name", tt("err_name")); ok = false; } else setErr("name", "");
-      if (!phone) { setErr("phone", tt("err_phone")); ok = false; } else setErr("phone", "");
+      if (!name) { setErr(nameKey, tt("err_name")); ok = false; } else setErr(nameKey, "");
+      if (!phone) { setErr(phoneKey, tt("err_phone")); ok = false; } else setErr(phoneKey, "");
       if (!ok) return;
 
       // Za sada: otvara mejl ka office@supervetplus.rs sa popunjenim podacima.
       // TODO: ovde kasnije povezati servis za slanje (Formspree ili slično) preko fetch().
       var subject = "Upit sa sajta" + (topic ? " — " + topic : "");
       var bodyLines = [
+        isBusiness ? "Tip klijenta: Pravno lice" : "Tip klijenta: Fizičko lice",
+        company ? "Firma: " + company : "",
         "Ime: " + name,
         "Telefon: " + phone,
         email ? "Email: " + email : "",
+        biztype ? "Tip poslovanja: " + biztype : "",
         topic ? "Tema: " + topic : "",
         "",
         message
@@ -248,10 +299,11 @@
 
       if (okBox) { okBox.textContent = tt("f_success"); okBox.hidden = false; }
       form.reset();
+      syncFieldsVisibility();
     });
   }
 
-  /* ----- Reveal on scroll ----- */
+  /* ----- Reveal on scroll (generičko, za ceo sajt) ----- */
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var revealObserver = null;
   if (!prefersReduced && "IntersectionObserver" in window) {
@@ -264,8 +316,7 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
   }
-  function observeReveals() {
-    var items = document.querySelectorAll(".reveal:not(.is-visible)");
+  function observeEls(items) {
     if (!revealObserver) { items.forEach(function (i) { i.classList.add("is-visible"); }); return; }
     var vh = window.innerHeight || 800;
     items.forEach(function (i) {
@@ -274,15 +325,50 @@
       else revealObserver.observe(i);
     });
   }
-  document.querySelectorAll(".section, .hero-card, .stat, .trust__item")
-    .forEach(function (el) { el.classList.add("reveal"); });
-  // Univerzalni data-reveal (sa opcionim data-delay u ms) za ceo sajt
-  document.querySelectorAll("[data-reveal]").forEach(function (el) {
-    el.classList.add("reveal");
-    var d = parseInt(el.getAttribute("data-delay"), 10);
-    if (d) el.style.setProperty("--reveal-delay", (d / 1000) + "s");
-  });
+  function observeReveals() {
+    observeEls(Array.prototype.slice.call(document.querySelectorAll(".reveal:not(.is-visible)")));
+  }
+
+  var REVEAL_STEP = 0.12; // razmak između elemenata, u sekundama
+
+  // Ceo blok kao jedna celina — samo ako nema sopstvene [data-reveal] stavke unutra
+  // (izbegava se dupli pomak: blok + pojedinačni elementi istovremeno)
+  document.querySelectorAll(".section, .hero-card, .stat, .trust__item, .footer, .brand-band, .partner-band")
+    .forEach(function (el) { if (!el.querySelector("[data-reveal]")) el.classList.add("reveal"); });
+
+  // Redom, jedan za drugim: pill, naslov, podnaslov, dugmad, pa kartice/stavke —
+  // onim redom kako se pojavljuju u HTML-u, u okviru iste sekcije (ili bloka
+  // obeleženog sa [data-reveal-scope], kad sekcija ima dve verzije — mobilnu/desktop).
+  (function () {
+    var scopeCounters = new Map();
+    document.querySelectorAll("[data-reveal]").forEach(function (el) {
+      el.classList.add("reveal");
+      var manualDelay = parseInt(el.getAttribute("data-delay"), 10);
+      if (manualDelay) {
+        el.style.setProperty("--reveal-delay", (manualDelay / 1000) + "s");
+        return;
+      }
+      var scope = el.closest("[data-reveal-scope], section, .footer, .brand-band, .partner-band") || document.body;
+      var i = scopeCounters.get(scope) || 0;
+      el.style.setProperty("--reveal-delay", (i * REVEAL_STEP).toFixed(2) + "s");
+      scopeCounters.set(scope, i + 1);
+    });
+  })();
+
   observeReveals();
+
+  // Dinamički generisane kartice (npr. proizvodi): kapirano stepenasto
+  // pojavljivanje. Poziva js/products.js posle svakog render-a grida.
+  window.svRevealCards = function (container) {
+    if (!container) return;
+    var cap = 5;
+    var items = Array.prototype.slice.call(container.children);
+    items.forEach(function (el, idx) {
+      el.classList.add("reveal");
+      el.style.setProperty("--reveal-delay", (Math.min(idx, cap) * REVEAL_STEP).toFixed(2) + "s");
+    });
+    observeEls(items);
+  };
 
   /* ----- Hero: stepenasto pojavljivanje (brojevi poslednji) ----- */
   (function heroFx() {
@@ -303,12 +389,20 @@
 
     if (prefersReduced || !("IntersectionObserver" in window)) {
       section.classList.add("is-visible");
+      setTimeout(function () { if (typeof positionProcessArrows === "function") positionProcessArrows(); }, 50);
       return;
     }
 
     var vbObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        section.classList.toggle("is-visible", entry.isIntersecting);
+        if (entry.isIntersecting) {
+          section.classList.add("is-visible");
+          vbObserver.unobserve(section);
+          /* Koraci procesa (ikonice) se pomeraju iz translateY(14px) u konačnu poziciju
+             tokom reveal animacije (do 0,6s kašnjenja + 0,4s trajanja) — strelice se
+             ponovo pozicioniraju tek kad se ta animacija potpuno završi. */
+          setTimeout(function () { if (typeof positionProcessArrows === "function") positionProcessArrows(); }, 1050);
+        }
       });
     }, { threshold: 0.25 });
     vbObserver.observe(section);
@@ -317,4 +411,33 @@
   /* ----- Godina u footeru ----- */
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
+
+  /* ----- #vas-brend: strelice tačno na sredini između ikonica susednih koraka -----
+     Strelica ostaje flex stavka iste veličine kao pre (da se raspored koraka ne pomera),
+     ali se njen svg apsolutno pozicionira na osnovu stvarnih ivica ikonica. */
+  function positionProcessArrows() {
+    document.querySelectorAll(".vb__process-list").forEach(function (list) {
+      var icons = Array.prototype.slice.call(list.querySelectorAll(".vb__process-ico"));
+      var arrows = Array.prototype.slice.call(list.querySelectorAll(".vb__process-arrow"));
+      if (!icons.length || !arrows.length) return;
+      var listRect = list.getBoundingClientRect();
+      if (!listRect.width) return;
+      arrows.forEach(function (arrow, i) {
+        var prevIcon = icons[i];
+        var nextIcon = icons[i + 1];
+        var svg = arrow.querySelector("svg");
+        if (!prevIcon || !nextIcon || !svg) return;
+        var pr = prevIcon.getBoundingClientRect();
+        var nr = nextIcon.getBoundingClientRect();
+        var sr = svg.getBoundingClientRect();
+        var midX = (pr.right + nr.left) / 2 - listRect.left;
+        var midY = (pr.top + pr.bottom) / 2 - listRect.top;
+        svg.style.left = (midX - sr.width / 2) + "px";
+        svg.style.top = (midY - sr.height / 2) + "px";
+      });
+    });
+  }
+  positionProcessArrows();
+  window.addEventListener("load", positionProcessArrows);
+  window.addEventListener("resize", positionProcessArrows);
 })();

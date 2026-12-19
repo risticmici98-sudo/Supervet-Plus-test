@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <noscript><style>.reveal, [data-reveal] { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#veterinar" data-i18n="skip">Preskoči na usluge</a>
@@ -31,8 +32,8 @@
           <li><a class="nav__link" href="index.html#proizvodi" data-i18n="nav_products">Proizvodi</a></li>
           <li><a class="nav__link" href="index.html#poslovna-saradnja" data-i18n="nav_partnership">Poslovna saradnja</a></li>
           <li><a class="nav__link" href="index.html#vas-brend" data-i18n="nav_private">Vaš brend</a></li>
-          <li><a class="nav__link" href="index.html#o-nama" data-i18n="nav_about">O nama</a></li>
           <li><a class="nav__link" href="index.html#kontakt" data-i18n="nav_contact">Kontakt</a></li>
+          <li><a class="nav__link" href="index.html#veterinar-grooming" data-i18n="nav_vetgroom">Veterinar i grooming</a></li>
         </ul>
       </nav>
 
@@ -58,11 +59,11 @@
     <!-- ============ NASLOV + TABOVI ============ -->
     <section class="section usluge">
       <div class="container">
-        <p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="us_eyebrow">USLUGE</span></p>
-        <h1 class="section__title" data-i18n="us_title">Naše usluge</h1>
-        <p class="section__lead us__intro" data-i18n="us_intro">Veterinarska ambulanta i salon za šišanje u Šapcu, na adresi Oslobođenja 10.</p>
+        <p class="eyebrow" data-reveal><span class="eyebrow__line"></span><span data-i18n="us_eyebrow">USLUGE</span></p>
+        <h1 class="section__title sec-title" data-reveal data-i18n="us_title">Naše usluge</h1>
+        <p class="section__lead us__intro sec-sub" data-reveal data-i18n="us_intro">Veterinarska ambulanta i salon za šišanje u Šapcu, na adresi Oslobođenja 10.</p>
 
-        <div class="svc-tabs" role="group" aria-label="Vrste usluga">
+        <div class="svc-tabs" data-reveal role="group" aria-label="Vrste usluga">
           <a class="svc-tab" href="#veterinar" data-i18n="us_tab_vet">Veterinar</a>
           <a class="svc-tab" href="#grooming" data-i18n="us_tab_groom">Grooming</a>
         </div>
@@ -72,9 +73,9 @@
     <!-- ============ VETERINAR ============ -->
     <section class="section svc-group" id="veterinar">
       <div class="container">
-        <h2 class="svc-group__title" data-i18n="us_tab_vet">Veterinar</h2>
+        <h2 class="svc-group__title" data-reveal data-i18n="us_tab_vet">Veterinar</h2>
         <div class="svc-grid">
-          <article class="svc svc--accent">
+          <article class="svc svc--accent" data-reveal>
             <span class="svc__badge" data-i18n="perk1_badge">Novi klijenti</span>
             <span class="svc__ic" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M4.5 3h3M12.5 3h3"/><path d="M10 15v1.5a4.5 4.5 0 0 0 9 0V15"/><circle cx="19.5" cy="13.5" r="2"/></svg>
@@ -82,42 +83,42 @@
             <h3 class="svc__name" data-i18n="svc_v1_t">Prvi pregled</h3>
             <p class="svc__desc" data-i18n="svc_v1_d">Besplatan za nove ljubimce. Upoznamo Vašeg ljubimca i damo prve savete.</p>
           </article>
-          <article class="svc">
+          <article class="svc" data-reveal>
             <span class="svc__ic" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9.5 4V3h5v1"/><path d="M8.5 12l2 2 4-4"/></svg>
             </span>
             <h3 class="svc__name" data-i18n="svc_v2_t">Opšti pregledi i kontrole</h3>
             <p class="svc__desc" data-i18n="svc_v2_d">Redovni pregledi i provera zdravlja.</p>
           </article>
-          <article class="svc">
+          <article class="svc" data-reveal>
             <span class="svc__ic" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l5 5"/><path d="M18.3 5.7l-2 2"/><path d="M6 21H3v-3l9.5-9.5 3 3L6 21z"/><path d="M8.5 13.5l3 3"/></svg>
             </span>
             <h3 class="svc__name" data-i18n="svc_v3_t">Vakcinacija i pasoš</h3>
             <p class="svc__desc" data-i18n="svc_v3_d">Vakcine i izdavanje pasoša za ljubimce.</p>
           </article>
-          <article class="svc">
+          <article class="svc" data-reveal>
             <span class="svc__ic" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></svg>
             </span>
             <h3 class="svc__name" data-i18n="svc_v4_t">Čipovanje</h3>
             <p class="svc__desc" data-i18n="svc_v4_d">Trajna i sigurna identifikacija Vašeg ljubimca.</p>
           </article>
-          <article class="svc">
+          <article class="svc" data-reveal>
             <span class="svc__ic" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V5.5z"/><path d="M9.3 11.6l1.9 1.9 3.5-3.7"/></svg>
             </span>
             <h3 class="svc__name" data-i18n="svc_v5_t">Zaštita od parazita</h3>
             <p class="svc__desc" data-i18n="svc_v5_d">Zaštita od buva, krpelja i crevnih parazita.</p>
           </article>
-          <article class="svc">
+          <article class="svc" data-reveal>
             <span class="svc__ic" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg>
             </span>
             <h3 class="svc__name" data-i18n="svc_v6_t">Kućne posete</h3>
             <p class="svc__desc" data-i18n="svc_v6_d">Veterinar dolazi na Vašu adresu na teritoriji Šapca.</p>
           </article>
-          <article class="svc">
+          <article class="svc" data-reveal>
             <span class="svc__ic" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M12 11V7a3 3 0 0 1 3-3"/></svg>
             </span>
@@ -125,12 +126,15 @@
             <p class="svc__desc" data-i18n="svc_v7_d">Preporuke za ishranu, higijenu i svakodnevnu negu.</p>
           </article>
         </div>
-        <div class="svc-cta">
-          <a class="btn btn--primary btn--pill" href="tel:+381640362230">
+        <div class="svc-cta" data-reveal>
+          <a class="sv-btn sv-btn--primary" href="tel:+381640362230">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.24 1z" fill="currentColor"/></svg>
             <span data-i18n="svc_book">Zakažite</span>
           </a>
-          <a class="btn btn--light btn--pill" href="index.html#kontakt" data-i18n="vet_send">Pošaljite upit</a>
+          <a class="sv-btn sv-btn--secondary" href="index.html#kontakt">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+            <span data-i18n="vet_send">Pošaljite upit</span>
+          </a>
         </div>
       </div>
     </section>
@@ -138,30 +142,30 @@
     <!-- ============ GROOMING ============ -->
     <section class="section svc-group svc-group--alt" id="grooming">
       <div class="container">
-        <h2 class="svc-group__title" data-i18n="us_tab_groom">Grooming</h2>
+        <h2 class="svc-group__title" data-reveal data-i18n="us_tab_groom">Grooming</h2>
         <div class="svc-grid svc-grid--photo">
-          <article class="svc-photo">
+          <article class="svc-photo" data-reveal>
             <div class="svc-photo__media"><img src="assets/images/usluge/groom-sisanje.webp" alt="Šišanje psa u salonu Supervet Plus" data-i18n-alt="svc_g1_alt" width="900" height="675" loading="lazy" decoding="async" /></div>
             <div class="svc-photo__body">
               <h3 class="svc__name" data-i18n="svc_g1_t">Šišanje i trimovanje</h3>
               <p class="svc__desc" data-i18n="svc_g1_d">Frizura po standardu rase ili po Vašoj želji, uz brigu o udobnosti ljubimca.</p>
             </div>
           </article>
-          <article class="svc-photo">
+          <article class="svc-photo" data-reveal>
             <div class="svc-photo__media"><img src="assets/images/usluge/groom-kupanje.webp" alt="Kupanje psa u salonu za šišanje" data-i18n-alt="svc_g2_alt" width="900" height="675" loading="lazy" decoding="async" /></div>
             <div class="svc-photo__body">
               <h3 class="svc__name" data-i18n="svc_g2_t">Kupanje i sušenje</h3>
               <p class="svc__desc" data-i18n="svc_g2_d">Blagi šamponi prilagođeni tipu kože i dlake, za čistog i mirisnog ljubimca.</p>
             </div>
           </article>
-          <article class="svc-photo">
+          <article class="svc-photo" data-reveal>
             <div class="svc-photo__media"><img src="assets/images/usluge/groom-usi-nokti.webp" alt="Nega ušiju i sečenje noktiju" data-i18n-alt="svc_g3_alt" width="900" height="675" loading="lazy" decoding="async" /></div>
             <div class="svc-photo__body">
               <h3 class="svc__name" data-i18n="svc_g3_t">Nega ušiju i noktiju</h3>
               <p class="svc__desc" data-i18n="svc_g3_d">Čišćenje ušiju i skraćivanje noktiju, da sprečimo infekcije.</p>
             </div>
           </article>
-          <article class="svc-photo">
+          <article class="svc-photo" data-reveal>
             <div class="svc-photo__media"><img src="assets/images/usluge/groom-koza-dlaka.webp" alt="Nega kože i dlake psa" data-i18n-alt="svc_g4_alt" width="900" height="675" loading="lazy" decoding="async" /></div>
             <div class="svc-photo__body">
               <h3 class="svc__name" data-i18n="svc_g4_t">Nega kože i dlake</h3>
@@ -169,31 +173,27 @@
             </div>
           </article>
         </div>
-        <p class="svc-note" data-i18n="groom_note">Koristimo naše Supervet Plus šampone, pH neutralne i bez parabena.</p>
-        <div class="svc-cta">
-          <a class="btn btn--primary btn--pill" href="tel:+381640362230">
+        <p class="svc-note" data-reveal data-i18n="groom_note">Koristimo naše Supervet Plus šampone, pH neutralne i bez parabena.</p>
+        <div class="svc-cta" data-reveal>
+          <a class="sv-btn sv-btn--primary" href="tel:+381640362230">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.24 1z" fill="currentColor"/></svg>
             <span data-i18n="svc_book">Zakažite</span>
           </a>
-          <a class="btn btn--light btn--pill" href="index.html#kontakt" data-i18n="vet_send">Pošaljite upit</a>
+          <a class="sv-btn sv-btn--secondary" href="index.html#kontakt">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+            <span data-i18n="vet_send">Pošaljite upit</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
-
-  <!-- ============ SLOGAN BRENDA ============ -->
-  <section class="brand-band" aria-label="Supervet Plus">
-    <div class="container">
-      <p class="brand-band__text" data-i18n="brand_slogan">Priroda zna kako da otera nepoželjne životinje, a da ih ne ubije.</p>
-    </div>
-  </section>
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
         <img class="footer__logo" src="assets/images/logo-transparent.webp" alt="Supervet Plus logo" width="141" height="56" loading="lazy" />
-        <p data-i18n="footer_about">Veterinarska ambulanta, pet shop i salon za šišanje u Šapcu. Tu su i naši prirodni proizvodi za pse i mačke.</p>
+        <p data-i18n="footer_about">Prirodni proizvodi za Vaše ljubimce, veterinarska ambulanta i salon za šišanje u Šapcu.</p>
         <div class="socials" aria-label="Društvene mreže">
           <a href="https://www.instagram.com/supervet.plus/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/></svg></a>
           <a href="https://facebook.com/supervetplus" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M14 8.5V7c0-.7.4-1 1.2-1H17V3h-2.4C12.3 3 11 4.4 11 6.6V8.5H9V12h2v9h3v-9h2.3l.5-3.5z" fill="currentColor"/></svg></a>
@@ -202,24 +202,23 @@
 
       <nav class="footer__col" aria-label="Proizvodi">
         <h3 data-i18n="footer_products_h">Proizvodi</h3>
-        <a href="proizvodi.html" data-i18n="cat_nega">Nega i lepota</a>
-        <a href="proizvodi.html" data-i18n="cat_zastita">Prirodna zaštita</a>
-        <a href="proizvodi.html" data-i18n="cat_poslastice">Poslastice</a>
-        <a href="proizvodi.html" data-i18n="footer_allproducts">Svi proizvodi</a>
+        <a href="proizvodi.html?kategorija=nega" data-i18n="cat_nega">Nega i lepota</a>
+        <a href="proizvodi.html?kategorija=zastita" data-i18n="cat_zastita">Prirodna zaštita</a>
+        <a href="proizvodi.html?kategorija=higijena" data-i18n="cat_higijena">Higijena doma</a>
+        <a href="proizvodi.html?kategorija=poslastice" data-i18n="cat_poslastice">Poslastice</a>
       </nav>
 
       <nav class="footer__col" aria-label="Usluge">
         <h3 data-i18n="footer_services_h">Usluge</h3>
-        <a href="usluge.html#veterinar" data-i18n="nav_vet">Veterinar</a>
-        <a href="usluge.html#grooming" data-i18n="nav_grooming">Grooming</a>
-        <a href="index.html#kontakt" data-i18n="nav_contact">Kontakt</a>
+        <a href="index.html#veterinar-grooming" data-i18n="nav_vet">Veterinar</a>
+        <a href="index.html#veterinar-grooming" data-i18n="nav_grooming">Grooming</a>
       </nav>
 
       <div class="footer__col">
         <h3 data-i18n="footer_contact_h">Kontakt</h3>
         <a href="tel:+381640362230">+381 64 03 62 230</a>
         <a href="mailto:office@supervetplus.rs">office@supervetplus.rs</a>
-        <p class="footer__muted"><span data-i18n="footer_addr">Oslobođenja 10, 15000 Šabac</span><br/><span data-i18n="footer_hours">Pon–Pet 9–19h, Sub 9–15h, nedeljom ne radimo</span></p>
+        <p class="footer__muted"><span data-i18n="footer_addr">Oslobođenja 10, 15000 Šabac</span><span class="footer__hours-line" data-i18n-html="footer_hours">Ponedeljak – Petak 9–19h<br>Subota 9–15h</span></p>
       </div>
     </div>
     <div class="footer__bottom">
