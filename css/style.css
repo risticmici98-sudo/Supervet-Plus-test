@@ -256,8 +256,7 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.12
   display: flex; flex-direction: column; justify-content: center;
   border-radius: 0; border: none; overflow: hidden;
   background-color: #F5F1E8;
-  background-image: url("../assets/images/hero-svetli.png");
-  background-image: image-set(url("../assets/images/hero-svetli.webp") type("image/webp"), url("../assets/images/hero-svetli.png") type("image/png"));
+  background-image: url("../assets/images/hero-svetli.webp");
   background-repeat: no-repeat; background-size: cover; background-position: center;
 }
 /* Na desktopu je slika CSS pozadina; <img> se prikazuje samo ispod 900px */
