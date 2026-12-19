@@ -2349,3 +2349,10 @@ body.modal-open { overflow: hidden; }
   .hero__img,.products-teaser__img { aspect-ratio:895 / 1120; }
   .biz__media .biz__photo { aspect-ratio:4 / 3; }
 }
+
+/* No invisible blocks during mobile momentum scroll; retain bottle and timeline animations. */
+@media (max-width:767px) {
+  .products-teaser .reveal,.biz .reveal,.vb .reveal:not(.vb__process-step),.kontakt .reveal,.vg .reveal,.section.reveal,.ps-hero .reveal,.ps-model.reveal,.svc-photo.reveal {
+    opacity:1 !important; transform:none !important; transition:none !important;
+  }
+}

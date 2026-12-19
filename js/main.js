@@ -528,7 +528,7 @@
 
 (function phoneImageLoading() {
   if (!window.matchMedia("(max-width: 767px)").matches) return;
-  document.querySelectorAll(".products-teaser__img,.biz__photo,.vb__bg").forEach(function(img) {
+  document.querySelectorAll(".products-teaser__img,.biz__photo,.vb__bg,.vg__img,.vshot__img").forEach(function(img) {
     img.setAttribute("loading","eager");
     img.setAttribute("fetchpriority","low");
   });
