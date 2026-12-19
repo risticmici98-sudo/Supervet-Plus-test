@@ -462,6 +462,8 @@
   window.addEventListener("orientationchange", setScreenH);
   window.addEventListener("load", setScreenH);
   if (mq.addEventListener) mq.addEventListener("change", setScreenH);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setScreenH);
+  window.addEventListener("pageshow", setScreenH);
 
   /* Telefon: koraci Vaš brend prelaze u okvir slike, da stoje na sredini slike */
   var proc = document.querySelector(".vb__text--mobile .vb__process");

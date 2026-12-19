@@ -2306,3 +2306,100 @@ body.modal-open { overflow: hidden; }
   /* Poslovna saradnja telefon: nova uspravna slika polica */
   .biz .biz__photo { object-fit: cover; object-position: center; }
 }
+
+/* ================= TELEFON (<=767px): proizvodi puna širina, saradnja traka ispod slike, hero proizvodi celi ================= */
+@media (max-width: 767px) {
+  /* 1. Supervet proizvodi */
+  .products-teaser__inner { padding-inline: 0; }
+  .products-teaser__text { padding-inline: 20px; }
+  .products-teaser__media { padding-top: 12px; width: 100%; align-items: stretch; }
+  .products-teaser .products-teaser__img {
+    position: absolute; left: 0; right: 0; top: 12px; bottom: 0; width: 100%; max-width: none;
+    height: auto !important; object-fit: cover; object-position: center bottom;
+  }
+  .products-teaser__caption { display: none; }
+
+  /* 2. Poslovna saradnja: slika, pa traka kao poslednji red */
+  .biz__grid { gap: 10px; }
+  .biz__media { flex: 1 1 0; min-height: 0; }
+  .biz .biz__photo {
+    position: static; flex: 1 1 0; min-height: 0; width: 100%; height: auto !important;
+    object-fit: cover; object-position: center top;
+  }
+  .biz__bar { flex: none; margin-top: 0; }
+  .biz__item { padding-top: 5px; padding-bottom: 5px; }
+  .biz__item-text { font-size: 12.5px; line-height: 1.35; }
+
+  /* 3. Hero */
+  .hero__img { object-fit: cover; object-position: center 35%; }
+  .hero__overlay { padding-top: 14px; padding-bottom: 10px; }
+  .hero__sub { margin-top: 6px; margin-bottom: 10px; }
+  .hero__copy .sv-btn + .sv-btn, .hero__btns { margin-top: 8px; }
+  .hero__cards, .hero__chips { margin-top: 10px; }
+}
+
+/* ================= TELEFON (<=767px): niske sekcije bez prelivanja ================= */
+@media (max-width: 767px) {
+  .biz .biz__bar { margin-bottom: 0; }
+  .biz__media { padding-bottom: 0; overflow: hidden; }
+  .biz__grid { padding-bottom: 0; }
+}
+@media (max-width: 767px) and (max-height: 720px) {
+  .kontakt { min-height: var(--screen-h); padding: 6px 0; overflow: hidden; }
+  .kontakt__inner { gap: 5px; }
+  .kontakt__grid { gap: 5px; }
+  .kontakt__card { padding: 7px 10px; }
+  .kontakt__form input, .kontakt__form select { min-height: 34px; padding-top: 4px; padding-bottom: 4px; }
+  .kontakt__form textarea { min-height: 34px; }
+  .kontakt__head .sec-title, .kontakt .sec-title { font-size: 26px; }
+  .vbc, .vbp { min-height: var(--screen-h); padding: 12px 0; }
+  .vbc__inner, .vbp__inner { gap: 10px; }
+  .vbc__item { padding: 6px 4px; }
+  .vbp__step { padding-bottom: 6px; }
+  .vbp__media { aspect-ratio: 2 / 1; max-height: 150px; }
+  .vbc__media { max-height: 150px; }
+  .ps-hero { min-height: var(--screen-h); }
+}
+
+/* ================= TELEFON (<=767px): slika u Poslovnoj saradnji raste, niske sekcije staju ================= */
+@media (max-width: 767px) {
+  .biz .biz__media { display: flex; flex-direction: column; overflow: visible; }
+  .biz .biz__media > picture { display: contents; }
+  .biz .biz__photo { flex: 1 1 0px !important; min-height: 0 !important; height: auto !important; max-height: none; width: 100%; object-fit: cover; object-position: center top; }
+}
+@media (max-width: 767px) and (max-height: 720px) {
+  .biz__inner { padding-top: 8px; padding-bottom: 8px; }
+  .biz .biz__bar { padding-top: 6px; padding-bottom: 6px; }
+  .vbp { padding-top: 8px; padding-bottom: 8px; }
+  .vbp__media, .vbp__media img { max-height: 120px; }
+  .ps-hero { display: flex; flex-direction: column; }
+  .ps-hero__inner { flex: 1 1 0; min-height: 0; }
+  .ps-hero__media, .ps-hero__media img { min-height: 0; }
+  .ps-models { padding-top: 12px; padding-bottom: 12px; }
+  .ps-models .container { gap: 10px; }
+  .b2b { padding-top: 16px; padding-bottom: 16px; }
+}
+
+@media (max-width: 767px) and (max-height: 760px) {
+  .kontakt { overflow: visible; }
+  .kontakt__inner { gap: 4px; }
+  .kontakt__grid { gap: 4px; }
+  .kontakt__card { padding: 6px 10px; }
+  .kontakt__info { gap: 3px; }
+  .kontakt__form textarea { min-height: 30px; }
+  .kontakt__map { min-height: 0; }
+  .b2b { padding-top: 10px; padding-bottom: 10px; }
+  .vbp__media, .vbp__media img { max-height: 100px; }
+}
+@media (max-width: 767px) and (max-height: 760px) {
+  /* Poslovna saradnja na niskim telefonima: tekst zbijen da slika polica dobije prostor */
+  .biz__inner { padding-top: 8px; padding-bottom: 8px; }
+  .biz__eyebrow--top { margin-bottom: 4px; }
+  .biz__top .biz__title, .biz__title { margin-bottom: 4px; }
+  .biz__sub { font-size: 13px; line-height: 1.3; }
+  .biz__item { padding-top: 3px; padding-bottom: 3px; }
+  .biz__item-text { font-size: 12px; line-height: 1.3; }
+  .biz__cta { margin-top: 4px; }
+  .biz__q2 { margin-bottom: 6px; }
+  .biz__grid { gap: 8px; }
+}
