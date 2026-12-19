@@ -1,0 +1,43 @@
+/* Vaš brend: kategorije, koraci i galerija */
+(function () {
+  var items = document.querySelectorAll(".vbc__item");
+  var img = document.getElementById("vbcImg");
+  var label = document.getElementById("vbcLabel");
+  Array.prototype.forEach.call(items, function (btn) {
+    btn.addEventListener("click", function () {
+      Array.prototype.forEach.call(items, function (b) { b.classList.remove("is-active"); });
+      btn.classList.add("is-active");
+      label.textContent = btn.getAttribute("data-label");
+      var src = btn.getAttribute("data-img");
+      if (img.getAttribute("src") === src) return;
+      img.classList.add("is-fading");
+      setTimeout(function () { img.src = src; img.onload = function () { img.classList.remove("is-fading"); }; }, 300);
+    });
+  });
+
+  var steps = document.querySelectorAll(".vbp__step");
+  var cur = 0, timer = null;
+  function setStep(i) {
+    Array.prototype.forEach.call(steps, function (s, k) { s.classList.toggle("is-active", k === i); });
+    cur = i;
+  }
+  function start() { stop(); timer = setInterval(function () { setStep((cur + 1) % steps.length); }, 3500); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+  Array.prototype.forEach.call(steps, function (s, k) {
+    s.addEventListener("mouseenter", function () { stop(); setStep(k); });
+    s.addEventListener("mouseleave", start);
+    s.addEventListener("click", function () { setStep(k); });
+  });
+  if (steps.length) start();
+
+  var track = document.getElementById("vbgTrack");
+  if (track) {
+    var step = function () { var f = track.querySelector("img"); return f ? f.getBoundingClientRect().width + 16 : 300; };
+    document.querySelector(".vbg__nav--prev").addEventListener("click", function () {
+      if (track.scrollLeft <= 2) track.scrollLeft = track.scrollWidth; else track.scrollBy({ left: -step() });
+    });
+    document.querySelector(".vbg__nav--next").addEventListener("click", function () {
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) track.scrollLeft = 0; else track.scrollBy({ left: step() });
+    });
+  }
+})();
