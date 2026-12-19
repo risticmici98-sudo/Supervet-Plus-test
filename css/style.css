@@ -2356,3 +2356,16 @@ body.modal-open { overflow: hidden; }
     opacity:1 !important; transform:none !important; transition:none !important;
   }
 }
+
+/* Stable phone viewport: no resizing every time Safari's toolbar moves. */
+@media (max-width:767px) {
+  :root { --mobile-screen:calc(100vh - var(--header-h) + 1px); }
+  @supports (height:100lvh) { :root { --mobile-screen:calc(100lvh - var(--header-h) + 1px); } }
+  html { scroll-behavior:auto; }
+  .biz__photo,.products-teaser__img {
+    -webkit-mask-image:linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    mask-image:linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    -webkit-mask-composite:source-over; mask-composite:add;
+  }
+  .hero__img,.biz__photo,.products-teaser__img,.vg__img,.vshot__img { filter:none; }
+}

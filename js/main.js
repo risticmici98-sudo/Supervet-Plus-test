@@ -480,50 +480,41 @@
   if (mq.addEventListener) mq.addEventListener("change", placeProc);
 })();
 
-/* Keep phone sections aligned to the actual visible viewport, including Safari's toolbar. */
+/* Stable layout height; do not resize whole page during a toolbar gesture. */
 (function syncMobileViewport() {
   var root = document.documentElement;
-  var header = document.querySelector(".site-header");
   var head = document.querySelector(".kontakt__head");
+  var header = document.querySelector(".site-header");
   var mq = window.matchMedia("(max-width: 767px)");
-  var vv = window.visualViewport;
-  var pending = false;
-  var viewportTimer;
+  var modern = window.CSS && CSS.supports("height", "100lvh");
+  var lastWidth = 0;
   function update() {
-    pending = false;
     if (!mq.matches) {
       root.style.removeProperty("--mobile-screen");
       root.style.removeProperty("--contact-head-height");
+      lastWidth = 0;
       return;
     }
     if (head) {
-      root.style.setProperty("--contact-head-height", Math.ceil(head.getBoundingClientRect().height) + "px");
+      var measured = Math.ceil(head.getBoundingClientRect().height) + "px";
+      if (root.style.getPropertyValue("--contact-head-height") !== measured) root.style.setProperty("--contact-head-height", measured);
     }
-    var active = document.activeElement;
-    if (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName) && (!active.type || !/^(radio|checkbox|button|submit)$/.test(active.type))) return;
-    if (vv && Math.abs(vv.scale - 1) > 0.02) return;
-    var visible = vv && vv.height ? vv.height : window.innerHeight;
-    var headerHeight = header ? header.getBoundingClientRect().height : 52;
-    var screen = Math.ceil(visible - headerHeight);
-    if (screen > 0 && root.style.getPropertyValue("--mobile-screen") !== screen + "px") {
-      root.style.setProperty("--mobile-screen", screen + "px");
+    if (modern) {
+      root.style.removeProperty("--mobile-screen");
+      return;
     }
+    var width = root.clientWidth;
+    if (width === lastWidth) return;
+    lastWidth = width;
+    var h = header ? header.getBoundingClientRect().height : 56;
+    root.style.setProperty("--mobile-screen", Math.ceil(window.innerHeight - h + 1) + "px");
   }
-  function schedule() {
-    window.clearTimeout(viewportTimer);
-    viewportTimer = window.setTimeout(function () {
-      if (!pending) { pending = true; window.requestAnimationFrame(update); }
-    }, 90);
-  }
-  window.addEventListener("resize", schedule, {passive:true});
-  window.addEventListener("orientationchange", schedule);
-  window.addEventListener("load", schedule);
-  window.addEventListener("pageshow", schedule);
-  document.addEventListener("focusout", schedule);
-  if (vv) { vv.addEventListener("resize", schedule); }
-  if (window.ResizeObserver && head) { var ro = new ResizeObserver(schedule); ro.observe(head); }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
-  schedule();
+  window.addEventListener("resize", update, {passive:true});
+  window.addEventListener("orientationchange", function () { lastWidth=0; window.setTimeout(update, 150); });
+  window.addEventListener("load", update);
+  if (window.ResizeObserver && head) { new ResizeObserver(update).observe(head); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+  update();
 })();
 
 (function phoneImageLoading() {
