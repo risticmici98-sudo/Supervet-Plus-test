@@ -2103,3 +2103,18 @@ body.modal-open { overflow: hidden; }
   .svc-group { min-height: var(--screen-h); display: flex; align-items: center; }
   .svc-group > .container { width: 100%; }
 }
+
+/* ================= TELEFON (<=767px): završni krug ================= */
+@media (max-width: 767px) {
+  /* Vaš brend hero: tekst gore, slika odmah ispod, bez praznine iznad */
+  .vbh { justify-content: flex-start; padding-top: 36px; }
+  .vbh__inner { padding: 0 16px 22px; }
+  /* Kraće uvodne sekcije = jedan ekran, sadržaj centriran */
+  .section.usluge { min-height: var(--screen-h); display: flex; align-items: center; }
+  .section.usluge > .container { width: 100%; }
+  .pp-hero { min-height: var(--screen-h); display: flex; align-items: center; }
+  .pp-hero > .container { width: 100%; }
+  /* Usluge grupe bar jedan ekran */
+  .svc-group { min-height: var(--screen-h); display: flex; align-items: center; }
+  .svc-group > .container { width: 100%; }
+}

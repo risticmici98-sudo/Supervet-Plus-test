@@ -443,6 +443,7 @@ function syncFirstRowHeight() {
   var grid = document.getElementById("allGrid");
   if (!grid) return;
   grid.style.gridAutoRows = "";
+  if (window.matchMedia("(max-width: 767px)").matches) return;
   var top = grid.getBoundingClientRect().top;
   var remaining = Math.round(window.innerHeight - top);
   grid.style.gridAutoRows = (remaining > 80 ? remaining : 80) + "px";
