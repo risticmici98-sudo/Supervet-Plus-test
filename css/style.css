@@ -1687,3 +1687,10 @@ body.modal-open { overflow: hidden; }
 /* Proizvodi: kartice se polako pojavljuju jedna za drugom */
 #allGrid .pcard.reveal { transition-duration: 1s, 1s; }
 
+
+/* Poslovna saradnja hero: veća slika proizvoda da popuni desnu stranu */
+@media (min-width: 981px) {
+  .ps-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 24px; }
+  .ps-hero__media { overflow: visible; }
+  .ps-hero__media img { width: 100%; max-width: none; }
+}
