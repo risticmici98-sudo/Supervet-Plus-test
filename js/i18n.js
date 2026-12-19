@@ -267,7 +267,9 @@ window.I18N = {
     footer_allproducts: "Svi proizvodi",
     footer_addr: "Oslobođenja 10, 15000 Šabac",
     footer_hours: "Ponedeljak – Petak 9–19h<br>Subota 9–15h",
-    footer_hours2: "Pon–Pet 9–19h, Sub 9–15h",
+    footer_hours2: "Ponedeljak–petak 9–19h, Subota 9–15h",
+    k_hours_wd: "Ponedeljak–petak 9–19h",
+    k_hours_sat: "Subota 9–15h",
     footer_rights: "Sva prava zadržana.",
     map_title: "Otvori u Google mapama",
 
@@ -568,7 +570,9 @@ window.I18N = {
     footer_allproducts: "All products",
     footer_addr: "Oslobođenja 10, 15000 Šabac",
     footer_hours: "Mon–Fri 9am–7pm, Sat 9am–3pm, closed Sundays",
-    footer_hours2: "Mon–Fri 9am–7pm, Sat 9am–3pm",
+    footer_hours2: "Monday–Friday 9am–7pm, Saturday 9am–3pm",
+    k_hours_wd: "Monday–Friday 9am–7pm",
+    k_hours_sat: "Saturday 9am–3pm",
     footer_rights: "All rights reserved.",
     map_title: "Open in Google Maps",
 
@@ -868,7 +872,9 @@ window.I18N = {
     footer_allproducts: "Все продукты",
     footer_addr: "Ослобођења 10, 15000 Шабац",
     footer_hours: "Пн–Пт 9:00–19:00, Сб 9:00–15:00, Вс выходной",
-    footer_hours2: "Пн–Пт 9:00–19:00, Сб 9:00–15:00",
+    footer_hours2: "Понедельник–пятница 9:00–19:00, Суббота 9:00–15:00",
+    k_hours_wd: "Понедельник–пятница 9:00–19:00",
+    k_hours_sat: "Суббота 9:00–15:00",
     footer_rights: "Все права защищены.",
     map_title: "Открыть в Google Maps",
 
