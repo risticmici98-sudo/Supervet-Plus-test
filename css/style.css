@@ -1831,7 +1831,7 @@ body.modal-open { overflow: hidden; }
 .k-mob { display: none; }
 
 @media (max-width: 767px) {
-  :root { --header-h: 60px; }
+  :root { --header-h: 52px; }
   .header__inner {
     height: var(--header-h); display: flex; justify-content: flex-start;
     gap: 9px; padding-inline: 13px;
