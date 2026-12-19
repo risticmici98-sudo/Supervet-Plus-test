@@ -364,13 +364,8 @@ function fillProductModal(p) {
     return "<li>" + item + "</li>";
   }).join("");
   var note = document.getElementById("pmodalNote");
-  if (p.protective && typeof window.t === "function" && window.t("product_note")) {
-    note.hidden = false;
-    note.textContent = window.t("product_note");
-  } else {
-    note.hidden = true;
-    note.textContent = "";
-  }
+  if (note) { note.hidden = true;
+    note.textContent = ""; }
   var askBtn = document.getElementById("pmodalAsk");
   askBtn.classList.remove("sv-btn--ready");
   askBtn.innerHTML =
