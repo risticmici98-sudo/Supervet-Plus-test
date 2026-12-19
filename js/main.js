@@ -479,3 +479,45 @@
   window.addEventListener("resize", placeProc);
   if (mq.addEventListener) mq.addEventListener("change", placeProc);
 })();
+
+/* Keep phone sections aligned to the actual visible viewport, including Safari's toolbar. */
+(function syncMobileViewport() {
+  var root = document.documentElement;
+  var header = document.querySelector(".site-header");
+  var head = document.querySelector(".kontakt__head");
+  var mq = window.matchMedia("(max-width: 767px)");
+  var vv = window.visualViewport;
+  var pending = false;
+  function update() {
+    pending = false;
+    if (!mq.matches) {
+      root.style.removeProperty("--mobile-screen");
+      root.style.removeProperty("--contact-head-height");
+      return;
+    }
+    if (head) {
+      root.style.setProperty("--contact-head-height", Math.ceil(head.getBoundingClientRect().height) + "px");
+    }
+    var active = document.activeElement;
+    if (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName) && (!active.type || !/^(radio|checkbox|button|submit)$/.test(active.type))) return;
+    if (vv && Math.abs(vv.scale - 1) > 0.02) return;
+    var visible = vv && vv.height ? vv.height : window.innerHeight;
+    var headerHeight = header ? header.getBoundingClientRect().height : 52;
+    var screen = Math.ceil(visible - headerHeight);
+    if (screen > 0 && root.style.getPropertyValue("--mobile-screen") !== screen + "px") {
+      root.style.setProperty("--mobile-screen", screen + "px");
+    }
+  }
+  function schedule() {
+    if (!pending) { pending = true; window.requestAnimationFrame(update); }
+  }
+  window.addEventListener("resize", schedule, {passive:true});
+  window.addEventListener("orientationchange", schedule);
+  window.addEventListener("load", schedule);
+  window.addEventListener("pageshow", schedule);
+  document.addEventListener("focusout", schedule);
+  if (vv) { vv.addEventListener("resize", schedule); vv.addEventListener("scroll", schedule); }
+  if (window.ResizeObserver && head) { var ro = new ResizeObserver(schedule); ro.observe(head); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  schedule();
+})();

@@ -2271,3 +2271,39 @@ body.modal-open { overflow: hidden; }
 @media (min-width:1600px) and (min-height:900px) {
   .hero { background-size: 100% auto; background-position: center bottom; }
 }
+
+/* Mobile contact: first viewport is the inquiry; contact details and map follow. */
+@media (max-width:767px) {
+  .kontakt { display:block; min-height:var(--mobile-screen); padding:18px 0 24px; }
+  .kontakt__inner { gap:16px; }
+  .kontakt__head { text-align:center; }
+  .kontakt__head-row { flex-direction:column; align-items:center; justify-content:center; gap:9px; margin-bottom:6px; }
+  .kontakt__head-row .kontakt__title { font-size:clamp(1.8rem,7.6vw,2.45rem); text-align:center; }
+  .kontakt__eyebrow { font-size:10.5px; padding:7px 13px; }
+  .kontakt__sub { font-size:14px; line-height:1.5; margin:0 auto; }
+  .kontakt__grid { display:block; }
+  .kontakt__form-card { min-height:max(0px,calc(var(--mobile-screen) - var(--contact-head-height,140px) - 52px)); padding:18px; }
+  .kontakt__form { flex:1; }
+  .kontakt__toggle { margin-bottom:14px; }
+  .kontakt__toggle-opt { min-height:42px; padding:8px 12px; font-size:13px; }
+  .kontakt__fields:not([hidden]) { flex:1; gap:14px; }
+  .kontakt__field { gap:4px; }
+  .kontakt__field label { font-size:12px; }
+  .kontakt__field input,.kontakt__field select { min-height:46px; height:46px; padding-inline:10px; }
+  .kontakt__field--msg { flex:1; }
+  .kontakt__field--msg textarea { flex:1; min-height:90px; height:auto; resize:vertical; }
+  .kontakt__submit { min-height:46px; margin-top:14px; }
+  .kontakt__side { display:flex; flex-direction:column; gap:14px; margin-top:36px; }
+  .kontakt__info { padding:18px; gap:12px; }
+  .kontakt__info-row { font-size:14px; line-height:1.5; gap:10px; }
+  .kontakt__info-row svg { width:18px; height:18px; }
+  .kontakt__map,.kontakt__map iframe { height:clamp(240px,35vh,340px); min-height:240px; }
+}
+@media (max-width:767px) and (max-height:700px) {
+  .kontakt__form-card { padding:14px; }
+  .kontakt__fields:not([hidden]) { gap:9px; }
+  .kontakt__toggle { margin-bottom:9px; }
+  .kontakt__field--msg textarea { min-height:65px; }
+  .kontakt__submit { margin-top:9px; }
+  .kontakt__sub { font-size:13px; }
+}
