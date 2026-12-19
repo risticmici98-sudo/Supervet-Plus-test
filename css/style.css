@@ -2233,3 +2233,76 @@ body.modal-open { overflow: hidden; }
   .vbh__inner { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-evenly; }
 }
 
+
+/* ================= TELEFON (<=767px): Vaš brend na početnoj, sve bočice cele dole oko luka, koraci na sredini slike ================= */
+@media (max-width: 767px) {
+  .vb__stage {
+    left: 0; right: 0; transform: none; width: 100%; height: 100%; aspect-ratio: auto;
+  }
+  .vb__bg { object-fit: cover; object-position: right bottom; }
+  .vb__bottle--pumpica { --l: 66% !important; --b: 15% !important; --h: 27% !important; }
+  .vb__bottle--cilibar { --l: 80% !important; --b: 14.8% !important; --h: 29% !important; }
+  .vb__bottle--tuba { --l: 92% !important; --b: 15% !important; --h: 25% !important; }
+  .vb__bottle--tegla { --l: 71% !important; --b: 3% !important; --h: 16% !important; }
+  .vb__bottle--krema { --l: 87% !important; --b: 2.8% !important; --h: 13% !important; }
+  .vb__stage > .vb__process {
+    position: absolute; left: 50%; top: 30%; transform: translate(-50%, -50%);
+    z-index: 3; width: auto; max-width: 90%; margin: 0; text-align: left;
+  }
+  .vb__stage > .vb__process .vb__process-divider { display: none; }
+  .vb__stage > .vb__process .vb__process-list { flex-direction: column; align-items: center; gap: 4px; }
+  .vb__stage > .vb__process .vb__process-step {
+    flex-direction: row; align-items: center; gap: 8px; padding: 7px 12px 7px 10px;
+    background: rgba(255, 255, 255, .9); border-radius: 999px; box-shadow: 0 4px 14px -6px rgba(13, 31, 21, .35);
+  }
+  .vb__stage > .vb__process .vb__process-arrow { display: flex; align-items: center; justify-content: center; width: 18px; height: 16px; margin-left: 0; }
+  .vb__stage > .vb__process .vb__process-arrow svg { position: static; left: auto; top: auto; width: 16px; height: 16px; transform: rotate(90deg); color: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+}
+
+/* ================= TELEFON (<=767px): slike popunjavaju ostatak sekcije (i na nižim ekranima) ================= */
+@media (max-width: 767px) {
+  .products-teaser__media { padding-bottom: 0; }
+  .products-teaser .products-teaser__img { height: 100% !important; flex: 1 1 0; aspect-ratio: auto; align-self: stretch; }
+  .biz__media { min-height: 0; }
+  .biz .biz__photo { flex: 1 1 0; height: 100% !important; min-height: 0; aspect-ratio: auto; object-fit: cover; }
+  /* Koraci iznad bočica */
+  .vb__stage > .vb__process { top: 27%; }
+}
+@media (max-width: 767px) and (max-height: 720px) {
+  .vb__stage > .vb__process { top: 25%; transform: translate(-50%, -50%) scale(.88); }
+  .kontakt { padding: 8px 0; }
+  .kontakt__inner { gap: 6px; }
+  .kontakt__sub { display: none; }
+  .kontakt__grid { gap: 6px; }
+  .kontakt__card { padding: 8px 12px; }
+  .kontakt__form textarea { min-height: 40px; }
+  .kontakt__map { min-height: 0; }
+}
+@media (max-width: 767px) {
+  /* Hero telefon: nova uspravna slika, proizvodi i životinje uz dno */
+  .hero__img { object-fit: cover; object-position: center bottom; }
+}
+@media (max-width: 767px) {
+  .products-teaser__media { position: relative; }
+  .products-teaser .products-teaser__img { position: absolute; left: 0; right: 0; top: 14px; bottom: 0; height: auto !important; width: 100%; }
+  .biz__media { position: relative; }
+  .biz .biz__photo { position: absolute; left: 0; right: 0; top: 0; bottom: 0; width: 100%; height: auto !important; object-fit: cover; }
+  .biz__bar { position: relative; z-index: 1; }
+}
+@media (max-width: 767px) and (max-height: 720px) {
+  .vb__stage > .vb__process { top: 17%; }
+}
+@media (max-width: 767px) {
+  .products-teaser__media { position: relative !important; }
+  .products-teaser .products-teaser__img { bottom: 30px; }
+  .products-teaser__caption { position: absolute; left: 0; right: 0; bottom: 4px; margin: 0; text-align: center; }
+  .biz__media { position: relative !important; }
+}
+@media (max-width: 767px) {
+  /* Supervet proizvodi telefon: nova uspravna slika, svih 5 proizvoda uz dno */
+  .products-teaser .products-teaser__img { object-fit: cover; object-position: center bottom; -webkit-mask-image: none; mask-image: none; }
+}
+@media (max-width: 767px) {
+  /* Poslovna saradnja telefon: nova uspravna slika polica */
+  .biz .biz__photo { object-fit: cover; object-position: center; }
+}

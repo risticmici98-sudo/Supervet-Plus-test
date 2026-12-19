@@ -445,3 +445,35 @@
   window.addEventListener("load", positionProcessArrows);
   window.addEventListener("resize", positionProcessArrows);
 })();
+
+/* Telefon: visina ekrana po stvarnom vidljivom delu (iOS Safari trake) */
+(function () {
+  var mq = window.matchMedia("(max-width: 767px)");
+  function setScreenH() {
+    var root = document.documentElement;
+    if (!mq.matches) { root.style.removeProperty("--screen-h"); return; }
+    var header = document.querySelector(".site-header");
+    var hh = header ? header.getBoundingClientRect().height : 57;
+    var vh = window.innerHeight;
+    root.style.setProperty("--screen-h", Math.round(vh - hh) + "px");
+  }
+  setScreenH();
+  window.addEventListener("resize", setScreenH);
+  window.addEventListener("orientationchange", setScreenH);
+  window.addEventListener("load", setScreenH);
+  if (mq.addEventListener) mq.addEventListener("change", setScreenH);
+
+  /* Telefon: koraci Vaš brend prelaze u okvir slike, da stoje na sredini slike */
+  var proc = document.querySelector(".vb__text--mobile .vb__process");
+  var stage = document.getElementById("vbStage");
+  var home = proc ? proc.parentNode : null;
+  var next = proc ? proc.nextSibling : null;
+  function placeProc() {
+    if (!proc || !stage) return;
+    if (mq.matches) { if (proc.parentNode !== stage) stage.appendChild(proc); }
+    else if (proc.parentNode !== home) { home.insertBefore(proc, next); }
+  }
+  placeProc();
+  window.addEventListener("resize", placeProc);
+  if (mq.addEventListener) mq.addEventListener("change", placeProc);
+})();
