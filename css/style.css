@@ -1812,3 +1812,9 @@ body.modal-open { overflow: hidden; }
   .vbg__track img { max-height: calc(100vh - var(--header-h) - 200px); }
 }
 .vbc__cta { margin-top: 24px; } .vbc__cta p { margin: 0 0 12px; font-size: .95rem; color: #3c4a40; }
+/* Vaš brend hero: slika široka kao header, bez sečenja */
+@media (min-width: 981px) {
+  .vbh { background: #F5F1E8; }
+  .vbh::before { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(1192px, calc(100vw - 48px), calc((100vh - var(--header-h) - 48px) * 8 / 3)); aspect-ratio: 8 / 3; background: url("../assets/images/vas-brend/vb-hero.webp") center / cover no-repeat; border-radius: var(--radius-lg); }
+  .vbh__inner { position: relative; z-index: 1; }
+}
