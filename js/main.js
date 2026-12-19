@@ -101,10 +101,14 @@
   })();
 
   /* ----- Aktivan link u navigaciji na skrol ----- */
-  var sections = ["proizvodi", "veterinar", "grooming", "kontakt", "poslovna-saradnja"]
-    .map(function (id) { return document.getElementById(id); })
-    .filter(Boolean);
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav__link"));
+  /* Sekcije na istoj stranici na koje vodi meni (href="#id") */
+  var sections = navLinks
+    .map(function (l) {
+      var href = l.getAttribute("href") || "";
+      return href.charAt(0) === "#" && href.length > 1 ? document.getElementById(href.slice(1)) : null;
+    })
+    .filter(function (s) { return s && s.id !== "top"; });
 
   /* Aktivna stavka prema trenutnoj stranici (za linkove koji vode na druge strane, bez #) */
   (function activeByPage() {
