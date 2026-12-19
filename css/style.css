@@ -1694,3 +1694,21 @@ body.modal-open { overflow: hidden; }
   .ps-hero__media { overflow: visible; }
   .ps-hero__media img { width: 100%; max-width: none; }
 }
+
+/* Poslovna saradnja hero: traka sa kategorijama na dnu */
+@media (min-width: 981px) {
+  .ps-hero { height: auto; min-height: calc(100vh - var(--header-h)); flex-direction: column; align-items: stretch; }
+  .ps-hero__inner { flex: 1; align-content: center; }
+}
+.ps-cats { display: grid; grid-template-columns: repeat(5, 1fr); max-width: 1232px; width: calc(100% - 48px); margin: 0 auto 24px; background: #fff; border-radius: 14px; box-shadow: 0 6px 24px rgba(30, 60, 40, .07); }
+.ps-cats a { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 10px; color: #1d2b22; text-decoration: none; font-weight: 600; font-size: .92rem; transition: color .2s, background .2s; }
+.ps-cats a:first-child { border-radius: 14px 0 0 14px; } .ps-cats a:last-child { border-radius: 0 14px 14px 0; }
+.ps-cats a + a { border-left: 1px solid #ece6d8; }
+.ps-cats a:hover { color: #1E6B38; background: #f7f4ec; }
+.ps-cats svg { width: 22px; height: 22px; flex: none; fill: none; stroke: #1E6B38; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 980px) {
+  .ps-cats { grid-template-columns: 1fr 1fr; }
+  .ps-cats a { justify-content: flex-start; border-radius: 0 !important; border-left: 0 !important; border-top: 1px solid #ece6d8; }
+  .ps-cats a:nth-child(-n+2) { border-top: 0; }
+  .ps-cats a:last-child { grid-column: 1 / -1; }
+}
