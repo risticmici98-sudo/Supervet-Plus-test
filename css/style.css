@@ -1818,3 +1818,9 @@ body.modal-open { overflow: hidden; }
   .vbh::before { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(1192px, calc(100vw - 48px), calc((100vh - var(--header-h) - 48px) * 8 / 3)); aspect-ratio: 8 / 3; background: url("../assets/images/vas-brend/vb-hero.webp") center / cover no-repeat; border-radius: var(--radius-lg); }
   .vbh__inner { position: relative; z-index: 1; }
 }
+@media (min-width: 981px) {
+  .vbh { background: #ECDFD2; }
+  .vbh::before { border-radius: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%); mask-composite: intersect; }
+}
