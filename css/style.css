@@ -2118,3 +2118,26 @@ body.modal-open { overflow: hidden; }
   .svc-group { min-height: var(--screen-h); display: flex; align-items: center; }
   .svc-group > .container { width: 100%; }
 }
+
+/* ================= TELEFON (<=767px): kontakt na jedan ekran, grooming tekst pre slike ================= */
+@media (max-width: 767px) {
+  .kontakt { padding: 16px 0; }
+  .kontakt__inner { gap: 10px; }
+  .kontakt__head-row { gap: 6px; }
+  .kontakt__sub { margin-top: 6px; }
+  .kontakt__grid { gap: 10px; }
+  .kontakt__card { padding: 12px 14px; }
+  .kontakt__toggle { margin-bottom: 8px; }
+  .kontakt__row--2 { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kontakt__fields { gap: 5px; }
+  .kontakt__field input, .kontakt__field select { height: 36px; min-height: 36px; }
+  .kontakt__field--msg textarea { height: 40px; min-height: 40px; }
+  .kontakt__submit { margin-top: 8px; height: 40px; min-height: 40px; }
+  .kontakt__side { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 10px; align-items: stretch; }
+  .kontakt__info { gap: 6px; justify-content: center; }
+  .kontakt__info-row { font-size: 12.5px; gap: 8px; }
+  .kontakt__map, .kontakt__map iframe { height: 100%; min-height: 120px; }
+  /* Grooming kartice: tekst gore, slika ispod */
+  .svc-photo__body { order: 1; }
+  .svc-photo__media { order: 2; }
+}
