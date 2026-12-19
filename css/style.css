@@ -1721,3 +1721,9 @@ body.modal-open { overflow: hidden; }
   .ps-model__title { font-size: 1.25rem; }
   .ps-model__desc { font-size: .92rem; }
 }
+
+/* Kako započinjemo saradnju: crta i iznad poslednjeg koraka */
+@media (min-width: 761px) {
+  .ps-step:last-child .ps-step__line { display: block; }
+  .ps-step:last-child.is-active .ps-step__line-fill { transform: scaleX(1); transition-delay: .3s; }
+}
