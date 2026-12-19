@@ -48,13 +48,13 @@ function badgeLabel(key) {
 var PRODUCTS = [
   /* --- Nega i lepota --- */
   { slug: "basic-shampoo", name: "Basic Shampoo", cat: "Nega i lepota",
-    desc: { sr: "pH neutralan šampon za svaku vrstu dlake.", en: "A pH-neutral shampoo for every coat type." },
+    desc: { sr: "Šampon za svaku vrstu dlake.", en: "A pH-neutral shampoo for every coat type." },
     details: { sr: ["Formulisan je za sve tipove dlake.", "Čini dlaku čistom i mekanom na dodir.", "pH neutralan.", "Bez parabena.", "Pakovanje 200 ml."],
                en: ["Formulated for all coat types.", "It leaves the coat clean and soft to the touch.", "pH-neutral.", "Paraben-free.", "200 ml pack."] },
     img: "assets/images/proizvodi/basic-shampoo.webp",
     badges: ["ph", "noparab", "noalc"] },
   { slug: "sensitive-shampoo", name: "Sensitive Shampoo", cat: "Nega i lepota", top5: true,
-    desc: { sr: "Blag šampon za osetljivu kožu, bez parabena i alkohola.", en: "A gentle shampoo for sensitive skin, free of parabens and alcohol." },
+    desc: { sr: "Blag šampon za osetljivu kožu.", en: "A gentle shampoo for sensitive skin, free of parabens and alcohol." },
     details: { sr: ["Formulisan je za pse sa osetljivom kožom.", "Ne izaziva svrab, blaga formula koja ne šteti koži.", "pH neutralan.", "Bez parabena.", "Pakovanje 200 ml."],
                en: ["Formulated for dogs with sensitive skin.", "It does not cause itching, a gentle formula that is kind to the skin.", "pH-neutral.", "Paraben-free.", "200 ml pack."] },
     img: "assets/images/proizvodi/sensitive-shampoo.webp",
@@ -72,19 +72,19 @@ var PRODUCTS = [
     img: "assets/images/proizvodi/puppy-shampoo.webp",
     badges: ["ph", "noparab", "noalc"] },
   { slug: "pet-cologne-beauty", name: "Pet Cologne Beauty", cat: "Nega i lepota",
-    desc: { sr: "Miris za dlaku posle kupanja, bez alkohola.", en: "A light scent for the coat after a bath, alcohol-free." },
+    desc: { sr: "Miris za dlaku posle kupanja.", en: "A light scent for the coat after a bath, alcohol-free." },
     details: { sr: ["Blagi mirisni sprej namenjen osvežavanju dlake i kože ljubimca.", "Sa hidratantnom kremom, sadrži aloe veru.", "Čuva higijenu ljubimca između kupanja.", "Ne isušuje kožu.", "Bez alkohola.", "Pakovanje 100 ml."],
                en: ["A gentle scented spray for freshening your pet's coat and skin.", "With a moisturising cream, it contains aloe vera.", "It helps keep your pet fresh between baths.", "It does not dry the skin.", "Alcohol-free.", "100 ml pack."] },
     img: "assets/images/proizvodi/pet-cologne-beauty.webp",
     badges: ["noalc", "noparab"] },
   { slug: "pet-cologne-elegant", name: "Pet Cologne Elegant", cat: "Nega i lepota",
-    desc: { sr: "Miris za dlaku posle kupanja, bez alkohola.", en: "A light scent for the coat after a bath, alcohol-free." },
+    desc: { sr: "Miris za dlaku posle kupanja.", en: "A light scent for the coat after a bath, alcohol-free." },
     details: { sr: ["Blagi mirisni sprej namenjen osvežavanju dlake i kože ljubimca.", "Sa hidratantnom kremom, sadrži aloe veru.", "Čuva higijenu ljubimca između kupanja.", "Ne isušuje kožu.", "Bez alkohola.", "Pakovanje 100 ml."],
                en: ["A gentle scented spray for freshening your pet's coat and skin.", "With a moisturising cream, it contains aloe vera.", "It helps keep your pet fresh between baths.", "It does not dry the skin.", "Alcohol-free.", "100 ml pack."] },
     img: "assets/images/proizvodi/pet-cologne-elegant.webp",
     badges: ["noalc", "noparab"] },
   { slug: "pet-cologne-fresh", name: "Pet Cologne Fresh", cat: "Nega i lepota",
-    desc: { sr: "Miris za dlaku posle kupanja, bez alkohola.", en: "A light scent for the coat after a bath, alcohol-free." },
+    desc: { sr: "Miris za dlaku posle kupanja.", en: "A light scent for the coat after a bath, alcohol-free." },
     details: { sr: ["Blagi mirisni sprej namenjen osvežavanju dlake i kože ljubimca.", "Sa hidratantnom kremom, sadrži aloe veru.", "Čuva higijenu ljubimca između kupanja.", "Ne isušuje kožu.", "Bez alkohola.", "Pakovanje 100 ml."],
                en: ["A gentle scented spray for freshening your pet's coat and skin.", "With a moisturising cream, it contains aloe vera.", "It helps keep your pet fresh between baths.", "It does not dry the skin.", "Alcohol-free.", "100 ml pack."] },
     img: "assets/images/proizvodi/pet-cologne-fresh.webp",
@@ -102,7 +102,7 @@ var PRODUCTS = [
     img: "assets/images/proizvodi/dental-fresh.webp",
     badges: ["noalc"] },
   { slug: "vlazne-maramice", name: "Vlažne maramice", nameEn: "Wet Wipes", cat: "Nega i lepota",
-    desc: { sr: "Maramice za brzo čišćenje šapa i dlake, bez alkohola.", en: "Wipes for a quick clean of paws and coat, alcohol-free." },
+    desc: { sr: "Za brzo čišćenje šapa i dlake.", en: "Wipes for a quick clean of paws and coat, alcohol-free." },
     details: { sr: ["VAF! vlažne maramice.", "Smišljene su za detaljno čišćenje dlake, šapa i ostalih delova tela ljubimca.", "Neutralizator mirisa.", "Nežan losion bez alkohola.", "Pakovanje 50 kom."],
                en: ["VAF! wet wipes.", "Made for thorough cleaning of the coat, paws and other parts of your pet's body.", "An odour neutraliser.", "A gentle alcohol-free lotion.", "Pack of 50."] },
     img: "assets/images/proizvodi/vlazne-maramice.webp",
@@ -110,37 +110,37 @@ var PRODUCTS = [
 
   /* --- Prirodna zaštita --- */
   { slug: "super-trio-protector", name: "Super-Trio Protector", cat: "Prirodna zaštita", top5: true, protective: true,
-    desc: { sr: "Prirodna zaštita od krpelja, buva i komaraca.", en: "Natural protection from ticks, fleas and mosquitoes." },
+    desc: { sr: "Zaštita od krpelja, buva i komaraca.", en: "Natural protection from ticks, fleas and mosquitoes." },
     details: { sr: ["Sprej za prirodnu zaštitu pasa od buva, krpelja i komaraca.", "Svojim mirisima štiti psa tokom boravka napolju od prisustva insekata.", "Može se koristiti i nekoliko puta dnevno, sadrži aloe veru koja čuva kožu i dlaku.", "Pakovanje 100 ml."],
                en: ["A spray for natural protection of dogs from fleas, ticks and mosquitoes.", "Its scents help protect the dog while outdoors from the presence of insects.", "It can be used several times a day, and contains aloe vera that cares for the skin and coat.", "100 ml pack."] },
     img: "assets/images/proizvodi/super-trio-protector.webp",
     badges: ["barrier"] },
   { slug: "super-protector-pas", name: "Super Protector za pse", nameEn: "Super Protector for dogs", cat: "Prirodna zaštita", protective: true,
-    desc: { sr: "Kapi za pse koje teraju krpelje i buve.", en: "Drops for dogs that keep ticks and fleas away." },
+    desc: { sr: "Kapi koje teraju krpelje i buve.", en: "Drops for dogs that keep ticks and fleas away." },
     details: { sr: ["Prirodna zaštita na bazi ulja za pse od 2-10 kg / 10-20 kg / 20+ kg.", "Protiv buva i krpelja.", "Nim ulje i ulje lavande koje sprečava boravak buva i krpelja.", "Ne ubija ih, stvara efekat barijere."],
                en: ["Oil-based natural protection for dogs of 2-10 kg / 10-20 kg / 20+ kg.", "Against fleas and ticks.", "Neem oil and lavender oil that help keep fleas and ticks away.", "It does not kill them, it creates a barrier effect."] },
     img: "assets/images/proizvodi/super-protector-psi.webp",
     badges: ["barrier"] },
   { slug: "super-protector-macka", name: "Super Protector za mačke", nameEn: "Super Protector for cats", cat: "Prirodna zaštita", protective: true,
-    desc: { sr: "Kapi za mačke koje teraju krpelje i buve.", en: "Drops for cats that keep ticks and fleas away." },
+    desc: { sr: "Kapi koje teraju krpelje i buve.", en: "Drops for cats that keep ticks and fleas away." },
     details: { sr: ["Prirodna zaštita na bazi ulja za mačke do 7 kg protiv buva i krpelja.", "Neem ulje i ulje lavande koje sprečava boravak buva i krpelja.", "Ne ubija ih, stvara efekat barijere.", "SPOT ON 5x3 ml."],
                en: ["Oil-based natural protection for cats up to 7 kg, against fleas and ticks.", "Neem oil and lavender oil that help keep fleas and ticks away.", "It does not kill them, it creates a barrier effect.", "Spot-on 5x3 ml."] },
     img: "assets/images/proizvodi/super-protector-macke.webp",
     badges: ["barrier"] },
   { slug: "calming-spray", name: "Calming Spray", cat: "Prirodna zaštita", top5: true,
-    desc: { sr: "Umiruje psa i mačku u stresnim situacijama.", en: "Calms dogs and cats in stressful moments." },
+    desc: { sr: "Umiruje u stresnim situacijama.", en: "Calms dogs and cats in stressful moments." },
     details: { sr: ["Formulisan je kao dodatni proizvod za podršku, a ne medicinski tretman.", "Stvara umirujuću sredinu posebno u stresnim situacijama (grmljavina, pirotehnika, vožnja autom…).", "Nežnog mirisa sa ekstraktom kamilice i mirisom lavande.", "Pakovanje 100 ml."],
                en: ["Formulated as an extra support product, not a medical treatment.", "It helps create a calmer setting especially in stressful moments (thunder, fireworks, a car ride…).", "A mild scent, with chamomile extract and lavender.", "100 ml pack."] },
     img: "assets/images/proizvodi/calming-spray.webp",
     badges: ["noalc"] },
   { slug: "super-chew-stop", name: "Super Chew Stop", cat: "Prirodna zaštita",
-    desc: { sr: "Sprej koji odvraća psa od griženja nameštaja i stvari po kući.", en: "A spray that keeps your dog from chewing furniture and things around the house." },
+    desc: { sr: "Sprej koji odvraća psa od griženja nameštaja.", en: "A spray that keeps your dog from chewing furniture and things around the house." },
     details: { sr: ["Štiti područje i odbija pse od mesta koja vole da grizu.", "Čuva stvari i nameštaj.", "Preparat je potpuno prirodan, bez kiselina i aroma koje mogu štetno da utiču na životinju.", "Ne ostavlja fleke.", "Pakovanje 500 ml."],
                en: ["It protects the area and keeps dogs away from spots they like to chew.", "It helps keep belongings and furniture safe.", "The product is completely natural, with no acids or scents that could harm an animal.", "It does not leave stains.", "500 ml pack."] },
     img: "assets/images/proizvodi/super-chew-stop.webp",
     badges: [] },
   { slug: "trening-kapi", name: "Trening kapi", nameEn: "Training Drops", cat: "Prirodna zaštita",
-    desc: { sr: "Uče štene da obavlja nuždu na mestu koje Vi odredite.", en: "Teach a puppy to do its business in the spot you choose." },
+    desc: { sr: "Uče štene gde da obavlja nuždu.", en: "Teach a puppy to do its business in the spot you choose." },
     details: { sr: ["Formulisano za pse i mačke kako bi naučili da vrše nuždu na mestu na kojem želite.", "Pakovanje 30 ml."],
                en: ["Formulated for dogs and cats, to help them learn to toilet in the place you want.", "30 ml pack."] },
     img: "assets/images/proizvodi/trening-kapi.webp",
@@ -149,7 +149,7 @@ var PRODUCTS = [
   /* --- Higijena doma --- */
   { slug: "floor-cleaner-combo", name: "Universal Floor Cleaner i Insect Stop Floor Cleaner", nameEn: "Universal Floor Cleaner and Insect Stop Floor Cleaner", cat: "Higijena doma",
     desc: {
-      sr: "Sredstvo za pranje svih podova po kojima ljubimci hodaju.",
+      sr: "Sredstvo za pranje svih podova.",
       en: "A cleaner for all the floors your pets walk on."
     },
     details: {
@@ -161,7 +161,7 @@ var PRODUCTS = [
     img: "assets/images/proizvodi/floor-cleaner.webp",
     badges: ["barrier"] },
   { slug: "super-urine-stain-and-odor-eliminator", name: "Super Urine Stain and Odor Eliminator", cat: "Higijena doma",
-    desc: { sr: "Uklanja mrlje i neutrališe miris urina.", en: "Removes stains and neutralises urine odour." },
+    desc: { sr: "Uklanja mrlje i miris urina.", en: "Removes stains and neutralises urine odour." },
     details: { sr: ["Uklanja mrlje i neutrališe miris mokraće.", "Preparat je potpuno bezbedan, bez kiselina i aroma koje mogu štetno da utiču na životinju.", "Ne ostavlja fleke.", "Pakovanje 500 ml."],
                en: ["It removes stains and neutralises the smell of urine.", "The product is completely safe, with no acids or scents that could harm an animal.", "It does not leave stains.", "500 ml pack."] },
     img: "assets/images/proizvodi/super-urine-stain.webp",
@@ -169,13 +169,13 @@ var PRODUCTS = [
 
   /* --- Poslastice (prirodne dimljene) --- */
   { slug: "dimljena-svinjska-kost", name: "Dimljena svinjska kost", nameEn: "Smoked Pork Bone", cat: "Poslastice",
-    desc: { sr: "Prirodna dimljena poslastica za duže žvakanje.", en: "A naturally smoked treat for longer chewing." },
+    desc: { sr: "Prirodna dimljena poslastica.", en: "A naturally smoked treat for longer chewing." },
     details: { sr: ["Dimljene prirodne poslastice od pažljivo biranih, sušenih sastojaka.", "Bez veštačkih aditiva, boja i konzervansa - samo čista, nutritivno bogata užina.", "Idealne su kao nagrada tokom treninga ili kao svakodnevna poslastica.", "Ukusne, lako svarljive i prilagođene potrebama Vašeg ljubimca.", "Pakovanje 1 kom."],
                en: ["Naturally smoked treats made from carefully chosen, dried ingredients.", "No artificial additives, colours or preservatives - just a clean, nutrient-rich snack.", "Ideal as a training reward or as an everyday treat.", "Tasty, easy to digest and suited to your pet's needs.", "Pack of 1."] },
     img: "assets/images/proizvodi/dimljena-svinjska-kost.webp",
     badges: ["smoked"] },
   { slug: "dimljene-pilece-nogice", name: "Dimljene pileće nogice", nameEn: "Smoked Chicken Feet", cat: "Poslastice",
-    desc: { sr: "Hrskava dimljena poslastica za pse.", en: "A crunchy smoked treat for dogs." },
+    desc: { sr: "Hrskava dimljena poslastica.", en: "A crunchy smoked treat for dogs." },
     details: { sr: ["Dimljene prirodne poslastice od pažljivo biranih, sušenih sastojaka.", "Bez veštačkih aditiva, boja i konzervansa - samo čista, nutritivno bogata užina.", "Idealne su kao nagrada tokom treninga ili kao svakodnevna poslastica.", "Ukusne, lako svarljive i prilagođene potrebama Vašeg ljubimca.", "Pakovanje 50 kom."],
                en: ["Naturally smoked treats made from carefully chosen, dried ingredients.", "No artificial additives, colours or preservatives - just a clean, nutrient-rich snack.", "Ideal as a training reward or as an everyday treat.", "Tasty, easy to digest and suited to your pet's needs.", "Pack of 50."] },
     img: "assets/images/proizvodi/dimljene-pilece-nogice.webp",
@@ -187,7 +187,7 @@ var PRODUCTS = [
     img: "assets/images/proizvodi/dimljene-svinjske-usi.webp",
     badges: ["smoked"] },
   { slug: "dimljeni-svinjski-papci", name: "Dimljeni svinjski papci", nameEn: "Smoked Pork Trotters", cat: "Poslastice",
-    desc: { sr: "Tvrda dimljena poslastica za duže žvakanje.", en: "A hard smoked treat for longer chewing." },
+    desc: { sr: "Tvrda dimljena poslastica.", en: "A hard smoked treat for longer chewing." },
     details: { sr: ["Dimljene prirodne poslastice od pažljivo biranih, sušenih sastojaka.", "Bez veštačkih aditiva, boja i konzervansa - samo čista, nutritivno bogata užina.", "Idealne su kao nagrada tokom treninga ili kao svakodnevna poslastica.", "Ukusne, lako svarljive i prilagođene potrebama Vašeg ljubimca.", "Pakovanje 1 kom."],
                en: ["Naturally smoked treats made from carefully chosen, dried ingredients.", "No artificial additives, colours or preservatives - just a clean, nutrient-rich snack.", "Ideal as a training reward or as an everyday treat.", "Tasty, easy to digest and suited to your pet's needs.", "Pack of 1."] },
     img: "assets/images/proizvodi/dimljeni-svinjski-papci.webp",
@@ -195,7 +195,7 @@ var PRODUCTS = [
 
   /* --- Grooming za salone (profesionalna pakovanja 5L) --- */
   { slug: "grooming-basic", name: "Grooming Basic 5L", cat: "Grooming za salone",
-    desc: { sr: "pH neutralan šampon za svaku dlaku.", en: "A pH-neutral shampoo for every coat." },
+    desc: { sr: "pH neutralan šampon.", en: "A pH-neutral shampoo for every coat." },
     details: { sr: ["Profesionalni šamponi visoke koncentracije namenjen salonima i zahtevnoj nezi kućnih ljubimaca.", "Pakovanje od 5L razblažuje se u odnosu 4:1, što omogućava ekonomičnu potrošnju bez kompromisa u kvalitetu.", "Efikasno uklanja nečistoće, neguje dlaku i ostavlja je čistom, sjajnom i prijatnog mirisa.", "Formulisan za optimalne rezultate i sigurnu, profesionalnu upotrebu.", "Pakovanje 5000 ml."],
                en: ["Professional, highly concentrated shampoos for salons and demanding coat care.", "The 5L pack is diluted 4:1, for economical use without compromising quality.", "It removes dirt effectively, cares for the coat and leaves it clean, shiny and pleasantly scented.", "Formulated for the best results and safe professional use.", "5000 ml pack."] },
     img: "assets/images/proizvodi/grooming-basic.webp",
@@ -300,7 +300,6 @@ function productCardFull(p) {
         '</div>' +
         '<h3 class="pcard__name">' + productName(p) + '</h3>' +
         '<p class="pcard__desc">' + productDesc(p) + '</p>' +
-        note +
         '<a class="pcard__ask sv-btn sv-btn--primary" href="index.html#kontakt">' +
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>' +
           '<span>' + ask + '</span>' +
@@ -431,7 +430,13 @@ function renderAll(filter) {
   filter = filter || currentFilter;
   var list = (filter === "Sve") ? PRODUCTS : PRODUCTS.filter(function (p) { return p.cat === filter; });
   grid.innerHTML = list.map(productCardFull).join("");
-  if (window.svRevealCards) window.svRevealCards(grid);
+  if (window.svRevealCards) {
+    window.svRevealCards(grid);
+    /* Kartice se pojavljuju polako, jedna za drugom u svakom redu */
+    Array.prototype.forEach.call(grid.children, function (el, i) {
+      el.style.setProperty("--reveal-delay", ((i % 4) * 0.22).toFixed(2) + "s");
+    });
+  }
   if (typeof window.enhanceSvBtns === "function") window.enhanceSvBtns();
   syncFirstRowHeight();
 }

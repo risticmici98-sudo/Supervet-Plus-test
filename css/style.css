@@ -1683,3 +1683,7 @@ body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .pmodal__backdrop, .pmodal__dialog { transition: none !important; }
 }
+
+/* Proizvodi: kartice se polako pojavljuju jedna za drugom */
+#allGrid .pcard.reveal { transition-duration: 1s, 1s; }
+
