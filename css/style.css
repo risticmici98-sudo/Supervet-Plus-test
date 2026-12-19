@@ -1712,3 +1712,12 @@ body.modal-open { overflow: hidden; }
   .ps-cats a:nth-child(-n+2) { border-top: 0; }
   .ps-cats a:last-child { grid-column: 1 / -1; }
 }
+
+/* Saradnja prema Vašem poslovanju: kartice celom širinom */
+@media (min-width: 981px) {
+  .ps-models { height: auto; min-height: calc(100vh - var(--header-h)); overflow: visible; }
+  .ps-models__grid { max-width: none; margin: 0; gap: 32px; }
+  .ps-model__media { aspect-ratio: 16 / 10; }
+  .ps-model__title { font-size: 1.25rem; }
+  .ps-model__desc { font-size: .92rem; }
+}
