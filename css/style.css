@@ -1825,581 +1825,259 @@ body.modal-open { overflow: hidden; }
     -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%); mask-composite: intersect; }
 }
 
-/* ================= TELEFON (<=767px): provera svih stranica ================= */
-@media (max-width: 767px) {
-  :root { --screen-h: calc(100vh - var(--header-h)); }
-  @supports (height: 100svh) { :root { --screen-h: calc(100svh - var(--header-h)); } }
 
-  /* Header: hamburger levo, logo u sredini, jezik + poziv desno, bez preklapanja */
-  .header__inner {
-    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center; column-gap: 8px; padding-inline: 14px;
-  }
-  .brand { position: static; transform: none; justify-self: center; min-width: 0; }
-  .brand__logo { height: 32px; max-width: 100%; }
-  .hamburger { width: 42px; height: 42px; }
-  .header__actions { gap: 4px; }
-  .lang { gap: 0; }
-  .lang__btn { padding: 2px 4px; font-size: .84rem; }
-
-  /* Naslovi sekcija malo manji na telefonu, duge reči (RU) smeju da se prelome */
-  .sec-title { font-size: clamp(2rem, 8.6vw, 2.3rem); overflow-wrap: break-word; }
-  h1, h2, h3 { overflow-wrap: break-word; }
-
-  /* ---------- Početna ---------- */
-  .home-hero .hero { min-height: var(--screen-h); }
-  .products-teaser { min-height: var(--screen-h); display: flex; align-items: center; }
-
-  /* Poslovna saradnja: tekst prvo, slika ispod */
-  .biz__inner { padding: 32px 20px; }
-  .biz__grid { display: flex; flex-direction: column; gap: 24px; }
-  .biz__text { order: 1; }
-  .biz__media { order: 2; }
-  .biz__photo { height: auto; aspect-ratio: 1152 / 734; }
-  .biz__list { margin: 18px 0 0; gap: 4px; }
-  .biz__item { padding: 9px 12px; }
-  .biz__cta { margin-top: 16px; }
-  .biz__btns { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .biz__btns .sv-btn { min-height: 46px; padding: 12px 10px; font-size: 14px; }
-
-  /* Vaš brend (početna): zbijenije da stane na jedan ekran */
-  .vb { padding-top: 26px; }
-  .vb__text--mobile { padding-bottom: 18px; }
-  .vb__title { margin-top: 10px; }
-  .vb__sub { margin-bottom: 18px; }
-  .vb__process { margin-top: 18px; }
-  .vb__process-list { gap: 10px; }
-
-  /* Kontakt */
-  .kontakt { padding: 36px 0; }
-
-  /* Veterinar i grooming: kartice jedna pored druge, prevlačenje u stranu */
-  .vg { padding: 32px 0; min-height: var(--screen-h); display: flex; align-items: center; }
-  .vg__grid {
-    display: flex; grid-template-columns: none; gap: 14px; overflow-x: auto;
-    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
-    margin-inline: -24px; padding: 4px 24px 10px; scrollbar-width: none;
-  }
-  .vg__grid::-webkit-scrollbar { display: none; }
-  .vg__card { flex: 0 0 86%; scroll-snap-align: center; }
-  .vg__img { height: auto; max-height: none; aspect-ratio: 4 / 3; }
-
-  /* ---------- Poslovna saradnja ---------- */
-  .ps-hero__media { order: 0; }
-  .ps-hero__inner { padding: 26px 20px 22px; gap: 18px; }
-  .ps-hero__text { display: flex; flex-direction: column; align-items: center; }
-  .ps-hero .biz__eyebrow { margin-bottom: 16px; }
-  .ps-hero__title { margin-bottom: 14px; }
-  .ps-hero__sub { margin-bottom: 20px; }
-  .ps-cats a { padding: 12px 10px; }
-
-  .ps-models { padding: 36px 0; }
-  .ps-models__head { margin-bottom: 22px; }
-  .ps-models__grid {
-    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch; margin-inline: -24px; padding: 4px 24px 10px; scrollbar-width: none;
-  }
-  .ps-models__grid::-webkit-scrollbar { display: none; }
-  .ps-model { flex: 0 0 84%; scroll-snap-align: center; }
-  .ps-model__media { aspect-ratio: 16 / 10; margin-bottom: 14px; }
-  .ps-steps, .ps-cta { padding-block: 40px; }
-  .ps-steps { min-height: var(--screen-h); display: flex; align-items: center; }
-  .ps-steps > .container { width: 100%; }
-
-  /* ---------- Proizvodi ---------- */
-  .pcard-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .pp-collections .pcard__body { padding: 10px; gap: 4px; }
-  .pp-collections .pcard__name { font-size: 15px; }
-  .pp-collections .pcard__desc { font-size: .8rem; }
-  .pp-collections .pcard__ask { font-size: 12.5px; padding: 10px 10px; min-height: 40px; }
-
-  /* ---------- Usluge ---------- */
-  .svc-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .svc { padding: .9rem .8rem; gap: 6px; }
-  .svc__ic { width: 36px; height: 36px; }
-  .svc__name { font-size: .92rem; }
-  .svc__desc { font-size: .8rem; line-height: 1.45; }
-  .svc--accent .svc__badge { position: static; align-self: flex-start; }
-  .svc-photo__media { aspect-ratio: 1 / 1; }
-  .svc-photo__body { padding: .8rem .8rem 1rem; gap: 6px; }
-
-  /* ---------- Vaš brend (stranica) ---------- */
-  .vbh {
-    height: var(--screen-h); min-height: 0; max-height: none;
-    flex-direction: column; justify-content: flex-start; align-items: stretch;
-    background-image: none; background-color: #F5F1E8; padding-top: 22px;
-  }
-  .vbh__inner { background: none; margin: 0; padding: 8px 16px 10px; flex: none; }
-  .vbh__title { font-size: clamp(1.9rem, 8.8vw, 2.3rem); }
-  .vbh::after {
-    content: ""; display: block; flex: 1 1 auto; min-height: 0; width: 100%;
-    background: url("../assets/images/vas-brend/vb-hero.webp") center bottom / contain no-repeat;
-  }
-  .vbc, .vbp { min-height: var(--screen-h); display: flex; align-items: center; padding: 24px 0; }
-  .vbc__inner, .vbp__inner { width: 100%; gap: 18px; padding: 0 20px; }
-  .vbc__title { margin-bottom: 14px; }
-  .vbc__item { padding: 9px 4px; }
-  .vbc__cta { margin-top: 14px; }
-  .vbc__media { aspect-ratio: 16 / 10; }
-  .vbp__inner { display: flex; flex-direction: column; }
-  .vbp__text { order: 1; }
-  .vbp__media { order: 2; aspect-ratio: 16 / 9; }
-  .vbp__sub { margin-bottom: 18px; }
-  .vbp__step { padding-bottom: 12px; }
-  .vbg { min-height: var(--screen-h); display: flex; align-items: center; padding: 24px 0; }
-  .vbg__inner { width: 100%; }
-}
-
-
-/* ================= TELEFON (<=767px): drugi krug ================= */
-@media (max-width: 767px) {
-  /* --- Početna: Poslovna saradnja zbijeno na jedan ekran --- */
-  .biz { min-height: var(--screen-h); display: flex; align-items: center; }
-  .biz__inner { width: 100%; padding: 18px 20px; }
-  .biz__eyebrow--top { margin-bottom: 10px; }
-  .biz__sub { margin-top: 8px; font-size: 1rem; }
-  .biz__grid { gap: 16px; }
-  .biz__list { margin: 12px 0 0; gap: 0; }
-  .biz__item { padding: 6px 8px; gap: 12px; }
-  .biz__num { width: 30px; height: 30px; font-size: 12px; }
-  .biz__item-text { font-size: 12.5px; }
-  .biz__cta { margin-top: 10px; }
-  .biz__q { font-size: 14.5px; }
-  .biz__q2 { margin-bottom: 10px; font-size: 13.5px; }
-  .biz__btns .sv-btn { min-height: 42px; padding: 10px 8px; }
-  .biz__media { gap: 0; }
-  .biz__photo { height: 128px; aspect-ratio: auto; object-fit: cover; }
-  .biz__bar { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 10px 14px; border-radius: 12px; }
-  .biz__bar-title { font-size: 16px; }
-  .biz__bar-btn { align-self: center; width: auto; min-height: 38px; padding: 8px 12px; font-size: 12.5px; white-space: nowrap; }
-
-  /* --- Početna: Vaš brend i ostale kraće sekcije = jedan ekran, sadržaj centriran --- */
-  .vb { min-height: var(--screen-h); display: flex; flex-direction: column; justify-content: center; }
-  .ps-hero { min-height: var(--screen-h); }
-  .ps-models { min-height: var(--screen-h); display: flex; align-items: center; }
-  .ps-models > .container { width: 100%; }
-  .ps-cta { min-height: var(--screen-h); display: flex; align-items: center; }
-  .ps-cta > * { width: 100%; }
-  .vbcta { min-height: var(--screen-h); display: flex; align-items: center; }
-  .vbcta > * { width: 100%; }
-
-  /* --- Početna: Veterinar i grooming, tekst pre slike --- */
-  .vg { padding: 24px 0; }
-  .vg__card { flex: 0 0 88%; }
-  .vg__body { order: 1; padding: 16px 18px 14px; }
-  .vg__img { order: 2; aspect-ratio: 16 / 9; }
-  .vg__title { font-size: 23px; }
-  .vg__foot { padding-top: 12px; gap: 8px; }
-  .vg__meta { font-size: 12.5px; white-space: nowrap; }
-
-  /* --- Početna: Kontakt zbijeno --- */
-  .kontakt { padding: 22px 0; }
-  .kontakt__inner { gap: 14px; }
-  .kontakt__sub { margin-top: 8px; font-size: 1rem; }
-  .kontakt__grid { gap: 14px; }
-  .kontakt__card { padding: 14px 16px; }
-  .kontakt__toggle { margin-bottom: 10px; }
-  .kontakt__fields { gap: 6px; }
-  .kontakt__field input, .kontakt__field select { height: 38px; min-height: 38px; padding-top: 6px; padding-bottom: 6px; }
-  .kontakt__field--msg textarea { height: 44px; min-height: 44px; }
-  .kontakt__submit { margin-top: 10px; height: 42px; min-height: 42px; }
-  .kontakt__side { gap: 12px; }
-  .kontakt__info { gap: 8px; }
-  .kontakt__map, .kontakt__map iframe { min-height: 0; height: 180px; }
-
-  /* --- Poslovna saradnja: vrh na 360 --- */
-  .ps-hero__inner { padding: 20px 20px 18px; gap: 14px; }
-  .ps-hero__btns { gap: 8px; }
-  .ps-cats a { padding: 9px 10px; }
-
-  /* --- Proizvodi: filter kategorija kao mini mreža 2 kolone --- */
-  .pp-cats__list {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
-    overflow: visible; flex-wrap: wrap;
-  }
-  .pp-cats__item {
-    flex: none; width: 100%; padding: 9px 10px; border: 1px solid rgba(19, 43, 30, .12);
-    border-bottom: 1px solid rgba(19, 43, 30, .12); border-radius: 10px; background: #fff;
-    font-size: 13px; gap: 6px;
-  }
-  .pp-cats__item.is-active { border-color: #2E9B4E; background: rgba(46, 155, 78, .1); }
-  .pp-cats__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .b2b { min-height: var(--screen-h); display: flex; align-items: center; }
-  .b2b__grid { width: 100%; gap: 14px; }
-  .b2b__card { padding: 1.2rem 1.2rem; }
-  .b2b__title { font-size: 1.35rem; margin-bottom: .4rem; }
-  .b2b__text { margin-bottom: .9rem; line-height: 1.5; }
-  .b2b__btns { gap: 10px; }
-
-  /* --- Usluge: grupe zbijene --- */
-  .section.usluge { min-height: 0; }
-  .svc-group { padding-block: 28px; }
-  .svc-group__title { margin-bottom: .9rem; }
-  .svc-grid { gap: 8px; }
-  .svc { padding: .7rem .7rem; gap: 4px; }
-  .svc__ic { width: 30px; height: 30px; }
-  .svc__desc { font-size: .78rem; line-height: 1.4; }
-  .svc-cta { margin-top: 1rem; }
-  .svc-photo__media { aspect-ratio: 16 / 9; }
-  .svc-photo__body { padding: .6rem .7rem .8rem; gap: 4px; }
-  .svc-note { margin-top: .9rem; padding: .6rem .9rem; font-size: .84rem; }
-
-  /* --- Vaš brend hero: tekst gore, cela slika odmah ispod --- */
-  .vbh { justify-content: center; padding-top: 0; }
-  .vbh__inner { padding: 10px 16px 18px; }
-  .vbh::after { flex: none; height: auto; aspect-ratio: 8 / 3; background-position: center; }
-  .vbp { padding: 18px 0; }
-  .vbp__inner { gap: 14px; }
-  .vbp__step { padding-bottom: 9px; }
-  .vbp__media { aspect-ratio: 2 / 1; }
-}
-
-@media (max-width: 767px) and (max-height: 780px) {
-  .biz__inner { padding: 14px 20px; }
-  .biz__grid { gap: 12px; }
-  .biz__item { padding: 5px 8px; }
-  .biz__photo { height: 104px; }
-  .biz__sub { margin-top: 6px; }
-  .products-teaser .pt__img, .products-teaser img { max-height: 150px; width: auto; max-width: 100%; object-fit: contain; }
-  .ps-hero__inner { padding: 14px 20px 12px; gap: 10px; }
-  .ps-hero .biz__eyebrow { margin-bottom: 10px; }
-  .ps-hero__title { margin-bottom: 10px; }
-  .ps-hero__sub { margin-bottom: 14px; }
-  .ps-hero__btns { gap: 6px; }
-  .ps-hero__btns .sv-btn { min-height: 42px; }
-  .ps-cats a { padding: 7px 10px; }
-  .b2b__card { padding: 1rem 1.1rem; }
-  .b2b__text { margin-bottom: .7rem; }
-  .svc-group { padding-block: 18px; }
-  .svc { padding: .55rem .65rem; }
-  .svc-photo__media { aspect-ratio: 2 / 1; }
-  .svc-note { margin-top: .7rem; padding: .5rem .8rem; }
-  .svc-cta { margin-top: .8rem; }
-}
-
-@media (max-width: 767px) and (max-height: 780px) {
-  .biz__photo { height: 92px; }
-  .biz__bar { padding: 8px 12px; }
-  .biz__bar-title { font-size: 14.5px; white-space: nowrap; }
-  .biz__bar-btn { min-height: 34px; padding: 6px 10px; font-size: 12px; }
-  .biz__item { padding: 4px 8px; }
-  .biz__list { margin-top: 8px; }
-  .biz__cta { margin-top: 8px; }
-  /* Usluge: kartice u redu koji se prevlači u stranu, da grupa stane na jedan ekran */
-  .svc-grid {
-    display: flex; grid-template-columns: none; gap: 10px; overflow-x: auto;
-    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
-    margin-inline: -24px; padding: 4px 24px 8px; scrollbar-width: none;
-  }
-  .svc-grid::-webkit-scrollbar { display: none; }
-  .svc-grid > * { flex: 0 0 64%; scroll-snap-align: start; }
-  .svc-photo__media { aspect-ratio: 4 / 3; }
-}
-@media (max-width: 767px) and (max-height: 780px) {
-  .biz__bar { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 12px; }
-  .biz__bar-title { white-space: normal; text-align: center; font-size: 15px; }
-  .biz__bar-btn { align-self: stretch; width: 100%; }
-  .biz__photo { height: 76px; }
-  .svc-group { min-height: var(--screen-h); display: flex; align-items: center; }
-  .svc-group > .container { width: 100%; }
-}
-
-/* ================= TELEFON (<=767px): završni krug ================= */
-@media (max-width: 767px) {
-  /* Vaš brend hero: tekst gore, slika odmah ispod, bez praznine iznad */
-  .vbh { justify-content: flex-start; padding-top: 36px; }
-  .vbh__inner { padding: 0 16px 22px; }
-  /* Kraće uvodne sekcije = jedan ekran, sadržaj centriran */
-  .section.usluge { min-height: var(--screen-h); display: flex; align-items: center; }
-  .section.usluge > .container { width: 100%; }
-  .pp-hero { min-height: var(--screen-h); display: flex; align-items: center; }
-  .pp-hero > .container { width: 100%; }
-  /* Usluge grupe bar jedan ekran */
-  .svc-group { min-height: var(--screen-h); display: flex; align-items: center; }
-  .svc-group > .container { width: 100%; }
-}
-
-/* ================= TELEFON (<=767px): kontakt na jedan ekran, grooming tekst pre slike ================= */
-@media (max-width: 767px) {
-  .kontakt { padding: 16px 0; }
-  .kontakt__inner { gap: 10px; }
-  .kontakt__head-row { gap: 6px; }
-  .kontakt__sub { margin-top: 6px; }
-  .kontakt__grid { gap: 10px; }
-  .kontakt__card { padding: 12px 14px; }
-  .kontakt__toggle { margin-bottom: 8px; }
-  .kontakt__row--2 { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .kontakt__fields { gap: 5px; }
-  .kontakt__field input, .kontakt__field select { height: 36px; min-height: 36px; }
-  .kontakt__field--msg textarea { height: 40px; min-height: 40px; }
-  .kontakt__submit { margin-top: 8px; height: 40px; min-height: 40px; }
-  .kontakt__side { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 10px; align-items: stretch; }
-  .kontakt__info { gap: 6px; justify-content: center; }
-  .kontakt__info-row { font-size: 12.5px; gap: 8px; }
-  .kontakt__map, .kontakt__map iframe { height: 100%; min-height: 120px; }
-  /* Grooming kartice: tekst gore, slika ispod */
-  .svc-photo__body { order: 1; }
-  .svc-photo__media { order: 2; }
-}
-
-/* ================= TELEFON (<=767px): početna, slike do dna sekcije; header logo levo ================= */
-@media (max-width: 767px) {
-  /* Header: hamburger, logo odmah pored njega levo; jezik i poziv desno, razmak između */
-  .header__inner { display: flex; justify-content: flex-start; align-items: center; gap: 10px; }
-  .header__inner .brand { position: static; transform: none; margin: 0; justify-self: start; }
-  .header__inner .header__actions { margin-left: auto; gap: 12px; }
-
-  /* Hero: tekst gore, slika popunjava ostatak do dna ekrana */
-  .home-hero .hero { height: var(--screen-h); min-height: var(--screen-h); }
-  .hero__overlay { flex: none; }
-  .hero__img { flex: 1 1 0; min-height: 0; width: 100%; height: auto; object-fit: cover; object-position: center; }
-
-  /* Supervet proizvodi */
-  .products-teaser { height: var(--screen-h); min-height: var(--screen-h); }
-  .products-teaser__inner { height: 100%; display: flex; flex-direction: column; padding-bottom: 0; }
-  .products-teaser__text { flex: none; }
-  .products-teaser__media { flex: 1 1 0; min-height: 0; width: 100%; justify-content: flex-start; padding-top: 14px; }
-  .products-teaser .products-teaser__img { flex: 1 1 0; min-height: 0; width: 100%; height: auto; max-height: none; object-fit: contain; }
-  .products-teaser__caption { flex: none; margin: 6px 0 10px; }
-
-  /* Poslovna saradnja */
-  .biz { height: var(--screen-h); }
-  .biz__inner { height: 100%; display: flex; flex-direction: column; }
-  .biz__grid { flex: 1 1 auto; min-height: 0; }
-  .biz__media { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
-  .biz__photo { flex: 1 1 0; min-height: 0; height: auto; aspect-ratio: auto; object-fit: cover; }
-  .biz__bar { flex: none; }
-
-  /* Vaš brend: slika do dna, koraci preko slike */
-  .vb { height: var(--screen-h); min-height: var(--screen-h); position: relative; overflow: hidden; padding-top: 22px; }
-  .vb__text--mobile { flex: none; padding-bottom: 16px; }
-  .vb__text--mobile .vb__process { position: absolute; left: 16px; bottom: 18px; z-index: 3; width: auto; max-width: 72%; margin: 0; text-align: left; }
-  .vb__text--mobile .vb__process-divider { display: none; }
-  .vb__text--mobile .vb__process-list { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .vb__text--mobile .vb__process-step {
-    flex-direction: row; align-items: center; gap: 8px; padding: 7px 12px 7px 10px;
-    background: rgba(255, 255, 255, .9); border-radius: 999px; box-shadow: 0 4px 14px -6px rgba(13, 31, 21, .35);
-  }
-  .vb__text--mobile .vb__process-arrow { display: flex; align-items: center; justify-content: center; width: 18px; height: 16px; margin-left: 16px; }
-  .vb__text--mobile .vb__process-arrow svg { position: static; left: auto; top: auto; width: 16px; height: 16px; transform: rotate(90deg); color: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
-  .vb__inner { flex: 1 1 0; min-height: 0; position: relative; overflow: hidden; width: 100%; }
-  .vb__stage {
-    position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
-    height: 100%; width: auto; max-width: none; aspect-ratio: 1344 / 756; margin: 0;
-  }
-
-  /* Veterinar i grooming: kartice jedna ispod druge */
-  .vg { height: var(--screen-h); padding: 18px 0; }
-  .vg__inner { height: 100%; display: flex; flex-direction: column; }
-  .vg__grid { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: visible; gap: 12px; margin-inline: 0; padding: 0; }
-  .vg__card { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-  .vg__body { order: 1; padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-  .vg__img { order: 2; width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-fit: cover; }
-  .vg__title { font-size: 20px; }
-  .vg__foot { flex-wrap: wrap; padding-top: 8px; }
-  .vg__meta { white-space: normal; }
-
-  /* Footer: Proizvodi i Usluge jedno pored drugog */
-  .footer__inner { grid-template-columns: 1fr 1fr; gap: 1.75rem 1.25rem; }
-  .footer__brand, .footer__col:last-child { grid-column: 1 / -1; }
-}
-
-/* ================= TELEFON (<=767px): kontakt adresa i radno vreme bez labela; biz slika ================= */
+/* Mobile layout — content determines section height, never viewport cropping.
+   Desktop and tablet rules above are unchanged. */
 .k-mob { display: none; }
-@media (max-width: 767px) {
-  .k-desk { display: none; }
-  .k-mob { display: inline; }
-  .biz__text { height: auto; flex: 0 0 auto; }
-  .biz__grid { display: flex; flex-direction: column; }
-  .biz__media { flex: 1 1 0; min-height: 120px; }
-}
-@media (max-width: 767px) {
-  /* Kontakt: i sa dva reda radnog vremena staje na jedan ekran */
-  .kontakt__card.kontakt__info { padding: 10px 12px; }
-  .kontakt__info { gap: 5px; }
-}
-@media (max-width: 767px) {
-  .kontakt { min-height: var(--screen-h); display: flex; flex-direction: column; justify-content: center; }
-  .kontakt__inner { width: 100%; }
-}
-@media (max-width: 767px) {
-  /* Hero slika: cela, bez sečenja životinja i proizvoda, uz dno ekrana */
-  .hero__img { object-fit: contain; object-position: center bottom; }
-}
 
-/* ================= TELEFON (<=767px): Vaš brend hero, slika popunjava ostatak ekrana ================= */
 @media (max-width: 767px) {
-  .vbh::after { flex: 1 1 0; height: auto; aspect-ratio: auto; background-size: 100% auto; background-position: center bottom; }
-  .vbh__inner { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-evenly; }
-}
+  :root { --header-h: 60px; }
+  .header__inner {
+    height: var(--header-h); display: flex; justify-content: flex-start;
+    gap: 9px; padding-inline: 13px;
+  }
+  .header__inner .brand {
+    position: static; transform: none; flex: 1 1 auto; min-width: 0;
+    margin: 0;
+  }
+  .brand__logo { height: 34px; width: auto; max-width: 100%; }
+  .hamburger { flex: 0 0 44px; width: 44px; height: 44px; }
+  .header__inner .header__actions { margin-left: auto; gap: 7px; flex: none; }
+  .lang { gap: 0; }
+  .lang__btn { font-size: .85rem; padding: 9px 4px; }
+  .nav { top: calc(var(--header-h) + 1px); }
+  .nav__link { white-space: normal; }
 
+  .container { padding-inline: 20px; }
+  .section { padding-block: 36px; }
+  .sec-title { font-size: clamp(1.85rem, 7.6vw, 2.5rem); line-height: 1.13; }
+  .sec-sub { font-size: 15px; line-height: 1.6; }
+  h1, h2, h3, p, a, button { overflow-wrap: break-word; }
+  .sv-btn { min-height: 46px; white-space: normal; line-height: 1.18; padding: 11px 13px; }
+  .sv-btn svg { flex: none; }
+  .sv-btn--compact { min-height: 44px; padding: 0; }
 
-/* ================= TELEFON (<=767px): Vaš brend na početnoj, sve bočice cele dole oko luka, koraci na sredini slike ================= */
-@media (max-width: 767px) {
+  /* Home: no forced one-screen heights; preserve every image. */
+  .home-hero .hero {
+    height: auto; min-height: 0; max-height: none;
+    display: flex; flex-direction: column; justify-content: flex-start;
+    background-image: none;
+  }
+  .hero__overlay { position: static; flex: none; min-height: 0; padding: 23px 18px 16px; }
+  .hero__copy { width: 100%; max-width: 560px; }
+  .hero__title { font-size: clamp(1.65rem, 7.7vw, 2.55rem); line-height: 1.14; }
+  .hero__sub { font-size: clamp(.84rem, 3.45vw, 1rem); line-height: 1.42; margin: 10px 0 0; }
+  .hero__btns { width: 100%; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 18px; }
+  .hero__btns .sv-btn { font-size: 13px; padding-inline: 8px; }
+  .hero__coop { margin: 19px 0 0; }
+  .hero__coop-kicker { margin-bottom: 8px; font-size: 10px; letter-spacing: 1.5px; }
+  .hero__coop-cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .hero__coop-card { padding: 9px 8px; gap: 7px; min-height: 55px; font-size: 10.3px; letter-spacing: .015em; }
+  .hero__coop-ico { width: 25px; height: 25px; }
+  .hero__coop-card > span:last-child { min-width: 0; }
+  .hero__img {
+    display: block; order: 2; width: 100%; height: auto; flex: none;
+    aspect-ratio: 1 / 1; object-fit: cover; object-position: center bottom;
+  }
+
+  .products-teaser { height: auto; min-height: 0; }
+  .products-teaser__inner {
+    max-width: 580px; padding: 34px 20px 25px; height: auto;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .products-teaser__text { text-align: center; }
+  .products-teaser__title { margin-top: 13px; }
+  .products-teaser__sub { margin: 12px 0 19px; }
+  .products-teaser__btns { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; max-width: 420px; }
+  .products-teaser__btn-all { grid-column: 1 / -1; }
+  .products-teaser__btns .sv-btn { font-size: 13px; padding-inline: 8px; }
+  .products-teaser__media { height: auto; width: 100%; }
+  .products-teaser__img {
+    width: 100%; height: auto; max-height: none; aspect-ratio: 6 / 5;
+    object-fit: cover; object-position: center bottom;
+    -webkit-mask-image: linear-gradient(to bottom,transparent,#000 10%,#000 94%,transparent);
+    mask-image: linear-gradient(to bottom,transparent,#000 10%,#000 94%,transparent);
+  }
+  .products-teaser__caption { margin-top: 6px; }
+
+  .biz { height: auto; min-height: 0; }
+  .biz__inner { padding: 34px 20px; }
+  .biz__grid { display: flex; flex-direction: column; gap: 23px; }
+  .biz__eyebrow--top { margin-bottom: 14px; }
+  .biz__text { height: auto; order: 1; min-width: 0; }
+  .biz__title, .biz__sub { white-space: normal; }
+  .biz__sub { margin: 10px 0 0; }
+  .biz__list { margin: 15px 0 0; gap: 3px; }
+  .biz__item { padding: 10px 5px; gap: 12px; }
+  .biz__num { width: 32px; height: 32px; }
+  .biz__item-body { min-width: 0; }
+  .biz__item-title { font-size: 14px; }
+  .biz__item-text { font-size: 13px; line-height: 1.45; }
+  .biz__cta { margin: 20px 0 0; }
+  .biz__btns { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; width: 100%; max-width: 420px; }
+  .biz__btns .sv-btn { font-size: 13px; min-height: 46px; padding: 10px 8px; }
+  .biz__media { order: 2; height: auto; min-height: 0; width: 100%; gap: 10px; }
+  .biz__photo { position: static; flex: none; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: contain; }
+  .biz__bar { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 16px; margin: 0; text-align: center; }
+  .biz__bar-title { font-size: 18px; }
+  .biz__bar-btn { width: 100%; min-height: 44px; }
+
+  /* Stage: correct coordinate mapping for the right-hand square crop of the
+     1344x756 original. Products remain proportional and never get cut off. */
+  .vb { display: block; height: auto; min-height: 0; max-height: none; overflow: hidden; padding: 34px 0 0; }
+  .vb__text--mobile { display: block; max-width: 560px; padding: 0 20px 18px; }
+  .vb__title { margin-top: 12px; }
+  .vb__sub { margin: 12px auto 18px; white-space: normal; }
+  .vb__text--mobile .vb__btns { gap: 9px; max-width: 420px; }
+  .vb__text--mobile .vb__btns .sv-btn { font-size: 13px; padding-inline: 8px; }
+  .vb__inner { display: block; position: relative; height: auto; width: 100%; max-width: 560px; padding: 0; overflow: visible; }
   .vb__stage {
-    left: 0; right: 0; transform: none; width: 100%; height: 100%; aspect-ratio: auto;
+    position: relative; inset: auto; transform: none; width: 100%; height: auto;
+    aspect-ratio: 1 / 1; margin: 90px auto 0; max-width: 100%;
+    -webkit-mask-image: none; mask-image: none;
   }
   .vb__bg { object-fit: cover; object-position: right bottom; }
-  .vb__bottle--pumpica { --l: 66% !important; --b: 15% !important; --h: 27% !important; }
-  .vb__bottle--cilibar { --l: 80% !important; --b: 14.8% !important; --h: 29% !important; }
-  .vb__bottle--tuba { --l: 92% !important; --b: 15% !important; --h: 25% !important; }
-  .vb__bottle--tegla { --l: 71% !important; --b: 3% !important; --h: 16% !important; }
-  .vb__bottle--krema { --l: 87% !important; --b: 2.8% !important; --h: 13% !important; }
+  .vb__bottle--pumpica { --l: 29.96% !important; }
+  .vb__bottle--cilibar { --l: 49.87% !important; }
+  .vb__bottle--tuba { --l: 67.64% !important; }
+  .vb__bottle--tegla { --l: 36.71% !important; }
+  .vb__bottle--krema { --l: 60.53% !important; }
   .vb__stage > .vb__process {
-    position: absolute; left: 50%; top: 30%; transform: translate(-50%, -50%);
-    z-index: 3; width: auto; max-width: 90%; margin: 0; text-align: left;
+    position: absolute; top: -82px; left: 0; width: 100%; max-width: none;
+    margin: 0; padding: 0 20px; transform: none; z-index: 3;
   }
   .vb__stage > .vb__process .vb__process-divider { display: none; }
-  .vb__stage > .vb__process .vb__process-list { flex-direction: column; align-items: center; gap: 4px; }
-  .vb__stage > .vb__process .vb__process-step {
-    flex-direction: row; align-items: center; gap: 8px; padding: 7px 12px 7px 10px;
-    background: rgba(255, 255, 255, .9); border-radius: 999px; box-shadow: 0 4px 14px -6px rgba(13, 31, 21, .35);
-  }
-  .vb__stage > .vb__process .vb__process-arrow { display: flex; align-items: center; justify-content: center; width: 18px; height: 16px; margin-left: 0; }
-  .vb__stage > .vb__process .vb__process-arrow svg { position: static; left: auto; top: auto; width: 16px; height: 16px; transform: rotate(90deg); color: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+  .vb__stage > .vb__process .vb__process-list { display: grid; grid-template-columns: minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr); gap: 3px; align-items: start; }
+  .vb__stage > .vb__process .vb__process-step { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 9px 4px; background: rgba(255,255,255,.88); border-radius: 12px; min-height: 72px; }
+  .vb__stage > .vb__process .vb__process-label { font-size: 10.5px; line-height: 1.25; }
+  .vb__stage > .vb__process .vb__process-ico svg { width: 20px; height: 20px; }
+  .vb__stage > .vb__process .vb__process-arrow { display: flex; justify-content: center; align-items: center; width: 12px; height: 50px; }
+  .vb__stage > .vb__process .vb__process-arrow svg { position: static; width: 12px; height: 12px; color: #365446; transform: none; }
+
+  .vg { height: auto; min-height: 0; padding: 34px 0; display: block; }
+  .vg__inner { height: auto; }
+  .vg__grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; margin: 18px 0 0; padding: 0; overflow: visible; }
+  .vg__card { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .vg__img { order: 0; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 30%; max-height: none; }
+  .vg__body { order: 1; padding: 18px; }
+  .vg__title { font-size: 24px; }
+  .vg__foot { flex-wrap: wrap; gap: 10px; padding-top: 14px; }
+  .vg__meta { white-space: normal; }
+
+  .kontakt { height: auto; min-height: 0; display: block; padding: 34px 0; overflow: visible; }
+  .kontakt__inner { gap: 20px; }
+  .kontakt__head-row { gap: 10px; }
+  .kontakt__sub { display: block; margin-top: 10px; white-space: normal; }
+  .kontakt__grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .kontakt__card { padding: 16px; min-width: 0; }
+  .kontakt__toggle { max-width: 100%; }
+  .kontakt__toggle-opt { min-height: 40px; padding: 8px 12px; }
+  .kontakt__row--2 { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .kontakt__fields { gap: 10px; }
+  .kontakt__field { min-width: 0; }
+  .kontakt__field input, .kontakt__field select { height: 46px; min-height: 46px; font-size: 16px; }
+  .kontakt__field--msg textarea { min-height: 100px; height: auto; font-size: 16px; resize: vertical; }
+  .kontakt__submit { min-height: 46px; }
+  .kontakt__side { display: flex; flex-direction: column; gap: 14px; }
+  .kontakt__info { gap: 12px; }
+  .kontakt__info-row { overflow-wrap: anywhere; }
+  .kontakt__map, .kontakt__map iframe { height: 230px; min-height: 230px; }
+  .k-desk { display: none; }
+  .k-mob { display: inline; }
+
+  /* Separate pages: compact intros, all content accessible in normal flow. */
+  .pp-hero { min-height: 0; display: block; padding: 32px 0 12px; }
+  .pp-hero__row { flex-direction: column; gap: 8px; }
+  .pp-hero__pill { position: static; transform: none; margin: 0; }
+  .allproducts { padding: 24px 0 36px; }
+  .pp-collections { display: block; }
+  .pp-collections__sidebar { position: static; margin-bottom: 20px; }
+  .pp-cats__list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; overflow: visible; }
+  .pp-cats__item { flex: none; width: 100%; min-height: 44px; padding: 9px 10px; border: 1px solid rgba(19,43,30,.15); border-radius: 10px; background: #fff; font-size: 13px; gap: 5px; }
+  .pp-cats__item::before { display: none; }
+  .pp-cats__item.is-active { border: 1px solid #2E9B4E; background: rgba(46,155,78,.1); }
+  .pp-cats__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .pcard-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .pp-collections .pcard__body { padding: 12px 10px; gap: 6px; }
+  .pp-collections .pcard__name { font-size: 14px; overflow-wrap: anywhere; }
+  .pp-collections .pcard__desc { font-size: 12.5px; max-height: none; }
+  .pp-collections .pcard__meta { flex-wrap: wrap; gap: 4px; }
+  .pp-collections .pcard__ask { font-size: 12px; min-height: 44px; padding: 9px 7px; width: 100%; }
+  .pmodal__dialog { width: calc(100% - 20px); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
+  .pmodal__grid { display: block; max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow-y: auto; overscroll-behavior: contain; }
+  .pmodal__media { aspect-ratio: 4 / 3; height: auto; }
+  .pmodal__media img { height: 100%; padding: 10px; }
+  .pmodal__text { padding: 20px; }
+  .pmodal__scroll { overflow: visible; }
+  .pmodal__close { width: 44px; height: 44px; }
+  .b2b { min-height: 0; }
+  .b2b__grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .b2b__card { padding: 20px; }
+  .b2b__btns { flex-wrap: wrap; gap: 9px; }
+
+  .ps-hero { min-height: 0; height: auto; }
+  .ps-hero__inner { display: flex; flex-direction: column; padding: 30px 20px 22px; gap: 20px; }
+  .ps-hero__text { order: 0; width: 100%; }
+  .ps-hero__media { order: 1; width: 100%; }
+  .ps-hero__media img { width: 100%; max-width: 520px; height: auto; }
+  .ps-hero .biz__eyebrow { margin-bottom: 16px; }
+  .ps-hero__title { margin-bottom: 12px; }
+  .ps-hero__sub { margin-bottom: 18px; }
+  .ps-hero__btns { gap: 9px; justify-content: center; }
+  .ps-hero__btns .sv-btn { flex: 1 1 auto; }
+  .ps-cats { width: calc(100% - 40px); margin-bottom: 25px; }
+  .ps-cats a { min-height: 48px; padding: 10px; font-size: 12.5px; gap: 7px; }
+  .ps-models, .ps-steps, .ps-cta { min-height: 0; height: auto; padding-block: 36px; }
+  .ps-models__head { margin-bottom: 24px; }
+  .ps-models__grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .ps-model__media { aspect-ratio: 4 / 3; margin-bottom: 15px; }
+  .ps-model__title { font-size: 1.35rem; margin-bottom: 8px; }
+  .ps-model__desc { margin-bottom: 12px; }
+  .ps-steps__title { margin-bottom: 30px; }
+
+  .vbh { height: auto; min-height: 0; max-height: none; flex-direction: column; aspect-ratio: auto; background-image: none; padding: 36px 0 0; }
+  .vbh__inner { width: 100%; background: none; margin: 0; padding: 0 20px 20px; }
+  .vbh__title { white-space: normal; font-size: clamp(1.9rem,8vw,2.5rem); }
+  .vbh__sub { margin-bottom: 18px; }
+  .vbh::after { content: ""; display: block; width: 100%; aspect-ratio: 8 / 3; flex: none; background: url("../assets/images/vas-brend/vb-hero.webp") center / contain no-repeat; }
+  .vbc, .vbp, .vbg, .vbcta { height: auto; min-height: 0; max-height: none; padding: 34px 0; }
+  .vbc__inner, .vbp__inner { width: 100%; padding: 0 20px; gap: 20px; grid-template-columns: minmax(0,1fr); }
+  .vbc__title { margin-bottom: 16px; }
+  .vbc__item { min-height: 46px; font-size: 15px; }
+  .vbc__cta { margin-top: 18px; }
+  .vbc__cta .sv-btn { width: 100%; }
+  .vbc__media { min-height: 0; aspect-ratio: 4 / 3; }
+  .vbp__text { order: 0; }
+  .vbp__media { order: 1; aspect-ratio: 4 / 3; }
+  .vbp__sub { margin-bottom: 20px; }
+  .vbp__step { padding-bottom: 16px; }
+  .vbg__inner { padding-inline: 20px; }
+  .vbg__track { grid-auto-columns: 85%; }
+  .vbcta { padding-inline: 20px; }
+  .vbcta__btns .sv-btn { flex: 1 1 auto; }
+
+  .section.usluge { min-height: 0; padding-block: 32px 10px; }
+  .svc-group { min-height: 0; padding-block: 28px; }
+  .svc-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .svc-grid--photo { grid-template-columns: minmax(0,1fr); }
+  .svc { padding: 13px; min-width: 0; }
+  .svc__desc { font-size: 13px; }
+  .svc-photo__media { aspect-ratio: 4 / 3; }
+  .svc-photo__body { padding: 16px; }
+  .svc--accent .svc__badge { position: static; align-self: flex-start; }
+  .footer__inner { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 16px; }
+  .footer__brand, .footer__col:last-child { grid-column: 1 / -1; }
+  .footer__inner a { overflow-wrap: anywhere; }
 }
 
-/* ================= TELEFON (<=767px): slike popunjavaju ostatak sekcije (i na nižim ekranima) ================= */
-@media (max-width: 767px) {
-  .products-teaser__media { padding-bottom: 0; }
-  .products-teaser .products-teaser__img { height: 100% !important; flex: 1 1 0; aspect-ratio: auto; align-self: stretch; }
-  .biz__media { min-height: 0; }
-  .biz .biz__photo { flex: 1 1 0; height: 100% !important; min-height: 0; aspect-ratio: auto; object-fit: cover; }
-  /* Koraci iznad bočica */
-  .vb__stage > .vb__process { top: 27%; }
-}
-@media (max-width: 767px) and (max-height: 720px) {
-  .vb__stage > .vb__process { top: 25%; transform: translate(-50%, -50%) scale(.88); }
-  .kontakt { padding: 8px 0; }
-  .kontakt__inner { gap: 6px; }
-  .kontakt__sub { display: none; }
-  .kontakt__grid { gap: 6px; }
-  .kontakt__card { padding: 8px 12px; }
-  .kontakt__form textarea { min-height: 40px; }
-  .kontakt__map { min-height: 0; }
-}
-@media (max-width: 767px) {
-  /* Hero telefon: nova uspravna slika, proizvodi i životinje uz dno */
-  .hero__img { object-fit: cover; object-position: center bottom; }
-}
-@media (max-width: 767px) {
-  .products-teaser__media { position: relative; }
-  .products-teaser .products-teaser__img { position: absolute; left: 0; right: 0; top: 14px; bottom: 0; height: auto !important; width: 100%; }
-  .biz__media { position: relative; }
-  .biz .biz__photo { position: absolute; left: 0; right: 0; top: 0; bottom: 0; width: 100%; height: auto !important; object-fit: cover; }
-  .biz__bar { position: relative; z-index: 1; }
-}
-@media (max-width: 767px) and (max-height: 720px) {
-  .vb__stage > .vb__process { top: 17%; }
-}
-@media (max-width: 767px) {
-  .products-teaser__media { position: relative !important; }
-  .products-teaser .products-teaser__img { bottom: 30px; }
-  .products-teaser__caption { position: absolute; left: 0; right: 0; bottom: 4px; margin: 0; text-align: center; }
-  .biz__media { position: relative !important; }
-}
-@media (max-width: 767px) {
-  /* Supervet proizvodi telefon: nova uspravna slika, svih 5 proizvoda uz dno */
-  .products-teaser .products-teaser__img { object-fit: cover; object-position: center bottom; -webkit-mask-image: none; mask-image: none; }
-}
-@media (max-width: 767px) {
-  /* Poslovna saradnja telefon: nova uspravna slika polica */
-  .biz .biz__photo { object-fit: cover; object-position: center; }
-}
-
-/* ================= TELEFON (<=767px): proizvodi puna širina, saradnja traka ispod slike, hero proizvodi celi ================= */
-@media (max-width: 767px) {
-  /* 1. Supervet proizvodi */
-  .products-teaser__inner { padding-inline: 0; }
-  .products-teaser__text { padding-inline: 20px; }
-  .products-teaser__media { padding-top: 12px; width: 100%; align-items: stretch; }
-  .products-teaser .products-teaser__img {
-    position: absolute; left: 0; right: 0; top: 12px; bottom: 0; width: 100%; max-width: none;
-    height: auto !important; object-fit: cover; object-position: center bottom;
-  }
-  .products-teaser__caption { display: none; }
-
-  /* 2. Poslovna saradnja: slika, pa traka kao poslednji red */
-  .biz__grid { gap: 10px; }
-  .biz__media { flex: 1 1 0; min-height: 0; }
-  .biz .biz__photo {
-    position: static; flex: 1 1 0; min-height: 0; width: 100%; height: auto !important;
-    object-fit: cover; object-position: center top;
-  }
-  .biz__bar { flex: none; margin-top: 0; }
-  .biz__item { padding-top: 5px; padding-bottom: 5px; }
-  .biz__item-text { font-size: 12.5px; line-height: 1.35; }
-
-  /* 3. Hero */
-  .hero__img { object-fit: cover; object-position: center 35%; }
-  .hero__overlay { padding-top: 14px; padding-bottom: 10px; }
-  .hero__sub { margin-top: 6px; margin-bottom: 10px; }
-  .hero__copy .sv-btn + .sv-btn, .hero__btns { margin-top: 8px; }
-  .hero__cards, .hero__chips { margin-top: 10px; }
-}
-
-/* ================= TELEFON (<=767px): niske sekcije bez prelivanja ================= */
-@media (max-width: 767px) {
-  .biz .biz__bar { margin-bottom: 0; }
-  .biz__media { padding-bottom: 0; overflow: hidden; }
-  .biz__grid { padding-bottom: 0; }
-}
-@media (max-width: 767px) and (max-height: 720px) {
-  .kontakt { min-height: var(--screen-h); padding: 6px 0; overflow: hidden; }
-  .kontakt__inner { gap: 5px; }
-  .kontakt__grid { gap: 5px; }
-  .kontakt__card { padding: 7px 10px; }
-  .kontakt__form input, .kontakt__form select { min-height: 34px; padding-top: 4px; padding-bottom: 4px; }
-  .kontakt__form textarea { min-height: 34px; }
-  .kontakt__head .sec-title, .kontakt .sec-title { font-size: 26px; }
-  .vbc, .vbp { min-height: var(--screen-h); padding: 12px 0; }
-  .vbc__inner, .vbp__inner { gap: 10px; }
-  .vbc__item { padding: 6px 4px; }
-  .vbp__step { padding-bottom: 6px; }
-  .vbp__media { aspect-ratio: 2 / 1; max-height: 150px; }
-  .vbc__media { max-height: 150px; }
-  .ps-hero { min-height: var(--screen-h); }
-}
-
-/* ================= TELEFON (<=767px): slika u Poslovnoj saradnji raste, niske sekcije staju ================= */
-@media (max-width: 767px) {
-  .biz .biz__media { display: flex; flex-direction: column; overflow: visible; }
-  .biz .biz__media > picture { display: contents; }
-  .biz .biz__photo { flex: 1 1 0px !important; min-height: 0 !important; height: auto !important; max-height: none; width: 100%; object-fit: cover; object-position: center top; }
-}
-@media (max-width: 767px) and (max-height: 720px) {
-  .biz__inner { padding-top: 8px; padding-bottom: 8px; }
-  .biz .biz__bar { padding-top: 6px; padding-bottom: 6px; }
-  .vbp { padding-top: 8px; padding-bottom: 8px; }
-  .vbp__media, .vbp__media img { max-height: 120px; }
-  .ps-hero { display: flex; flex-direction: column; }
-  .ps-hero__inner { flex: 1 1 0; min-height: 0; }
-  .ps-hero__media, .ps-hero__media img { min-height: 0; }
-  .ps-models { padding-top: 12px; padding-bottom: 12px; }
-  .ps-models .container { gap: 10px; }
-  .b2b { padding-top: 16px; padding-bottom: 16px; }
-}
-
-@media (max-width: 767px) and (max-height: 760px) {
-  .kontakt { overflow: visible; }
-  .kontakt__inner { gap: 4px; }
-  .kontakt__grid { gap: 4px; }
-  .kontakt__card { padding: 6px 10px; }
-  .kontakt__info { gap: 3px; }
-  .kontakt__form textarea { min-height: 30px; }
-  .kontakt__map { min-height: 0; }
-  .b2b { padding-top: 10px; padding-bottom: 10px; }
-  .vbp__media, .vbp__media img { max-height: 100px; }
-}
-@media (max-width: 767px) and (max-height: 760px) {
-  /* Poslovna saradnja na niskim telefonima: tekst zbijen da slika polica dobije prostor */
-  .biz__inner { padding-top: 8px; padding-bottom: 8px; }
-  .biz__eyebrow--top { margin-bottom: 4px; }
-  .biz__top .biz__title, .biz__title { margin-bottom: 4px; }
-  .biz__sub { font-size: 13px; line-height: 1.3; }
-  .biz__item { padding-top: 3px; padding-bottom: 3px; }
-  .biz__item-text { font-size: 12px; line-height: 1.3; }
-  .biz__cta { margin-top: 4px; }
-  .biz__q2 { margin-bottom: 6px; }
-  .biz__grid { gap: 8px; }
+@media (max-width: 360px) {
+  .header__inner { padding-inline: 10px; gap: 7px; }
+  .header__inner .header__actions { gap: 4px; }
+  .brand__logo { height: 29px; }
+  .lang__btn { font-size: 12px; padding-inline: 3px; }
+  .container { padding-inline: 16px; }
+  .hero__coop-card { font-size: 9.8px; gap: 5px; }
+  .hero__btns .sv-btn, .products-teaser__btns .sv-btn, .biz__btns .sv-btn, .vb__text--mobile .vb__btns .sv-btn { font-size: 12px; }
+  .pcard-grid { grid-template-columns: minmax(0,1fr); }
+  .svc-grid { grid-template-columns: minmax(0,1fr); }
 }
