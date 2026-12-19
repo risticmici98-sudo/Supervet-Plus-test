@@ -488,6 +488,7 @@
   var mq = window.matchMedia("(max-width: 767px)");
   var vv = window.visualViewport;
   var pending = false;
+  var viewportTimer;
   function update() {
     pending = false;
     if (!mq.matches) {
@@ -509,14 +510,17 @@
     }
   }
   function schedule() {
-    if (!pending) { pending = true; window.requestAnimationFrame(update); }
+    window.clearTimeout(viewportTimer);
+    viewportTimer = window.setTimeout(function () {
+      if (!pending) { pending = true; window.requestAnimationFrame(update); }
+    }, 90);
   }
   window.addEventListener("resize", schedule, {passive:true});
   window.addEventListener("orientationchange", schedule);
   window.addEventListener("load", schedule);
   window.addEventListener("pageshow", schedule);
   document.addEventListener("focusout", schedule);
-  if (vv) { vv.addEventListener("resize", schedule); vv.addEventListener("scroll", schedule); }
+  if (vv) { vv.addEventListener("resize", schedule); }
   if (window.ResizeObserver && head) { var ro = new ResizeObserver(schedule); ro.observe(head); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
   schedule();
