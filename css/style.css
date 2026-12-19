@@ -1811,3 +1811,4 @@ body.modal-open { overflow: hidden; }
   .vbg { min-height: 0; height: calc(100vh - var(--header-h)); min-height: 460px; padding: 0; }
   .vbg__track img { max-height: calc(100vh - var(--header-h) - 200px); }
 }
+.vbc__cta { margin-top: 24px; } .vbc__cta p { margin: 0 0 12px; font-size: .95rem; color: #3c4a40; }

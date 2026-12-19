@@ -9,6 +9,7 @@
       Array.prototype.forEach.call(items, function (b) { b.classList.remove("is-active"); });
       btn.classList.add("is-active");
       label.textContent = btn.getAttribute("data-label");
+      var cc = document.getElementById("vbcCtaCat"); if (cc) cc.textContent = btn.querySelector("span").textContent;
       var src = btn.getAttribute("data-img");
       if (img.getAttribute("src") === src) return;
       img.classList.add("is-fading");
