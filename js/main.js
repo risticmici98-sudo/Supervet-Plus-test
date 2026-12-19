@@ -525,3 +525,16 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
   schedule();
 })();
+
+(function phoneImageLoading() {
+  if (!window.matchMedia("(max-width: 767px)").matches) return;
+  document.querySelectorAll(".products-teaser__img,.biz__photo,.vb__bg").forEach(function(img) {
+    img.setAttribute("loading","eager");
+    img.setAttribute("fetchpriority","low");
+  });
+  if (document.querySelector(".home-hero")) {
+    document.querySelectorAll('a[href^="index.html#"]').forEach(function(link) {
+      link.setAttribute("href", link.getAttribute("href").replace("index.html",""));
+    });
+  }
+})();

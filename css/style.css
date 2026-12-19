@@ -2343,3 +2343,9 @@ body.modal-open { overflow: hidden; }
   .hero__img { width:calc(100% - 32px); }
   .vb__stage,.vshot__img { width:calc(100% - 32px); }
 }
+
+/* Reserve image geometry before download, avoiding layout shifts during a swipe. */
+@media (max-width:767px) {
+  .hero__img,.products-teaser__img { aspect-ratio:895 / 1120; }
+  .biz__media .biz__photo { aspect-ratio:4 / 3; }
+}
