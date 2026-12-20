@@ -10,65 +10,27 @@ document.addEventListener("DOMContentLoaded", function () {
     setTimeout(function () { hero.classList.add("is-zoomed"); }, 300);
   }
 
-  /* ----- 2. Telefon: "Kako započinjemo saradnju?" + "Vidite Vaše proizvode"
-     (ps-cta) zajedno zauzimaju tačno jedan ekran — koraci gore (bež),
-     ps-cta dole (žalfija). Stara posebna sekcija koraka na telefonu
-     više ne postoji; njen sadržaj ide u novi omotač na vrhu ps-cta. ----- */
-  var comboSteps = null;
-  if (window.matchMedia("(max-width: 767px)").matches) {
-    var stepsTitle = document.querySelector(".ps-steps__title");
-    var stepsRow = document.querySelector(".ps-steps__row");
-    var ctaSection = document.querySelector(".ps-cta");
-    var oldStepsSection = document.getElementById("psSteps");
-    if (stepsTitle && stepsRow && ctaSection) {
-      comboSteps = document.createElement("div");
-      comboSteps.className = "ps-combo-steps";
-      comboSteps.appendChild(stepsTitle);
-      comboSteps.appendChild(stepsRow);
-      ctaSection.insertBefore(comboSteps, ctaSection.firstChild);
-      if (oldStepsSection && oldStepsSection.parentNode) {
-        oldStepsSection.parentNode.removeChild(oldStepsSection);
-      }
+  /* ----- 2. Telefon: koraci odmah iza uvoda; desktop zadržava izvorni redosled. ----- */
+  var mobileQuery = window.matchMedia("(max-width: 767px)");
+  var stepsSection = document.getElementById("psSteps");
+  var modelsSection = document.getElementById("ps-modeli");
+  var modelsHead = document.querySelector(".ps-models__head");
+  var modelsGrid = document.querySelector(".ps-models__grid");
+  var firstModel = modelsGrid && modelsGrid.querySelector(".ps-model");
+  var ctaSection = document.querySelector(".ps-cta");
+  function arrangeSections() {
+    if (!stepsSection || !modelsSection || !ctaSection) return;
+    if (mobileQuery.matches) {
+      modelsSection.parentNode.insertBefore(stepsSection, modelsSection);
+      if (modelsHead && firstModel) firstModel.insertBefore(modelsHead, firstModel.firstChild);
+    } else {
+      ctaSection.parentNode.insertBefore(stepsSection, ctaSection);
+      if (modelsHead && modelsGrid) modelsGrid.parentNode.insertBefore(modelsHead, modelsGrid);
     }
   }
-
-  /* ----- 2b. Telefon: tačna podela prostora između koraka i ps-cta, tako da
-     zbir njihovih visina bude tačno 100svh (100vh rezerva) minus zaglavlje,
-     sadržaj u obe polovine centriran, ništa odsečeno. ----- */
-  (function syncComboHeights() {
-    var ctaInner = document.querySelector(".ps-cta__inner");
-    var ctaSectionEl = document.querySelector(".ps-cta");
-    if (!comboSteps || !ctaInner || !ctaSectionEl) return;
-
-    function run() {
-      if (!window.matchMedia("(max-width: 767px)").matches) {
-        comboSteps.style.height = "";
-        ctaInner.style.height = "";
-        return;
-      }
-      comboSteps.style.height = "";
-      ctaInner.style.height = "";
-      var header = document.querySelector(".site-header");
-      var headerH = header ? header.getBoundingClientRect().height : 56;
-      var mobileScreen = window.innerHeight - headerH;
-      var stepsH = comboSteps.getBoundingClientRect().height;
-      var ctaH = ctaInner.getBoundingClientRect().height;
-      var leftover = mobileScreen - (stepsH + ctaH);
-      if (leftover >= 0) {
-        var extra = leftover / 2;
-        comboSteps.style.height = Math.round(stepsH + extra) + "px";
-        ctaInner.style.height = Math.round(ctaH + extra) + "px";
-      }
-      /* Ako sadržaj prirodno ne staje u jedan ekran, ne siliti fiksnu visinu
-         (ništa se ne sme odseći) — ostaje prirodna visina obe polovine. */
-    }
-
-    run();
-    window.addEventListener("resize", run, { passive: true });
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(run);
-    }
-  })();
+  arrangeSections();
+  if (mobileQuery.addEventListener) mobileQuery.addEventListener("change", arrangeSections);
+  else if (mobileQuery.addListener) mobileQuery.addListener(arrangeSections);
 
   /* ----- 3. Kako započinjemo saradnju: tačno sinhronizovana animacija dot + linija + tekst -----
      Redosled: tačkica 1 + tekst 1 odmah; linija 1 se iscrtava; kad stigne do tačkice 2,
