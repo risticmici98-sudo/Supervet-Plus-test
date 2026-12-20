@@ -130,3 +130,23 @@
   }
   html.home-page, html.home-page body { overflow-x: clip; }
 }
+
+/* Jedinstveno centrirano poravnanje svih sekcija pocetne na telefonu. */
+@media (max-width: 767px) {
+  .hero__copy, .hero__heading, .products-teaser__text, .biz__text,
+  .vb__text--mobile, .kontakt__head, .vg__body { text-align: center; }
+  .biz__inner { justify-content: center; }
+  .biz__eyebrow--top, .vg .biz__eyebrow,
+  .kontakt__eyebrow, .vb__text--mobile .biz__eyebrow,
+  .products-teaser__eyebrow { align-self: center; width: fit-content; margin-inline: auto; }
+  .hero__btns, .products-teaser__btns, .biz__btns,
+  .vb__text--mobile .vb__btns { margin-inline: auto; }
+  .biz__item, .biz__list .biz__item { justify-content: center; text-align: center; }
+  .biz__item-body { flex: 0 1 auto; text-align: center; }
+  .biz__media > .biz__bar, .biz__bar-text { text-align: center; }
+  .vg__foot { justify-content: center; align-items: center; text-align: center; }
+  .vg__meta { justify-content: center; }
+  .kontakt__head-row { flex-direction: column; align-items: center; justify-content: center; }
+  .kontakt__toggle { align-self: center; margin-inline: auto; }
+  .kontakt__field { text-align: left; }
+}
