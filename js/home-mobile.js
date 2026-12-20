@@ -2,6 +2,7 @@
 (function () {
   var mq = window.matchMedia("(max-width: 767px)");
   var body = document.body;
+  var root = document.documentElement;
   var viewport = window.visualViewport;
   var timer = 0, lastScroll = 0, touching = false, lastHeight = 0;
   function el(s) { return document.querySelector(s); }
@@ -22,7 +23,9 @@
     }
     if (editing() || (viewport && Math.abs(viewport.scale - 1) > 0.01)) return;
     var vh = viewport && viewport.height || window.innerHeight;
-    var available = Math.max(240, Math.floor(vh - h(".site-header")));
+    var hh = h(".site-header");
+    root.style.setProperty("--home-header", hh + "px");
+    var available = Math.max(240, Math.ceil(vh - hh) + 2);
     lastHeight = vh;
     set("--home-screen", available);
     set("--home-hero-photo", Math.max(175, available - h(".hero__overlay")));
@@ -48,7 +51,8 @@
   if (viewport) viewport.addEventListener("resize",schedule,{passive:true});
   window.addEventListener("load",schedule);
   window.addEventListener("pageshow",schedule);
-  document.addEventListener("focusout",schedule);
+  document.addEventListener("focusin", function () { if (editing()) root.classList.add("home-editing"); });
+  document.addEventListener("focusout", function () { if (!editing()) root.classList.remove("home-editing"); schedule(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
   if (window.ResizeObserver) {
     var ro = new ResizeObserver(schedule);

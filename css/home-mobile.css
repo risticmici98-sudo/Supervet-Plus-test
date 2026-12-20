@@ -94,3 +94,24 @@
   .vshot { min-height: var(--home-screen); display: flex; align-items: center; }
   .vshot__img { width: calc(100% - 40px); height: auto; max-height: var(--home-screen); object-fit: contain; }
 }
+
+/* Na telefonu se listanje zavrsava na pocetku cele sekcije.
+   Visoke sekcije (npr. kontakt) ostaju normalno dostupne iznutra. */
+@media (max-width: 767px) {
+  html.home-page {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: var(--home-header, var(--header-h));
+    scroll-behavior: auto;
+  }
+  html.home-page.home-editing { scroll-snap-type: none; }
+  .home-hero, .products-teaser, .biz, .vb, .kontakt, .vg, .vshot, .footer {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+    scroll-margin-top: 0;
+  }
+  .kontakt, .footer { min-height: var(--home-screen); }
+  .kontakt__side { scroll-snap-align: start; min-height: var(--home-screen); }
+  /* Fotografije ostaju stabilne, a header bez skupog efekta zamućenja pri skrolu. */
+  .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: #faf8f3; }
+  .site-header.is-sage { background: #e8f0e9; }
+}
