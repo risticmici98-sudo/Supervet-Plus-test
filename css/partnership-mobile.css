@@ -1,0 +1,7 @@
+/* Oznaka uvodne sekcije poravnata kao na mobilnoj stranici proizvoda. */
+@media (max-width: 767px) {
+  .ps-hero .biz__eyebrow {
+    display: flex; width: fit-content; max-width: 100%;
+    margin-inline-start: -4px; margin-inline-end: auto; align-self: flex-start;
+  }
+}
