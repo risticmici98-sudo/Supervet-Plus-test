@@ -443,10 +443,17 @@ function syncFirstRowHeight() {
   var grid = document.getElementById("allGrid");
   if (!grid) return;
   grid.style.gridAutoRows = "";
-  if (window.matchMedia("(max-width: 767px)").matches) return;
+  if (window.matchMedia("(max-width: 767px)").matches) { syncMobileHeadSpace(grid); return; }
   var top = grid.getBoundingClientRect().top;
   var remaining = Math.round(window.innerHeight - top);
   grid.style.gridAutoRows = (remaining > 80 ? remaining : 80) + "px";
+}
+
+/* Telefon: prirodna visina kataloga, bez razmaka zavisnih od visine ekrana.
+   Mobilni Safari menja innerHeight pri skrolovanju; ne prerasporedjujemo sadrzaj. */
+function syncMobileHeadSpace(grid) {
+  grid.style.paddingTop = "";
+  grid.style.gridAutoRows = "";
 }
 window.addEventListener("resize", function () {
   if (document.getElementById("allGrid")) syncFirstRowHeight();

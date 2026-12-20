@@ -529,3 +529,32 @@
     });
   }
 })();
+
+/* Telefon: Google mapa u Kontaktu ume da iscrta samo mali deo sebe ako se
+   učita dok je okvir skriven/pomeren ili pre nego što dobije konačnu veličinu.
+   Ponovo je učitavamo (isti src) čim prvi put uđe u ekran i pri promeni širine. */
+(function reloadKontaktMap() {
+  var mq = window.matchMedia("(max-width: 767px)");
+  var iframe = document.querySelector(".kontakt__map iframe");
+  if (!mq.matches || !iframe) return;
+  var src = iframe.getAttribute("src");
+  if (!src) return;
+  function reload() {
+    iframe.src = "about:blank";
+    window.requestAnimationFrame(function () { iframe.src = src; });
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { reload(); io.disconnect(); }
+      });
+    }, { threshold: 0.01 });
+    io.observe(iframe);
+  }
+  var lastWidth = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    reload();
+  }, { passive: true });
+})();

@@ -41,7 +41,7 @@ window.I18N = {
 
     /* Hero */
     hero_title: "Od ideje do police",
-    hero_sub: "Proizvodimo prirodne preparate za ljubimce,<br>pod našim ili vašim imenom",
+    hero_sub: "Proizvodimo prirodne preparate <span class=\"hero__sub-br--mobile\"><br></span>za ljubimce,<br>pod našim ili vašim imenom",
     hero_kicker: "Gradimo uspešnu saradnju",
     hero_tag_1: "Prodavnice i saloni",
     hero_tag_2: "Distributeri",
@@ -66,7 +66,7 @@ window.I18N = {
     /* Sekcija: Poslovna saradnja */
     biz_eyebrow: "POSLOVNA SARADNJA",
     biz_title: "Zajedno <em>rastemo.</em>",
-    biz_sub: "Prirodna kozmetika za ljubimce i pouzdan partner za Vaš biznis.",
+    biz_sub: "Prirodna kozmetika za ljubimce <span class=\"biz__sub-br--mobile\"><br></span>i pouzdan partner za Vaš biznis.",
     biz_i1_t: "Prodavnice i veterinarske apoteke",
     biz_i1_d: "Provereni kozmetički i higijenski proizvodi za Vaše police",
     biz_i2_t: "Grooming saloni",
