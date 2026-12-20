@@ -2746,6 +2746,9 @@ body.modal-open { overflow: hidden; }
   .pp-collections__sidebar { margin-bottom: 22px; }
   .pp-cats__label { margin-bottom: 10px; }
   .pp-cats__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .pp-cats__item { width: 100%; min-height: clamp(44px, 7svh, 65px); justify-content: space-between; padding: 10px 12px; }
-  #allGrid .pcard:nth-child(-n+2) { margin-bottom: var(--catalog-first-space, 0px); }
+  .pp-cats__item { width: 100%; min-height: 48px; justify-content: space-between; padding: 8px 12px; }
 }
+
+/* Prelom naslova samo na telefonu. */
+.pp-title-break { display: none; }
+@media (max-width: 767px) { .pp-title-break { display: inline; } }

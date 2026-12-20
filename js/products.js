@@ -449,32 +449,11 @@ function syncFirstRowHeight() {
   grid.style.gridAutoRows = (remaining > 80 ? remaining : 80) + "px";
 }
 
-/* Telefon: drugi red pocinje ispod ekrana, bez menjanja velicine kartica. */
+/* Telefon: prirodan tok kataloga; bez forsiranih razmaka ili visine kartica. */
 function syncMobileHeadSpace(grid) {
   grid.style.paddingTop = "";
   grid.style.gridAutoRows = "";
-  var viewport = document.documentElement.clientWidth;
-  if (viewport >= 768 || viewport < 360) {
-    grid.style.removeProperty("--catalog-first-space");
-    return;
-  }
   grid.style.removeProperty("--catalog-first-space");
-  if (grid.children.length < 3) return;
-  var height = window.innerHeight;
-  /* 100svh je stabilan kad Safari prikazuje/sakriva trake. */
-  if (window.CSS && CSS.supports("height", "100svh")) {
-    var ruler = document.createElement("div");
-    ruler.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;height:100svh;width:0;";
-    document.body.appendChild(ruler);
-    height = ruler.getBoundingClientRect().height || height;
-    ruler.remove();
-  }
-  var cards = grid.querySelectorAll(".pcard");
-  var scroll = window.scrollY || window.pageYOffset || 0;
-  var firstBottom = Math.max(cards[0].getBoundingClientRect().bottom, cards[1].getBoundingClientRect().bottom) + scroll;
-  var gap = parseFloat(getComputedStyle(grid).rowGap) || 0;
-  /* Samo razmak izmedju prvog i drugog reda, nikad visina kartica. */
-  grid.style.setProperty("--catalog-first-space", Math.max(0, Math.ceil(height - firstBottom - gap + 1)) + "px");
 }
 var ppLastWidth = document.documentElement.clientWidth;
 window.addEventListener("resize", function () {
