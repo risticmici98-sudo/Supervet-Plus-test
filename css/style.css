@@ -2661,30 +2661,26 @@ body.modal-open { overflow: hidden; }
   .vg__body { order: 1; flex: none; grid-column: auto; grid-row: auto; padding: 12px 14px; }
 }
 
-/* TELEFON: kompaktan katalog, prirodna visina kartica bez odsecanja.
-   Prvi red ostaje lako vidljiv na 440 x 956; manji ekrani prirodno skroluju. */
+/* TELEFON (<=767px): Proizvodi — deo iznad kartica (oznaka, naslov,
+   podnaslov, kategorije) + onoliko celih redova kartica (prirodne,
+   nepromenjene veličine) koliko stane, popunjavaju tačno ekran ispod
+   zaglavlja; preostali prostor se preko JS (js/products.js,
+   syncFirstRowHeight / syncMobileHeadSpace) ravnomerno deli iznad naslova
+   i između kategorija i kartica, bez presecanja reda. Naredni redovi
+   vidljivi tek posle skrola. */
 @media (max-width: 767px) {
-  .pp-hero { height: auto; min-height: 0; max-height: none; padding: 16px 0 12px; }
-  .pp-hero__row { gap: 12px; margin: 0 0 10px; }
-  .pp-hero__title { font-size: clamp(1.35rem, 5.8vw, 1.7rem); line-height: 1.18; }
-  .pp-hero__sub { font-size: 13px; line-height: 1.5; }
-  .allproducts { height: auto; min-height: 0; max-height: none; padding: 8px 0 28px; overflow: visible; }
-  .pp-collections { display: block; min-width: 0; }
-  .pp-collections__sidebar { margin: 0 0 16px; }
-  .pp-cats__label { margin-bottom: 8px; font-size: 11px; }
-  .pp-cats__list { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; overflow: visible; }
-  .pp-cats__item { flex: none; width: auto; max-width: 100%; min-height: 40px; padding: 8px 10px; white-space: normal; }
-  #allGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 12px; align-items: stretch; }
-  #allGrid .pcard { height: auto; min-height: 0; max-height: none; min-width: 0; translate: none; }
-  #allGrid .pcard__media { flex: none; width: 100%; aspect-ratio: 4 / 3; height: auto; }
-  #allGrid .pcard__media img { width: 100%; height: 100%; object-fit: contain; object-position: center; transform: none !important; transition: none; }
-  #allGrid .pcard__body { flex: 1 0 auto; min-width: 0; padding: 11px 10px 12px; gap: 6px; overflow: visible; }
-  #allGrid .pcard__name { font-size: 14px; overflow-wrap: anywhere; }
-  #allGrid .pcard__desc { display: block; height: auto; max-height: none; overflow: visible; white-space: normal; text-overflow: clip; -webkit-line-clamp: unset; overflow-wrap: anywhere; font-size: 12.5px; line-height: 1.5; }
-  #allGrid .pcard__ask { flex-shrink: 0; margin-top: auto; min-height: 44px; height: auto; white-space: normal; padding: 9px 6px; }
-}
-@media (max-width: 359px) {
-  #allGrid { grid-template-columns: minmax(0, 1fr); }
+  .pp-hero { padding: 8px 0 4px; }
+  .pp-hero__row { gap: 4px; }
+  .pp-hero__title { font-size: clamp(1.3rem, 6.5vw, 1.6rem); }
+  .pp-hero__sub { font-size: 12.5px; line-height: 1.35; }
+  .allproducts { padding: 6px 0 0; }
+  .pp-collections__sidebar { margin-bottom: 8px; }
+  .pp-cats__label { margin-bottom: 4px; font-size: 11px; }
+  .pp-cats__list {
+    display: flex; flex-direction: row; flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pp-cats__item { flex: none; width: auto; min-height: 36px; padding: 7px 12px; white-space: nowrap; }
 }
 
 /* TELEFON (<=767px): Poslovna saradnja — uvodna sekcija bez praznog
@@ -2737,18 +2733,3 @@ body.modal-open { overflow: hidden; }
   .ps-combo-steps .ps-steps__title { font-size: 1.1rem; margin: 0 0 14px; }
   .ps-combo-steps .ps-steps__row { gap: 20px; }
 }
-
-/* Telefon: veci i uredniji filteri, prirodna visina svih kartica. */
-@media (min-width: 360px) and (max-width: 767px) {
-  .pp-hero { padding-top: 24px; padding-bottom: 22px; }
-  .pp-hero__row { gap: 18px; margin-bottom: 16px; }
-  .allproducts { padding-top: 14px; }
-  .pp-collections__sidebar { margin-bottom: 22px; }
-  .pp-cats__label { margin-bottom: 10px; }
-  .pp-cats__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .pp-cats__item { width: 100%; min-height: 48px; justify-content: space-between; padding: 8px 12px; }
-}
-
-/* Prelom naslova samo na telefonu. */
-.pp-title-break { display: none; }
-@media (max-width: 767px) { .pp-title-break { display: inline; } }

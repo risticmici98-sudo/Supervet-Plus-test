@@ -449,24 +449,58 @@ function syncFirstRowHeight() {
   grid.style.gridAutoRows = (remaining > 80 ? remaining : 80) + "px";
 }
 
-/* Telefon: prirodan tok kataloga; bez forsiranih razmaka ili visine kartica. */
+/* Telefon: prvi red kartica mora biti potpuno vidljiv na prvom ekranu, a
+   drugi red počinje tek ispod donje ivice ekrana (bez virenja). Razmaci
+   između elemenata uvodnog dela (oznaka, naslov, tekst ispod, "Kategorije",
+   dugmad kategorija) se povećavaju — razmerno visini ekrana, ne fiksno —
+   dok uvodni deo + prvi red kartica tačno ne popune ekran ispod zaglavlja.
+   Veličina kartica, dugmadi i teksta se ne menja, samo razmaci među njima. */
 function syncMobileHeadSpace(grid) {
   grid.style.paddingTop = "";
-  grid.style.gridAutoRows = "";
-  grid.style.removeProperty("--catalog-first-space");
+  var heroRow = document.querySelector(".pp-hero__row");
+  var allproducts = document.querySelector(".allproducts");
+  var catsLabel = document.querySelector(".pp-cats__label");
+  var sidebar = document.querySelector(".pp-collections__sidebar");
+  var targets = [
+    { el: heroRow, prop: "gap" },
+    { el: heroRow, prop: "marginBottom" },
+    { el: allproducts, prop: "paddingTop" },
+    { el: catsLabel, prop: "marginBottom" },
+    { el: sidebar, prop: "marginBottom" }
+  ];
+  targets.forEach(function (t) { if (t.el) t.el.style[t.prop] = ""; });
+
+  var header = document.querySelector(".site-header");
+  if (!header) return;
+  var headerH = header.getBoundingClientRect().height;
+  var mobileScreen = window.innerHeight - headerH;
+  var cards = grid.querySelectorAll(".pcard");
+  if (!cards.length) return;
+
+  /* Prvi red: grupiši kartice po stvarnoj izmerenoj poziciji (kartice
+     nemaju forsiranu jednaku visinu), da se tačno zna gde se završava. */
+  var firstRowTop = Math.round(cards[0].getBoundingClientRect().top);
+  var firstRowBottom = 0;
+  for (var i = 0; i < cards.length; i++) {
+    var r = cards[i].getBoundingClientRect();
+    if (Math.abs(Math.round(r.top) - firstRowTop) < 2 && r.bottom > firstRowBottom) {
+      firstRowBottom = r.bottom;
+    }
+  }
+
+  var headerBottom = header.getBoundingClientRect().bottom;
+  var leftover = mobileScreen - (firstRowBottom - headerBottom);
+  if (leftover > 0) {
+    var extra = leftover / targets.length;
+    targets.forEach(function (t) {
+      if (!t.el) return;
+      var base = parseFloat(getComputedStyle(t.el)[t.prop]) || 0;
+      t.el.style[t.prop] = Math.round(base + extra) + "px";
+    });
+  }
 }
-var ppLastWidth = document.documentElement.clientWidth;
 window.addEventListener("resize", function () {
-  var w = document.documentElement.clientWidth;
-  if (w === ppLastWidth && w < 768) return;
-  ppLastWidth = w;
   if (document.getElementById("allGrid")) syncFirstRowHeight();
-});
-window.addEventListener("load", function () {
-  if (window.matchMedia("(max-width: 767px)").matches) syncFirstRowHeight();
-});
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
-  if (window.matchMedia("(max-width: 767px)").matches) syncFirstRowHeight();
 });
 
 function renderFilters() {

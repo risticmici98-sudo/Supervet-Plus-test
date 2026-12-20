@@ -144,7 +144,7 @@ window.I18N = {
     /* Stranica Svi proizvodi */
     pp_eyebrow: "SVI PROIZVODI",
     pp_cats_label: "KATEGORIJE",
-    pp_title: "Prirodni proizvodi <br class='pp-title-break'>za Vaše ljubimce",
+    pp_title: "Prirodni proizvodi za Vaše ljubimce",
     pp_intro: "Naša linija za negu, zaštitu i higijenu. Pravimo je od sastojaka bezbednih za životinje i ljude.",
     pp_hero_sub: "Supervet plus proizvodi su nastali kao rezultat dugogodišnjeg rada<br>u oblasti veterine, nege i higijene kućnih ljubimaca.",
     pp_filter_label: "Filter po kategoriji",
@@ -454,7 +454,7 @@ window.I18N = {
 
     pp_eyebrow: "ALL PRODUCTS",
     pp_cats_label: "CATEGORIES",
-    pp_title: "Natural products <br class='pp-title-break'>for your pets",
+    pp_title: "Natural products for your pets",
     pp_intro: "Our range for care, protection and home hygiene. We make it from ingredients that are safe for animals and people.",
     pp_hero_sub: "Supervet Plus products are the result of years of work<br>in veterinary care, pet grooming and hygiene.",
     pp_filter_label: "Filter by category",
@@ -756,7 +756,7 @@ window.I18N = {
 
     pp_eyebrow: "ВСЕ ПРОДУКТЫ",
     pp_cats_label: "КАТЕГОРИИ",
-    pp_title: "Натуральные продукты <br class='pp-title-break'>для ваших питомцев",
+    pp_title: "Натуральные продукты для ваших питомцев",
     pp_intro: "Наша линейка для ухода, защиты и домашней гигиены. Мы делаем её из ингредиентов, безопасных для животных и людей.",
     pp_hero_sub: "Продукты Supervet Plus — результат многолетней работы<br>в области ветеринарии, ухода и гигиены домашних питомцев.",
     pp_filter_label: "Фильтр по категории",
