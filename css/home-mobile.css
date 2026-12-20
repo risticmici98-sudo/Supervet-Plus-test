@@ -1,0 +1,96 @@
+/* Pocetna — telefon. Dimenzije se osvezavaju samo kada se viewport smiri. */
+@media (max-width: 767px) {
+  body {
+    --home-screen: calc(100vh - var(--header-h));
+    --mobile-screen: var(--home-screen);
+    --screen-h: var(--home-screen);
+    overflow-anchor: none;
+  }
+  @supports (height: 100svh) { body { --home-screen: calc(100svh - var(--header-h)); } }
+
+  .home-hero .hero, .products-teaser, .biz, .vb, .vg {
+    height: auto; min-height: var(--home-screen); max-height: none; overflow: visible;
+  }
+  .home-hero .hero {
+    display: flex; flex-direction: column; justify-content: flex-start;
+    align-items: center; background-image: none;
+  }
+  .hero__overlay {
+    position: static; flex: none; padding: 14px 16px 10px; min-height: 0;
+    height: auto; width: 100%;
+  }
+  .hero__btns {
+    grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 100%; width: 100%;
+    gap: 9px; margin-top: 13px;
+  }
+  .hero__btns .sv-btn { margin-top: 0 !important; min-height: 44px; font-size: 13px; padding: 10px 6px; }
+  .hero__coop { margin: 16px 0 0; }
+  .hero__coop-card { min-height: 49px; }
+  .home-hero .hero > picture {
+    display: flex !important; flex: none; order: 2; align-items: center; justify-content: center;
+    width: calc(100% - 32px); height: var(--home-hero-photo, max(180px, calc(var(--home-screen) - 320px)));
+    margin: 0 auto; overflow: visible;
+  }
+  .home-hero .hero__img {
+    width: 100%; height: 100%; min-height: 0; max-height: none;
+    aspect-ratio: auto; flex: none; object-fit: contain; object-position: center;
+    transform: none !important; transition: none !important;
+  }
+
+  .products-teaser { display: flex; justify-content: center; }
+  .products-teaser__inner { height: auto; padding: 18px 20px; gap: 12px; align-items: center; }
+  .products-teaser__text, .products-teaser__media { flex: none; width: 100%; height: auto; }
+  .products-teaser__media > picture { display: flex !important; width: 100%; justify-content: center; }
+  .products-teaser__img {
+    width: 100%; height: var(--home-products-photo, max(150px, calc(var(--home-screen) - 330px)));
+    max-height: none; aspect-ratio: auto; object-fit: contain; object-position: center;
+    transform: none !important; transition: none !important;
+  }
+  .products-teaser__caption { margin: 6px 0 0; }
+
+  .biz { display: flex; align-items: center; }
+  .biz__inner { width: 100%; height: auto; min-height: var(--home-screen); padding-block: 16px; }
+  .biz__grid { flex: none; height: auto; display: flex; flex-direction: column; gap: 10px; }
+  .biz__text, .biz__media { flex: none; min-height: 0; height: auto; }
+  .biz .biz__media { gap: 8px; display: flex; flex-direction: column; }
+  .biz .biz__media > picture { display: flex !important; flex: none; width: 100%; order: 1; }
+  .biz .biz__photo {
+    position: static; width: 100%; height: var(--home-biz-photo, max(130px, calc(var(--home-screen) - 400px))) !important;
+    min-height: 0; max-height: none; flex: none !important; aspect-ratio: auto;
+    object-fit: contain; object-position: center; transform: none !important; transition: none !important;
+  }
+  .biz__bar { order: 2; flex: none; margin: 0; }
+
+  .vb { display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 18px; padding-bottom: 12px; }
+  .vb__text--mobile { flex: none; }
+  .vb__inner { height: auto; flex: none; }
+  .vb__stage {
+    width: min(calc(100% - 40px), var(--home-vb-stage, 420px));
+    max-width: none; height: auto; aspect-ratio: 1/1; margin: 76px auto 0;
+  }
+
+  .vg { padding: 14px 0; display: flex; justify-content: center; }
+  .vg__inner, .vg__grid { height: auto; overflow: visible; min-height: 0; }
+  .vg__grid { flex: none; display: flex; flex-direction: column; gap: 12px; }
+  .vg__card { flex: none; height: auto; min-height: 0; }
+  .vg__body { flex: none; }
+  .vg__img {
+    flex: none; height: var(--home-vg-photo, 160px); min-height: 0; max-height: none;
+    width: 100%; aspect-ratio: auto; object-fit: cover;
+    transform: none !important; transition: none !important;
+  }
+  /* Prvi ekran kontakta je forma. Podaci i mapa normalno slede ispod. */
+  .kontakt { height: auto; min-height: 0; max-height: none; overflow: visible; }
+  .kontakt__form-card {
+    height: auto; min-height: var(--home-contact-card, 0px); max-height: none; overflow: visible;
+  }
+  .kontakt__form, .kontakt__fields:not([hidden]) { overflow: visible; min-height: 0; }
+  .kontakt__field--msg textarea { min-height: 65px; }
+  /* Stabilne slike tokom brzog listanja, bez animacija ponovnog iscrtavanja. */
+  .home-hero picture, .products-teaser__media, .biz__media, .vg__card, .vshot__img, .vb__bg {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+  .products-teaser__media img, .biz__photo { -webkit-mask-image: none; mask-image: none; }
+  .vshot { min-height: var(--home-screen); display: flex; align-items: center; }
+  .vshot__img { width: calc(100% - 40px); height: auto; max-height: var(--home-screen); object-fit: contain; }
+}
