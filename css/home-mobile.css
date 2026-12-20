@@ -150,3 +150,11 @@
   .kontakt__toggle { align-self: center; margin-inline: auto; }
   .kontakt__field { text-align: left; }
 }
+
+/* Zavrsna fotografija je deo prirodnog prelaza ka podnozju, ne ceo ekran. */
+@media (max-width: 767px) {
+  .vshot { position: relative; display: block; min-height: 0; height: auto; padding: 0; background: #E6E0D4; }
+  .vshot__img { display: block; width: 100%; height: auto; max-height: none; aspect-ratio: 16/9; object-fit: contain; }
+  .vshot::after { content: ""; position: absolute; inset: auto 0 0; height: 26px; background: linear-gradient(to bottom, rgba(32,48,42,0), #20302A); pointer-events: none; }
+  .footer { min-height: 0; }
+}
