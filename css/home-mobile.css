@@ -158,3 +158,12 @@
   .vshot::after { content: ""; position: absolute; inset: auto 0 0; height: 26px; background: linear-gradient(to bottom, rgba(32,48,42,0), #20302A); pointer-events: none; }
   .footer { min-height: 0; }
 }
+
+/* Pri listanju nema novih geometrijskih proracuna ni prelaza na slikama.
+   Lokacija i mapa nisu zasebna full-screen sekcija. */
+@media (max-width: 767px) {
+  .kontakt__side { min-height: 0; margin-top: 22px; }
+  .kontakt { padding-bottom: 18px; }
+  .hero__img, .products-teaser__img, .biz__photo, .vb__bg, .vg__img,
+  .vshot__img { animation: none !important; transition: none !important; transform: none !important; }
+}

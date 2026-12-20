@@ -4,7 +4,8 @@
   var body = document.body;
   var root = document.documentElement;
   var viewport = window.visualViewport;
-  var timer = 0, lastScroll = 0, touching = false, lastHeight = 0;
+  var timer = 0, lastScroll = 0, touching = false;
+  var measuredWidth = 0, stableVh = 0;
   function el(s) { return document.querySelector(s); }
   function h(s) { var n = el(s); return n ? n.getBoundingClientRect().height : 0; }
   function px(v) { return parseFloat(v) || 0; }
@@ -16,17 +17,33 @@
     if (body.style.getPropertyValue(name) !== v) body.style.setProperty(name, v);
   }
   function editing() { return /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName || ""); }
+  function stableHeight() {
+    var width = root.clientWidth;
+    if (stableVh && measuredWidth === width) return stableVh;
+    measuredWidth = width;
+    var initial = viewport && viewport.height || window.innerHeight;
+    if (window.CSS && CSS.supports("height", "100svh")) {
+      var probe = document.createElement("div");
+      probe.style.cssText = "position:absolute;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none;";
+      body.appendChild(probe);
+      var small = probe.getBoundingClientRect().height;
+      probe.remove();
+      if (small > 0) initial = Math.min(initial, small);
+    }
+    stableVh = initial;
+    return stableVh;
+  }
   function layout() {
     if (!mq.matches) {
       ["--home-screen","--home-full-screen","--home-hero-photo","--home-products-photo","--home-biz-photo","--home-vb-stage","--home-vg-photo","--home-contact-card"].forEach(function (n) { body.style.removeProperty(n); });
+      measuredWidth = 0; stableVh = 0;
       return;
     }
     if (editing() || (viewport && Math.abs(viewport.scale - 1) > 0.01)) return;
-    var vh = viewport && viewport.height || window.innerHeight;
+    var vh = stableHeight();
     var hh = h(".site-header");
-    root.style.setProperty("--home-header", hh + "px");
+    if (root.style.getPropertyValue("--home-header") !== hh + "px") root.style.setProperty("--home-header", hh + "px");
     var available = Math.max(240, Math.ceil(vh - hh) + 2);
-    lastHeight = vh;
     set("--home-screen", available);
     // iOS has a translucent browser toolbar over page content. Reserve
     // the whole physical display below the status area, not just visualViewport.
@@ -55,10 +72,9 @@
   }
   window.addEventListener("scroll", function () { lastScroll = Date.now(); }, {passive:true});
   window.addEventListener("touchstart", function () { touching = true; }, {passive:true});
-  ["touchend","touchcancel"].forEach(function (t) { window.addEventListener(t,function () { touching = false; schedule(); },{passive:true}); });
-  window.addEventListener("resize", schedule, {passive:true});
-  window.addEventListener("orientationchange", schedule, {passive:true});
-  if (viewport) viewport.addEventListener("resize",schedule,{passive:true});
+  ["touchend","touchcancel"].forEach(function (t) { window.addEventListener(t,function () { touching = false; },{passive:true}); });
+  window.addEventListener("resize", function () { if (root.clientWidth !== measuredWidth) schedule(); }, {passive:true});
+  window.addEventListener("orientationchange", function () { measuredWidth = 0; schedule(); }, {passive:true});
   window.addEventListener("load",schedule);
   window.addEventListener("pageshow",schedule);
   document.addEventListener("focusin", function () { if (editing()) root.classList.add("home-editing"); });
