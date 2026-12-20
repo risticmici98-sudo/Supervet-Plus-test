@@ -144,7 +144,7 @@ window.I18N = {
     /* Stranica Svi proizvodi */
     pp_eyebrow: "SVI PROIZVODI",
     pp_cats_label: "KATEGORIJE",
-    pp_title: "Prirodni proizvodi za Vaše ljubimce",
+    pp_title: "Prirodni proizvodi <br class=\"pp-mobile-break\">za Vaše ljubimce",
     pp_intro: "Naša linija za negu, zaštitu i higijenu. Pravimo je od sastojaka bezbednih za životinje i ljude.",
     pp_hero_sub: "Supervet plus proizvodi su nastali kao rezultat dugogodišnjeg rada<br>u oblasti veterine, nege i higijene kućnih ljubimaca.",
     pp_filter_label: "Filter po kategoriji",

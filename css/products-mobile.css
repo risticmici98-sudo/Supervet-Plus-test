@@ -1,0 +1,20 @@
+/* Poseban mobilni prikaz uvoda i filtera kataloga. */
+.pp-mobile-break { display: none; }
+@media (max-width: 767px) {
+  .pp-mobile-break { display: inline; }
+  .pp-hero { padding: 14px 0 6px; }
+  .pp-hero__inner { padding-inline: 16px; }
+  .pp-hero__row { gap: 9px; margin-bottom: 9px; }
+  .pp-hero__title { font-size: clamp(21px, 6.1vw, 28px); line-height: 1.15; }
+  .pp-hero__sub { font-size: clamp(10px, 2.72vw, 12px); line-height: 1.5; text-align: center; }
+  .allproducts { padding-top: 12px; }
+  .pp-collections__sidebar { margin-bottom: 12px; }
+  .pp-cats__label { margin-bottom: 7px; }
+  .pp-cats__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .pp-cats__list .pp-cats__item {
+    width: 100%; min-width: 0; min-height: 36px; padding: 7px 9px;
+    display: flex; justify-content: space-between; align-items: center; gap: 5px;
+    font-size: clamp(10px, 2.8vw, 12px); line-height: 1.25; white-space: normal; text-align: left;
+  }
+  .pp-cats__list .pp-cats__item .pp-cats__count { flex: none; font-size: 11px; }
+}

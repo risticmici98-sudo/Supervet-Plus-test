@@ -470,34 +470,7 @@ function syncMobileHeadSpace(grid) {
   ];
   targets.forEach(function (t) { if (t.el) t.el.style[t.prop] = ""; });
 
-  var header = document.querySelector(".site-header");
-  if (!header) return;
-  var headerH = header.getBoundingClientRect().height;
-  var mobileScreen = window.innerHeight - headerH;
-  var cards = grid.querySelectorAll(".pcard");
-  if (!cards.length) return;
-
-  /* Prvi red: grupiši kartice po stvarnoj izmerenoj poziciji (kartice
-     nemaju forsiranu jednaku visinu), da se tačno zna gde se završava. */
-  var firstRowTop = Math.round(cards[0].getBoundingClientRect().top);
-  var firstRowBottom = 0;
-  for (var i = 0; i < cards.length; i++) {
-    var r = cards[i].getBoundingClientRect();
-    if (Math.abs(Math.round(r.top) - firstRowTop) < 2 && r.bottom > firstRowBottom) {
-      firstRowBottom = r.bottom;
-    }
-  }
-
-  var headerBottom = header.getBoundingClientRect().bottom;
-  var leftover = mobileScreen - (firstRowBottom - headerBottom);
-  if (leftover > 0) {
-    var extra = leftover / targets.length;
-    targets.forEach(function (t) {
-      if (!t.el) return;
-      var base = parseFloat(getComputedStyle(t.el)[t.prop]) || 0;
-      t.el.style[t.prop] = Math.round(base + extra) + "px";
-    });
-  }
+  // Natural mobile scrolling; never distribute a spare screen across the header.
 }
 window.addEventListener("resize", function () {
   if (document.getElementById("allGrid")) syncFirstRowHeight();
