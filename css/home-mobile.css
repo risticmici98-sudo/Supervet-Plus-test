@@ -205,3 +205,7 @@
   .vg__grid { width: var(--home-photo-width); max-width: 100%; margin-inline: auto; }
   .vshot__img { width: var(--home-photo-width); }
 }
+
+@media (max-width: 767px) {
+  .biz__cta .biz__q { margin-bottom: 11px; }
+}
