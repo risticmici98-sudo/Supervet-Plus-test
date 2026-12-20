@@ -18,3 +18,8 @@
   }
   .pp-cats__list .pp-cats__item .pp-cats__count { flex: none; font-size: 11px; }
 }
+
+@media (max-width: 767px) {
+  .pp-hero__sub { text-wrap: balance; }
+  .pp-hero__sub br { display: none; }
+}
