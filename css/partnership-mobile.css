@@ -1,7 +1,81 @@
-/* Oznaka uvodne sekcije poravnata kao na mobilnoj stranici proizvoda. */
+/* Poslovna saradnja: samo telefon, zajednicke ivice i stabilan prikaz. */
 @media (max-width: 767px) {
+  body { --ps-content-width: min(calc(100vw - 68px), 480px); }
+  .ps-hero {
+    height: auto; min-height: var(--mobile-screen); max-height: none; overflow: visible;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding-bottom: 24px;
+  }
+  .ps-hero__inner { flex: none; padding: 18px 16px 18px; gap: 18px; width: 100%; }
+  .ps-hero__text { width: 100%; text-align: center; }
   .ps-hero .biz__eyebrow {
     display: flex; width: fit-content; max-width: 100%;
-    margin-inline-start: -4px; margin-inline-end: auto; align-self: flex-start;
+    margin-inline-start: 0; margin-inline-end: auto; align-self: flex-start;
   }
+  .ps-hero__title { margin: 0 0 12px; font-size: clamp(26px, 7vw, 34px); line-height: 1.12; }
+  .ps-hero__sub { max-width: var(--ps-content-width); margin: 0 auto 18px; text-wrap: balance; }
+  .ps-hero__btns, .ps-cta__btns {
+    width: var(--ps-content-width); max-width: 100%; margin-inline: auto;
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px;
+  }
+  .ps-hero__btns .sv-btn, .ps-cta__btns .sv-btn {
+    width: 100%; min-width: 0; min-height: 44px; padding: 9px 7px; font-size: 12px;
+    white-space: normal; justify-content: center; text-align: center;
+  }
+  .ps-hero__btns .sv-btn svg, .ps-cta__btns .sv-btn svg { flex: none; }
+  .ps-hero__media { width: var(--ps-content-width); margin: 0 auto; overflow: visible; }
+  .ps-hero__media img, .ps-hero.is-zoomed .ps-hero__media img {
+    width: 100%; height: auto; max-height: none; max-width: 100%; aspect-ratio: 1536/654;
+    object-fit: contain; transform: none !important; transition: none !important;
+  }
+  .ps-cats {
+    flex: none; width: var(--ps-content-width); max-width: 100%;
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto;
+    gap: 9px; margin: 0 auto; padding: 0;
+  }
+  .ps-cats a {
+    min-height: 58px; height: auto; padding: 10px 8px; gap: 8px;
+    flex-direction: row; align-items: center; justify-content: center; text-align: center;
+    border: 1px solid rgba(19,43,30,.09); border-radius: 12px;
+    font-size: 12px; line-height: 1.3;
+  }
+  .ps-cats a svg { flex: none; width: 19px; height: 19px; }
+  .ps-cats a:last-child { grid-column: 1 / -1; }
+  .ps-models { min-height: 0; height: auto; max-height: none; overflow: visible; padding: 30px 0 36px; }
+  .ps-models > .container { width: 100%; padding-inline: 16px; }
+  .ps-models__head { text-align: center; margin: 0 auto 25px; max-width: var(--ps-content-width); }
+  .ps-models__title { font-size: clamp(24px,6.5vw,30px); line-height: 1.15; text-wrap: balance; }
+  .ps-models__sub { text-wrap: balance; }
+  .ps-models__grid { width: var(--ps-content-width); max-width: 100%; margin: 0 auto; gap: 30px; }
+  .ps-model { align-items: center; text-align: center; }
+  .ps-model:not(:last-child) { padding-bottom: 28px; border-bottom: 1px solid rgba(19,43,30,.15); }
+  .ps-model__media { width: 100%; aspect-ratio: 4/3; margin-bottom: 15px; }
+  .ps-model__img, .ps-model:hover .ps-model__img { transform: none !important; transition: none !important; object-fit: contain; }
+  .ps-model__body { width: 100%; align-items: center; }
+  .ps-model__title { font-size: clamp(20px,5.4vw,24px); line-height: 1.2; text-wrap: balance; }
+  .ps-model__desc { font-size: 14px; line-height: 1.5; margin: 2px 0 16px; text-wrap: balance; }
+  .ps-model__btn { align-self: center; min-height: 44px; padding: 11px 18px; }
+  .ps-hero [data-reveal], .ps-models [data-reveal], .ps-cta [data-reveal] {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+  /* Koraci ostaju animirani; njihov raspored ne sme da se promeni pri skrolovanju. */
+  .ps-cta {
+    min-height: var(--mobile-screen); height: auto; max-height: none; overflow: visible;
+    display: flex; flex-direction: column; padding: 0;
+  }
+  .ps-combo-steps, .ps-cta__inner {
+    flex: 1 0 auto; height: auto !important; overflow: visible; min-height: 0;
+    padding: 30px 16px; width: 100%; margin: 0 auto;
+  }
+  .ps-combo-steps .ps-steps__title {
+    text-align: center; font-size: clamp(23px,6vw,29px); line-height: 1.2; margin: 0 0 26px;
+  }
+  .ps-combo-steps .ps-steps__row { width: var(--ps-content-width); max-width: 100%; margin-inline: auto; gap: 24px; }
+  .ps-combo-steps .ps-step__track { bottom: -24px; }
+  .ps-combo-steps .ps-step:last-child .ps-step__track { bottom: 0; }
+  .ps-cta__title { font-size: clamp(24px,6.2vw,30px); text-wrap: balance; }
+  .ps-cta__sub { max-width: var(--ps-content-width); margin-bottom: 20px; text-wrap: balance; }
+}
+@media (max-width: 767px) {
+  .ps-cats a { border-radius: 12px !important; border: 1px solid rgba(19,43,30,.09) !important; }
 }
