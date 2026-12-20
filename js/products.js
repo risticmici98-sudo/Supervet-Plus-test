@@ -449,18 +449,17 @@ function syncFirstRowHeight() {
   grid.style.gridAutoRows = (remaining > 80 ? remaining : 80) + "px";
 }
 
-/* Telefon: prvi red zavrsava uz dno pocetnog ekrana.
-   Visina kartice je minimum, pa duzi opis nikad nije odsecen. */
+/* Telefon: drugi red pocinje ispod ekrana, bez menjanja velicine kartica. */
 function syncMobileHeadSpace(grid) {
   grid.style.paddingTop = "";
   grid.style.gridAutoRows = "";
   var viewport = document.documentElement.clientWidth;
   if (viewport >= 768 || viewport < 360) {
-    grid.style.removeProperty("--catalog-first-row");
+    grid.style.removeProperty("--catalog-first-space");
     return;
   }
-  /* top u dokumentu, ne u skrolovanom viewportu */
-  var top = grid.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+  grid.style.removeProperty("--catalog-first-space");
+  if (grid.children.length < 3) return;
   var height = window.innerHeight;
   /* 100svh je stabilan kad Safari prikazuje/sakriva trake. */
   if (window.CSS && CSS.supports("height", "100svh")) {
@@ -470,7 +469,12 @@ function syncMobileHeadSpace(grid) {
     height = ruler.getBoundingClientRect().height || height;
     ruler.remove();
   }
-  grid.style.setProperty("--catalog-first-row", Math.max(0, Math.ceil(height - top - 8)) + "px");
+  var cards = grid.querySelectorAll(".pcard");
+  var scroll = window.scrollY || window.pageYOffset || 0;
+  var firstBottom = Math.max(cards[0].getBoundingClientRect().bottom, cards[1].getBoundingClientRect().bottom) + scroll;
+  var gap = parseFloat(getComputedStyle(grid).rowGap) || 0;
+  /* Samo razmak izmedju prvog i drugog reda, nikad visina kartica. */
+  grid.style.setProperty("--catalog-first-space", Math.max(0, Math.ceil(height - firstBottom - gap + 1)) + "px");
 }
 var ppLastWidth = document.documentElement.clientWidth;
 window.addEventListener("resize", function () {
