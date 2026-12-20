@@ -174,3 +174,34 @@
   .biz__list .biz__num { flex: 0 0 30px; width: 30px; }
   .biz__list .biz__item-body { text-align: left; }
 }
+
+/* Jedna zajednicka sirina fotografija na telefonu, prema fotografiji police. */
+@media (max-width: 767px) {
+  body { --home-photo-width: min(calc(100vw - 68px), 480px); }
+  .home-hero .hero > picture {
+    width: var(--home-photo-width); height: auto; aspect-ratio: 895/1120;
+  }
+  .home-hero .hero__img {
+    width: 100%; height: auto; aspect-ratio: 895/1120; object-fit: contain;
+  }
+  .products-teaser__media > picture {
+    width: var(--home-photo-width); margin-inline: auto;
+  }
+  .products-teaser__img {
+    width: 100%; height: auto; aspect-ratio: 895/1120; object-fit: contain;
+  }
+  .biz .biz__media > picture {
+    width: var(--home-photo-width); margin-inline: auto;
+  }
+  .biz .biz__photo {
+    width: 100%; height: auto !important; aspect-ratio: 4/3; object-fit: contain;
+  }
+  .biz__list, .biz__btns, .biz .biz__bar {
+    width: var(--home-photo-width); max-width: 100%; margin-inline: auto;
+  }
+  .biz__list .biz__item { border-radius: 0; border-left: 0; }
+  .biz__sub .biz__sub-nowrap { white-space: nowrap; }
+  .vb__stage { width: var(--home-photo-width); max-width: 100%; }
+  .vg__grid { width: var(--home-photo-width); max-width: 100%; margin-inline: auto; }
+  .vshot__img { width: var(--home-photo-width); }
+}

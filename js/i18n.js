@@ -66,7 +66,7 @@ window.I18N = {
     /* Sekcija: Poslovna saradnja */
     biz_eyebrow: "POSLOVNA SARADNJA",
     biz_title: "Zajedno <em>rastemo.</em>",
-    biz_sub: "Prirodna kozmetika za ljubimce <span class=\"biz__sub-br--mobile\"><br></span>i pouzdan partner za Vaš biznis.",
+    biz_sub: "Prirodna kozmetika za ljubimce <span class=\"biz__sub-br--mobile\"><br></span>i pouzdan partner <span class=\"biz__sub-nowrap\">za Vaš biznis.</span>",
     biz_i1_t: "Prodavnice i veterinarske apoteke",
     biz_i1_d: "Provereni kozmetički i higijenski proizvodi za Vaše police",
     biz_i2_t: "Grooming saloni",
