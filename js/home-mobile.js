@@ -18,7 +18,7 @@
   function editing() { return /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName || ""); }
   function layout() {
     if (!mq.matches) {
-      ["--home-screen","--home-hero-photo","--home-products-photo","--home-biz-photo","--home-vb-stage","--home-vg-photo","--home-contact-card"].forEach(function (n) { body.style.removeProperty(n); });
+      ["--home-screen","--home-full-screen","--home-hero-photo","--home-products-photo","--home-biz-photo","--home-vb-stage","--home-vg-photo","--home-contact-card"].forEach(function (n) { body.style.removeProperty(n); });
       return;
     }
     if (editing() || (viewport && Math.abs(viewport.scale - 1) > 0.01)) return;
@@ -28,6 +28,16 @@
     var available = Math.max(240, Math.ceil(vh - hh) + 2);
     lastHeight = vh;
     set("--home-screen", available);
+    // iOS has a translucent browser toolbar over page content. Reserve
+    // the whole physical display below the status area, not just visualViewport.
+    // On other browsers CSS 100lvh handles collapsible browser bars.
+    var ios = /iPhone|iPod/.test(navigator.userAgent) ||
+      (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    if (ios && screen.height > screen.width && Math.abs(screen.width - root.clientWidth) < 30) {
+      set("--home-full-screen", Math.max(available, screen.height - 48 - hh + 2));
+    } else {
+      body.style.removeProperty("--home-full-screen");
+    }
     set("--home-hero-photo", Math.max(175, available - h(".hero__overlay")));
     set("--home-products-photo", Math.max(140, available - pad(".products-teaser__inner") - h(".products-teaser__text") - h(".products-teaser__caption") - margin(".products-teaser__caption") - gap(".products-teaser__inner")));
     set("--home-biz-photo", Math.max(125, available - pad(".biz__inner") - h(".biz__eyebrow--top") - margin(".biz__eyebrow--top") - h(".biz__text") - h(".biz__bar") - gap(".biz__grid") - gap(".biz__media")));

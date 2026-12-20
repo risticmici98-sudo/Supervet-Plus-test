@@ -115,3 +115,19 @@
   .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: #faf8f3; }
   .site-header.is-sage { background: #e8f0e9; }
 }
+
+/* Safari crta stranicu i ispod providne alatne trake.
+   Visina pozadine mora da obuhvati i taj deo, bez uvecavanja fotografije. */
+@media (max-width: 767px) {
+  body { --home-full-screen: var(--home-screen); }
+  @supports (height: 100lvh) {
+    body { --home-full-screen: max(var(--home-screen), calc(100lvh - var(--home-header, var(--header-h)) + 2px)); }
+  }
+  .home-hero .hero, .products-teaser, .biz, .biz__inner, .vb, .vg, .vshot, .kontakt, .footer, .kontakt__side {
+    min-height: var(--home-full-screen);
+  }
+  .kontakt__form-card {
+    min-height: calc(var(--home-contact-card, 0px) + max(0px, var(--home-full-screen) - var(--home-screen)));
+  }
+  html.home-page, html.home-page body { overflow-x: clip; }
+}
