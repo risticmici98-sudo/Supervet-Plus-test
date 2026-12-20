@@ -167,3 +167,10 @@
   .hero__img, .products-teaser__img, .biz__photo, .vb__bg, .vg__img,
   .vshot__img { animation: none !important; transition: none !important; transform: none !important; }
 }
+
+@media (max-width: 767px) {
+  .biz__list { width: fit-content; max-width: 100%; margin-inline: auto; }
+  .biz__list .biz__item { justify-content: flex-start; text-align: left; }
+  .biz__list .biz__num { flex: 0 0 30px; width: 30px; }
+  .biz__list .biz__item-body { text-align: left; }
+}
