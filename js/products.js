@@ -449,14 +449,41 @@ function syncFirstRowHeight() {
   grid.style.gridAutoRows = (remaining > 80 ? remaining : 80) + "px";
 }
 
-/* Telefon: prirodna visina kataloga, bez razmaka zavisnih od visine ekrana.
-   Mobilni Safari menja innerHeight pri skrolovanju; ne prerasporedjujemo sadrzaj. */
+/* Telefon: prvi red zavrsava uz dno pocetnog ekrana.
+   Visina kartice je minimum, pa duzi opis nikad nije odsecen. */
 function syncMobileHeadSpace(grid) {
   grid.style.paddingTop = "";
   grid.style.gridAutoRows = "";
+  var viewport = document.documentElement.clientWidth;
+  if (viewport >= 768 || viewport < 360) {
+    grid.style.removeProperty("--catalog-first-row");
+    return;
+  }
+  /* top u dokumentu, ne u skrolovanom viewportu */
+  var top = grid.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+  var height = window.innerHeight;
+  /* 100svh je stabilan kad Safari prikazuje/sakriva trake. */
+  if (window.CSS && CSS.supports("height", "100svh")) {
+    var ruler = document.createElement("div");
+    ruler.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;height:100svh;width:0;";
+    document.body.appendChild(ruler);
+    height = ruler.getBoundingClientRect().height || height;
+    ruler.remove();
+  }
+  grid.style.setProperty("--catalog-first-row", Math.max(0, Math.ceil(height - top - 8)) + "px");
 }
+var ppLastWidth = document.documentElement.clientWidth;
 window.addEventListener("resize", function () {
+  var w = document.documentElement.clientWidth;
+  if (w === ppLastWidth && w < 768) return;
+  ppLastWidth = w;
   if (document.getElementById("allGrid")) syncFirstRowHeight();
+});
+window.addEventListener("load", function () {
+  if (window.matchMedia("(max-width: 767px)").matches) syncFirstRowHeight();
+});
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+  if (window.matchMedia("(max-width: 767px)").matches) syncFirstRowHeight();
 });
 
 function renderFilters() {

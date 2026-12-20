@@ -2737,3 +2737,18 @@ body.modal-open { overflow: hidden; }
   .ps-combo-steps .ps-steps__title { font-size: 1.1rem; margin: 0 0 14px; }
   .ps-combo-steps .ps-steps__row { gap: 20px; }
 }
+
+/* Telefon: celo prvi red, bez odsecanja naredne kartice na prvom ekranu. */
+@media (min-width: 360px) and (max-width: 767px) {
+  .pp-hero { padding-top: 22px; padding-bottom: 20px; }
+  .pp-hero__row { gap: 16px; margin-bottom: 16px; }
+  .allproducts { padding-top: 12px; }
+  .pp-collections__sidebar { margin-bottom: 20px; }
+  .pp-cats__label { margin-bottom: 10px; }
+  .pp-cats__list { gap: 8px; }
+  #allGrid { grid-template-rows: minmax(var(--catalog-first-row, 0px), auto); }
+  #allGrid .pcard:nth-child(-n+2) .pcard__body { padding: 16px 12px; gap: 10px; }
+  #allGrid .pcard:nth-child(-n+2) .pcard__name { font-size: 15px; }
+  #allGrid .pcard:nth-child(-n+2) .pcard__desc { font-size: 13px; }
+  #allGrid .pcard:nth-child(-n+2) .pcard__ask { min-height: 46px; }
+}
