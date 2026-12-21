@@ -1,0 +1,16 @@
+/* Jednake dimenzije dugmadi u karticama veterinara i groominga. */
+.vg .vg__foot .vg__btn {
+  box-sizing: border-box; flex: none; width: min(100%, 200px);
+  min-height: 48px; height: 48px; max-width: 100%;
+  justify-content: center; text-align: center; white-space: normal;
+  line-height: 1.2; padding: 8px 10px;
+}
+.vg .vg__foot .vg__btn svg, .vg .vg__meta .biz__dot { flex: none; }
+.vg .vg__meta { min-width: 0; }
+@media (min-width: 768px) and (max-width: 1100px) {
+  .vg .vg__foot { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; }
+  .vg .vg__foot .vg__btn { align-self: flex-end; }
+}
+@media (max-width: 767px) {
+  .vg .vg__foot .vg__btn { width: min(100%, 192px); align-self: center; padding-inline: 8px; }
+}
