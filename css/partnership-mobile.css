@@ -77,7 +77,7 @@
   .ps-step.is-drawing .ps-step__line-fill { transform: scaleY(1); }
   .ps-step__desc { max-width: none; }
   .ps-steps [data-reveal] { opacity: 1 !important; transform: none !important; }
-  .ps-models { padding: 0; background: #F5F1E8; }
+  .ps-models { padding: 0; background: #D5DFD4; }
   .ps-models__grid { gap: 0; }
   .ps-model, .ps-model:not(:last-child) {
     min-height: var(--mobile-screen); height: auto; box-sizing: border-box;
@@ -88,12 +88,12 @@
   .ps-model__btn { margin-top: 0; }
   .ps-models__head { margin: 0 auto 22px; }
   .ps-cta {
-    min-height: var(--mobile-screen); height: auto; max-height: none; overflow: visible;
-    display: flex; flex-direction: column; justify-content: center; padding: 24px 0;
+    min-height: 0; height: auto; max-height: none; overflow: visible;
+    display: flex; flex-direction: column; justify-content: center; padding: 32px 0;
   }
   .ps-cta__inner {
     flex: none; height: auto !important; overflow: visible; min-height: 0;
-    padding: 30px 16px; width: 100%; margin: 0 auto;
+    padding: 0 16px; width: 100%; margin: 0 auto;
   }
   .ps-cta__title { font-size: clamp(24px,6.2vw,30px); text-wrap: balance; }
   .ps-cta__sub { max-width: var(--ps-content-width); margin-bottom: 20px; text-wrap: balance; }
