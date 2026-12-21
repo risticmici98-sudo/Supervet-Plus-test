@@ -101,3 +101,42 @@
 @media (max-width: 767px) {
   .ps-cats a { border-radius: 12px !important; border: 1px solid rgba(19,43,30,.09) !important; }
 }
+
+/* Telefon: prvi ekran sadrži uvod, ponudu i kompletan proces saradnje. */
+@media (max-width: 767px) {
+  #psHero { padding-bottom: 16px; }
+  #psHero .ps-hero__inner { flex: 1 0 auto; padding-bottom: 10px; gap: 10px; }
+  #psHero .ps-hero__media { flex: 1 0 auto; }
+  #psHero .ps-cats { gap: 6px; }
+  #psHero .ps-cats a { min-height: 36px; padding: 5px 4px; gap: 5px; font-size: 11px; line-height: 1.2; }
+  #psHero .ps-cats a svg { width: 15px; height: 15px; }
+  #psHero .ps-cats a:last-child { width: calc((100% - 6px) / 2); }
+  #psHero #psSteps {
+    min-height: 0; height: auto; width: 100%; max-height: none;
+    flex: 1 0 auto; background: transparent; padding: 14px 0 0;
+    justify-content: center; overflow: visible;
+  }
+  #psHero #psSteps .container { width: var(--ps-content-width); }
+  #psHero .ps-steps__title {
+    font-size: clamp(18px, 5vw, 23px); line-height: 1.15; margin: 0 0 13px;
+  }
+  #psHero .ps-steps__row {
+    display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; width: 100%;
+  }
+  #psHero .ps-step { min-width: 0; padding: 17px 4px 0; text-align: center; }
+  #psHero .ps-step__track { top: 4px; left: 50%; right: auto; bottom: auto; width: 100%; height: 1px; }
+  #psHero .ps-step__dot { top: 50%; left: 0; transform: translate(-50%,-50%) scale(.6); }
+  #psHero .ps-step.is-active .ps-step__dot { transform: translate(-50%,-50%) scale(1); }
+  #psHero .ps-step__line { left: 5px; right: 5px; top: 0; bottom: auto; width: auto; height: 1px; transform: none; }
+  #psHero .ps-step__line-fill { transform: scaleX(0); transform-origin: left; }
+  #psHero .ps-step.is-drawing .ps-step__line-fill { transform: scaleX(1); }
+  #psHero .ps-step:last-child .ps-step__line { display: none; }
+  #psHero .ps-step__title { font-size: clamp(13px,3.5vw,16px); margin: 0 0 4px; }
+  #psHero .ps-step__desc { font-size: clamp(10px,2.5vw,11.5px); line-height: 1.35; overflow-wrap: anywhere; }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  #psHero .ps-hero__inner { padding-top: 10px; gap: 7px; }
+  #psHero .ps-hero__media img { max-height: 115px; }
+  #psHero #psSteps { padding-top: 10px; }
+  #psHero .ps-steps__title { margin-bottom: 10px; }
+}
