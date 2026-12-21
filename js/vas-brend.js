@@ -1,5 +1,18 @@
 /* Vaš brend: kategorije, koraci i galerija */
 (function () {
+  /* Na telefonu uvod i proces dele prvi ekran. Vratiti izvorni redosled na vecim ekranima. */
+  var mobile = window.matchMedia("(max-width: 767px)");
+  var hero = document.querySelector(".vbh");
+  var process = document.getElementById("vb-proces");
+  var gallery = document.getElementById("vb-galerija");
+  function arrangeBrand() {
+    if (!hero || !process || !gallery) return;
+    if (mobile.matches) hero.appendChild(process);
+    else gallery.parentNode.insertBefore(process, gallery);
+  }
+  arrangeBrand();
+  if (mobile.addEventListener) mobile.addEventListener("change", arrangeBrand);
+  else if (mobile.addListener) mobile.addListener(arrangeBrand);
   var items = document.querySelectorAll(".vbc__item");
   var img = document.getElementById("vbcImg");
   var label = document.getElementById("vbcLabel");
