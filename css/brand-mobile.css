@@ -96,7 +96,7 @@
 .vbg__toggle.is-paused .vbg__play { display: block; }
 @media (max-width: 767px) {
   .vbh #vb-proces .vbp__sub { font-size: clamp(10px,2.5vw,11px); margin-bottom: 12px; max-width: 100%; }
-  .vbh #vb-proces .vbp__media { aspect-ratio: 3/2; margin-bottom: 12px; }
+  .vbh #vb-proces .vbp__media { aspect-ratio: 77/50; margin-bottom: 12px; }
   .vbh #vb-proces .vbp__media img { object-fit: cover; object-position: center top; }
   .vbh #vb-proces .vbp__steps { display: flex; flex-direction: column; gap: 0; text-align: left; }
   .vbh #vb-proces .vbp__steps::before { display: none; }
