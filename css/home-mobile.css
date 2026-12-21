@@ -230,3 +230,18 @@
 @media (max-width: 360px) {
   .vb__stage { margin-top: 84px; }
 }
+
+/* Veterinar i grooming: ista pozicija, širina i visina oba CTA dugmeta. */
+@media (max-width: 767px) {
+  .vg__foot {
+    display: flex; flex-direction: column; flex-wrap: nowrap;
+    align-items: center; justify-content: center; gap: 8px;
+  }
+  .vg__meta { justify-content: center; width: 100%; text-align: center; }
+  .vg__meta .biz__dot { flex-shrink: 0; }
+  .vg__foot .vg__btn {
+    width: min(100%, 192px); max-width: 100%; min-height: 44px;
+    height: auto; padding: 9px 8px; font-size: 12px;
+    justify-content: center; align-self: center; margin: 0;
+  }
+}
