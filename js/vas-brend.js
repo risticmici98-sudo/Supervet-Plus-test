@@ -5,10 +5,16 @@
   var hero = document.querySelector(".vbh");
   var process = document.getElementById("vb-proces");
   var gallery = document.getElementById("vb-galerija");
+  var cta = document.querySelector(".vbcta");
   function arrangeBrand() {
     if (!hero || !process || !gallery) return;
-    if (mobile.matches) hero.appendChild(process);
-    else gallery.parentNode.insertBefore(process, gallery);
+    if (mobile.matches) {
+      hero.appendChild(process);
+      if (cta) gallery.appendChild(cta);
+    } else {
+      gallery.parentNode.insertBefore(process, gallery);
+      if (cta) gallery.parentNode.insertBefore(cta, gallery.nextSibling);
+    }
   }
   arrangeBrand();
   if (mobile.addEventListener) mobile.addEventListener("change", arrangeBrand);
@@ -63,12 +69,52 @@
 
   var track = document.getElementById("vbgTrack");
   if (track) {
-    var step = function () { var f = track.querySelector("img"); return f ? f.getBoundingClientRect().width + 16 : 300; };
-    document.querySelector(".vbg__nav--prev").addEventListener("click", function () {
-      if (track.scrollLeft <= 2) track.scrollLeft = track.scrollWidth; else track.scrollBy({ left: -step() });
-    });
-    document.querySelector(".vbg__nav--next").addEventListener("click", function () {
-      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) track.scrollLeft = 0; else track.scrollBy({ left: step() });
-    });
+    var slides = Array.prototype.slice.call(track.querySelectorAll("img"));
+    var counter = document.getElementById("vbgCount");
+    var toggle = document.getElementById("vbgToggle");
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var paused = reduceMotion, visible = false, hovered = false, focused = false, timer = null;
+    function step() {
+      var first = slides[0], second = slides[1];
+      return first && second ? second.offsetLeft - first.offsetLeft : track.clientWidth;
+    }
+    function updateCount() {
+      if (counter) counter.textContent = Math.min(slides.length, Math.round(track.scrollLeft / Math.max(1,step())) + 1) + " / " + slides.length;
+    }
+    function move(direction) {
+      var end = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (direction > 0 && track.scrollLeft >= end - 3) track.scrollTo({left:0, behavior:reduceMotion?"auto":"smooth"});
+      else if (direction < 0 && track.scrollLeft <= 3) track.scrollTo({left:end, behavior:reduceMotion?"auto":"smooth"});
+      else track.scrollBy({left:direction * step(), behavior:reduceMotion?"auto":"smooth"});
+    }
+    function schedule() {
+      if (timer) clearInterval(timer);
+      timer = null;
+      if (!paused && visible && !hovered && !focused && !document.hidden) timer = setInterval(function () { move(1); }, 5000);
+    }
+    function pause(value) {
+      paused = value;
+      if (toggle) {
+        toggle.classList.toggle("is-paused", paused);
+        toggle.setAttribute("aria-label", paused ? "Pokrenite automatsku smenu fotografija" : "Pauzirajte automatsku smenu fotografija");
+      }
+      schedule();
+    }
+    document.querySelector(".vbg__nav--prev").addEventListener("click", function () { pause(true); move(-1); });
+    document.querySelector(".vbg__nav--next").addEventListener("click", function () { pause(true); move(1); });
+    if (toggle) toggle.addEventListener("click", function () { pause(!paused); });
+    track.addEventListener("scroll", updateCount, {passive:true});
+    track.addEventListener("touchstart", function () { pause(true); }, {passive:true});
+    var wrap = track.parentNode;
+    wrap.addEventListener("mouseenter", function () { hovered=true; schedule(); });
+    wrap.addEventListener("mouseleave", function () { hovered=false; schedule(); });
+    wrap.addEventListener("focusin", function () { focused=true; schedule(); });
+    wrap.addEventListener("focusout", function () { setTimeout(function(){ focused=wrap.contains(document.activeElement); schedule(); },0); });
+    document.addEventListener("visibilitychange", schedule);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) { visible=entries[0].isIntersecting; schedule(); }, {threshold:0.35}).observe(track);
+    } else { visible=true; }
+    updateCount();
+    pause(paused);
   }
 })();

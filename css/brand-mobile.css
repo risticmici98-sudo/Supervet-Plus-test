@@ -87,3 +87,42 @@
   .vbh #vb-proces .vbp__steps::before { left: 0; right: 0; }
   .vbh #vb-proces .vbp__steps:has(.vbp__step:last-child.is-active)::before { background: #2E9B4E; }
 }
+
+/* Telefon: fotografija niza, tekst po sirini, galerija i CTA zajedno. */
+.vbg__controls { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 10px; color: #3c4a40; font-size: 12px; }
+.vbg__toggle { border: 1px solid rgba(36,53,43,.25); background: transparent; border-radius: 50%; color: #24352B; width: 38px; height: 38px; display: grid; place-items: center; }
+.vbg__toggle svg { width: 16px; height: 16px; }
+.vbg__toggle .vbg__play, .vbg__toggle.is-paused .vbg__pause { display: none; }
+.vbg__toggle.is-paused .vbg__play { display: block; }
+@media (max-width: 767px) {
+  .vbh #vb-proces .vbp__sub { font-size: clamp(10px,2.5vw,11px); margin-bottom: 12px; max-width: 100%; }
+  .vbh #vb-proces .vbp__media { aspect-ratio: 16/10; margin-bottom: 16px; }
+  .vbh #vb-proces .vbp__media img { object-fit: cover; object-position: center 52%; }
+  .vbh #vb-proces .vbp__steps { display: flex; flex-direction: column; gap: 0; text-align: left; }
+  .vbh #vb-proces .vbp__steps::before { display: none; }
+  .vbh #vb-proces .vbp__step { text-align: left; padding: 0 0 10px 16px; }
+  .vbh #vb-proces .vbp__step:last-child { padding-bottom: 0; }
+  .vbh #vb-proces .vbp__step h3 { display: inline; font-size: 14px; line-height: 1.35; margin: 0; }
+  .vbh #vb-proces .vbp__step h3::after { content: " — "; }
+  .vbh #vb-proces .vbp__step p { display: inline; font-size: 11.5px; line-height: 1.4; }
+  .vbh #vb-proces .vbp__step::before { top: 5px; left: 4px; }
+  .vbh #vb-proces .vbp__steps.is-animating .vbp__step::after {
+    top: 10px; left: 4px; width: 1px; height: 100%; transform: scaleY(0); transform-origin: top;
+  }
+  .vbh #vb-proces .vbp__steps.is-animating .vbp__step.is-drawing::after { transform: scaleY(1); }
+  #vb-galerija {
+    min-height: var(--mobile-screen); height: auto; max-height: none; padding: 0;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  @supports (height: 100lvh) { #vb-galerija { min-height: calc(100lvh - var(--header-h) + 1px); } }
+  #vb-galerija .vbg__inner { flex: 1 0 auto; width: 100%; padding: 28px 0; display: flex; flex-direction: column; justify-content: center; }
+  #vb-galerija .vbg__title { width: var(--mobile-photo-width); margin: 0 auto 20px; font-size: clamp(23px,6vw,30px); text-wrap: balance; }
+  #vb-galerija .vbg__wrap { width: var(--mobile-photo-width); max-width: 100%; margin: 0 auto; padding: 0; }
+  #vb-galerija .vbg__track { grid-auto-columns: 100%; gap: 12px; }
+  #vb-galerija .vbg__track img { width: 100%; aspect-ratio: 4/3; object-fit: contain; }
+  #vb-galerija .vbg__nav { display: grid; z-index: 2; width: 42px; height: 42px; background: rgba(255,255,255,.94); box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+  #vb-galerija .vbg__nav--prev { left: 8px; }
+  #vb-galerija .vbg__nav--next { right: 8px; }
+  #vb-galerija .vbcta { width: 100%; flex: none; min-height: 0; height: auto; padding: 28px 0; }
+  #vb-galerija .vbcta__title { max-width: var(--mobile-photo-width); margin: 0 auto 18px; font-size: clamp(23px,6vw,30px); text-wrap: balance; }
+}
