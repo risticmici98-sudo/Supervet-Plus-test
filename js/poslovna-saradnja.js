@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function arrangeSections() {
     if (!stepsSection || !modelsSection || !ctaSection) return;
     if (mobileQuery.matches) {
-      modelsSection.parentNode.insertBefore(stepsSection, modelsSection);
+      if (hero) hero.appendChild(stepsSection);
       if (modelsHead && firstModel) firstModel.insertBefore(modelsHead, firstModel.firstChild);
     } else {
       ctaSection.parentNode.insertBefore(stepsSection, ctaSection);
