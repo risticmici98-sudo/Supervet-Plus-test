@@ -130,6 +130,7 @@
   #psHero .ps-step__line { left: 5px; right: 5px; top: 0; bottom: auto; width: auto; height: 1px; transform: none; }
   #psHero .ps-step__line-fill { transform: scaleX(0); transform-origin: left; }
   #psHero .ps-step.is-drawing .ps-step__line-fill { transform: scaleX(1); }
+  #psHero .ps-step:last-child .ps-step__track { width: 0; }
   #psHero .ps-step:last-child .ps-step__line { display: none; }
   #psHero .ps-step__title { font-size: clamp(13px,3.5vw,16px); margin: 0 0 4px; }
   #psHero .ps-step__desc { font-size: clamp(10px,2.5vw,11.5px); line-height: 1.35; overflow-wrap: anywhere; }

@@ -1614,7 +1614,7 @@ body.menu-open { overflow: hidden; }
 }
 
 /* ---- 4. Završna kontakt sekcija ---- */
-.ps-cta { background: #D5DFD4; }
+.ps-cta { background: #F5F1E8; }
 .ps-cta__inner { max-width: 640px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
 .ps-cta__title { margin: 0 0 14px; }
 .ps-cta__sub { margin: 0 0 30px; }
@@ -2732,4 +2732,17 @@ body.modal-open { overflow: hidden; }
   }
   .ps-combo-steps .ps-steps__title { font-size: 1.1rem; margin: 0 0 14px; }
   .ps-combo-steps .ps-steps__row { gap: 20px; }
+}
+
+/* Telefon: sprečiti bočno pomeranje cele stranice; galerije ostaju funkcionalne. */
+@media (max-width: 767px) {
+  html, body { max-width: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
+  html { touch-action: pan-y pinch-zoom; }
+  @supports (overflow-x: clip) {
+    body { overflow-x: clip; }
+  }
+  .vbg__track, .filters, .catband__row, .pp-cats__list {
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y pinch-zoom;
+  }
 }
