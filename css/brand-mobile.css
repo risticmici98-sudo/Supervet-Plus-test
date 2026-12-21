@@ -64,3 +64,26 @@
   .vbh__btns { width: var(--mobile-photo-width); max-width: 100%; gap: 9px; }
   .vbh__inner .vbh__btns .sv-btn { width: 100%; min-height: 44px; font-size: 12px; padding: 8px 6px; }
 }
+
+/* Telefon: naslov, podnaslov, fotografija, zatim proces — sve iste spoljne ivice. */
+@media (max-width: 767px) {
+  .vbh { padding-bottom: 18px; min-height: var(--mobile-screen); }
+  @supports (height: 100lvh) {
+    .vbh { min-height: calc(100lvh - var(--header-h) + 1px); }
+  }
+  .vbh #vb-proces .vbp__inner {
+    grid-template-columns: minmax(0,1fr); gap: 0;
+    align-content: center;
+  }
+  .vbh #vb-proces .vbp__text { display: contents; }
+  .vbh #vb-proces .vbp__title { order: 0; margin: 0 0 6px; }
+  .vbh #vb-proces .vbp__sub { order: 1; margin: 0 0 12px; }
+  .vbh #vb-proces .vbp__media {
+    order: 2; width: 100%; aspect-ratio: 4/3; max-height: none; min-height: 0;
+    margin: 0 0 14px; border-radius: 12px;
+  }
+  .vbh #vb-proces .vbp__media img { object-fit: contain; }
+  .vbh #vb-proces .vbp__steps { order: 3; width: 100%; }
+  .vbh #vb-proces .vbp__steps::before { left: 0; right: 0; }
+  .vbh #vb-proces .vbp__steps:has(.vbp__step:last-child.is-active)::before { background: #2E9B4E; }
+}
