@@ -25,8 +25,9 @@
   /* preload */ Array.prototype.forEach.call(items, function (b) { var i = new Image(); i.src = b.getAttribute("data-img"); });
   Array.prototype.forEach.call(items, function (btn) {
     btn.addEventListener("click", function () {
-      Array.prototype.forEach.call(items, function (b) { b.classList.remove("is-active"); });
+      Array.prototype.forEach.call(items, function (b) { b.classList.remove("is-active"); b.setAttribute("aria-pressed", "false"); });
       btn.classList.add("is-active");
+      btn.setAttribute("aria-pressed", "true");
       label.textContent = btn.getAttribute("data-label");
       var cc = document.getElementById("vbcCtaCat"); if (cc) cc.textContent = btn.querySelector("span").textContent;
       var src = btn.getAttribute("data-img");

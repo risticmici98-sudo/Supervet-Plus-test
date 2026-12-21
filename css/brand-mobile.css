@@ -126,3 +126,28 @@
   #vb-galerija .vbcta { width: 100%; flex: none; min-height: 0; height: auto; padding: 28px 0; }
   #vb-galerija .vbcta__title { max-width: var(--mobile-photo-width); margin: 0 auto 18px; font-size: clamp(23px,6vw,30px); text-wrap: balance; }
 }
+
+/* Izbor kategorije na telefonu — kartice umesto strelica ka desno. */
+.vbc__hint { display: none; }
+@media (max-width: 767px) {
+  .vbc__title { text-align: center; font-size: clamp(24px,6.2vw,30px); margin: 0 0 8px; text-wrap: balance; }
+  .vbc__hint { display: block; text-align: center; font-size: 12px; line-height: 1.4; margin: 0 0 14px; color: #3c4a40; }
+  .vbc__list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .vbc__list li { min-width: 0; }
+  .vbc__list li:last-child { grid-column: 1/-1; width: calc((100% - 8px)/2); justify-self: center; }
+  .vbc__item, .vbc__item.is-active {
+    min-height: 44px; height: 100%; padding: 8px 7px; gap: 7px;
+    justify-content: flex-start; border: 1px solid rgba(36,53,43,.18);
+    border-radius: 10px; background: #fff; font-size: clamp(11px,3vw,13px);
+    line-height: 1.2; text-align: left; white-space: normal;
+  }
+  .vbc__item .vbc__arrow { display: none; }
+  .vbc__item::before {
+    content: ""; flex: 0 0 13px; width: 13px; height: 13px; border-radius: 50%;
+    border: 1.5px solid #8b9b8f; background: transparent;
+  }
+  .vbc__item.is-active { background: #E2F0E2; border-color: #2E9B4E; color: #1E6B38; }
+  .vbc__item.is-active::before { border-color: #2E9B4E; background: #2E9B4E; box-shadow: inset 0 0 0 2px #E2F0E2; }
+  .vbc__cta { text-align: center; margin-top: 18px; }
+  .vbc__cta p { font-size: 12px; margin-bottom: 9px; }
+}

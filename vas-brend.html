@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/style.css?v=20261221ps6" />
   <noscript><style>.reveal, [data-reveal] { opacity: 1 !important; transform: none !important; }</style></noscript>
   <link rel="stylesheet" href="css/mobile-buttons.css?v=20261221buttons2" media="(max-width: 767px)" />
-  <link rel="stylesheet" href="css/brand-mobile.css?v=20261221vb10" />
+  <link rel="stylesheet" href="css/brand-mobile.css?v=20261221vb11" />
   <style>@media (min-width: 768px) { .vbh .vbh__pill { display: flex; width: fit-content; margin: 0 auto 16px; } }</style>
 </head>
 <body>
@@ -77,18 +77,19 @@
       <div class="vbc__inner">
         <div class="vbc__side">
           <h2 class="vbc__title sec-title" data-reveal>Šta želite da proizvedete?</h2>
-          <ul class="vbc__list" role="tablist">
-            <li><button type="button" class="vbc__item is-active" data-label="NEGA I LEPOTA" data-img="assets/images/vas-brend/vb-nega.webp"><span>Nega i lepota</span><svg class="vbc__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
-            <li><button type="button" class="vbc__item" data-label="PRIRODNA ZAŠTITA" data-img="assets/images/vas-brend/vb-zastita.webp"><span>Prirodna zaštita</span><svg class="vbc__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
-            <li><button type="button" class="vbc__item" data-label="HIGIJENA DOMA" data-img="assets/images/vas-brend/vb-higijena.webp"><span>Higijena doma</span><svg class="vbc__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
-            <li><button type="button" class="vbc__item" data-label="POSLASTICE" data-img="assets/images/vas-brend/vb-poslastice.webp"><span>Poslastice</span><svg class="vbc__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
-            <li><button type="button" class="vbc__item" data-label="GROOMING ZA SALONE" data-img="assets/images/vas-brend/vb-grooming.webp"><span>Grooming za salone</span><svg class="vbc__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+          <p class="vbc__hint">Izaberite kategoriju za prikaz ambalaže na fotografiji ispod.</p>
+          <ul class="vbc__list" aria-label="Kategorije proizvoda">
+            <li><button type="button" class="vbc__item is-active" aria-pressed="true" data-label="NEGA I LEPOTA" data-img="assets/images/vas-brend/vb-nega.webp"><span>Nega i lepota</span><svg class="vbc__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+            <li><button type="button" class="vbc__item" aria-pressed="false" data-label="PRIRODNA ZAŠTITA" data-img="assets/images/vas-brend/vb-zastita.webp"><span>Prirodna zaštita</span><svg class="vbc__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+            <li><button type="button" class="vbc__item" aria-pressed="false" data-label="HIGIJENA DOMA" data-img="assets/images/vas-brend/vb-higijena.webp"><span>Higijena doma</span><svg class="vbc__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+            <li><button type="button" class="vbc__item" aria-pressed="false" data-label="POSLASTICE" data-img="assets/images/vas-brend/vb-poslastice.webp"><span>Poslastice</span><svg class="vbc__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+            <li><button type="button" class="vbc__item" aria-pressed="false" data-label="GROOMING ZA SALONE" data-img="assets/images/vas-brend/vb-grooming.webp"><span>Grooming za salone</span><svg class="vbc__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
           </ul>
           <div class="vbc__cta"><p>Želite proizvod iz ove kategorije?</p><a class="sv-btn sv-btn--primary" id="vbcCta" href="index.html?tip=business&amp;tema=Va%C5%A1%20brend#kontakt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Pošaljite upit za <span id="vbcCtaCat">Nega i lepota</span></span></a></div>
         </div>
         <div class="vbc__media">
           <img id="vbcImg" src="assets/images/vas-brend/vb-nega.webp" alt="Proizvodi sa etiketom Vaš brend" width="1600" height="1200" />
-          <span class="vbc__label" id="vbcLabel">NEGA I LEPOTA</span>
+          <span class="vbc__label" id="vbcLabel" aria-live="polite">NEGA I LEPOTA</span>
         </div>
       </div>
     </section>
@@ -186,6 +187,6 @@
   <script src="js/i18n.js?v=20261220merge1"></script>
   <script src="js/products.js?v=20261220merge10"></script>
   <script src="js/main.js?v=20261220merge1"></script>
-  <script src="js/vas-brend.js?v=20261221vb4"></script>
+  <script src="js/vas-brend.js?v=20261221vb11"></script>
 </body>
 </html>
