@@ -1,0 +1,36 @@
+/* Keep the close control in the same place when the drawer is open,
+   even after scrolling and on browsers where body overflow affects sticky headers. */
+@media (max-width: 1099px) {
+  body.menu-open { padding-top: var(--header-h, 78px); }
+  body.menu-open .site-header {
+    position: fixed; top: 0; left: 0; right: 0; width: 100%;
+    z-index: 250; isolation: isolate;
+    background: #faf8f3; -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  body.menu-open .site-header.is-sage { background: #e8f0e9; }
+  .site-header .hamburger {
+    position: relative; z-index: 110; flex-shrink: 0;
+    touch-action: manipulation;
+  }
+  .site-header .hamburger.is-open {
+    display: flex; visibility: visible; opacity: 1;
+    background: #fff; color: #0d1f15;
+  }
+  .site-header .hamburger span { flex: none; pointer-events: none; }
+  .site-header .hamburger.is-open span {
+    position: absolute; left: 50%; top: 50%;
+    width: 20px; height: 2px; background: #0d1f15;
+    transform-origin: center; transition: none;
+  }
+  .site-header .hamburger.is-open span:nth-child(1) {
+    opacity: 1; transform: translate(-50%, -50%) rotate(45deg);
+  }
+  .site-header .hamburger.is-open span:nth-child(2) { opacity: 0; }
+  .site-header .hamburger.is-open span:nth-child(3) {
+    opacity: 1; transform: translate(-50%, -50%) rotate(-45deg);
+  }
+  body.menu-open .site-header .nav.is-open {
+    top: var(--header-h, 78px); bottom: 0;
+    overscroll-behavior: contain;
+  }
+}
