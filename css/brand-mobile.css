@@ -27,3 +27,40 @@
   .vbh #vb-proces .vbp__inner { gap: 8px; }
   .vbh #vb-proces .vbp__sub { margin-bottom: 10px; }
 }
+
+/* Linija i tačkice: vertikalno na računaru/tabletu, horizontalno na telefonu. */
+.vbp__step { cursor: default; }
+.vbp__step h3, .vbp__step.is-active h3 { color: #1E6B38; }
+.vbp__step p { color: #3c4a40; }
+.vbp__step h3, .vbp__step p { transition: opacity .22s ease, transform .22s ease; }
+.vbp__steps.is-animating .vbp__step:not(.is-active) h3,
+.vbp__steps.is-animating .vbp__step:not(.is-active) p { opacity: 0; transform: translateY(4px); }
+.vbp__steps.is-animating .vbp__step::after {
+  content: ""; position: absolute; left: 6px; top: 12px; height: calc(100% - 1px);
+  width: 1px; background: #2E9B4E; transform: scaleY(0); transform-origin: top;
+  transition: transform .9s linear; pointer-events: none;
+}
+.vbp__steps.is-animating .vbp__step.is-drawing::after { transform: scaleY(1); }
+.vbp__steps.is-animating .vbp__step:last-child::after { display: none; }
+.vbp__step::before { z-index: 1; }
+@media (max-width: 767px) {
+  .vbh #vb-proces .vbp__step h3 { color: #1E6B38; }
+  .vbh #vb-proces .vbp__steps::before { background: rgba(13,31,21,.18); }
+  .vbh #vb-proces .vbp__step::before { background: #F5F1E8; border-color: #B8BDB3; }
+  .vbh #vb-proces .vbp__step.is-active::before { background: #2E9B4E; border-color: #2E9B4E; }
+  .vbh #vb-proces .vbp__steps.is-animating .vbp__step::after {
+    top: 5px; left: 50%; height: 1px; width: 100%; transform: scaleX(0); transform-origin: left;
+  }
+  .vbh #vb-proces .vbp__steps.is-animating .vbp__step.is-drawing::after { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vbp__step h3, .vbp__step p { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* Dva glavna poziva na akciju u istoj ravni. */
+.vbh__btns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; width: min(100%, 360px); margin: 0 auto; }
+.vbh__btns .sv-btn { min-width: 0; width: 100%; justify-content: center; padding-inline: 10px; white-space: normal; }
+@media (max-width: 767px) {
+  .vbh__btns { width: var(--mobile-photo-width); max-width: 100%; gap: 9px; }
+  .vbh__inner .vbh__btns .sv-btn { width: 100%; min-height: 44px; font-size: 12px; padding: 8px 6px; }
+}

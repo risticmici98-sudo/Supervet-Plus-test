@@ -30,20 +30,36 @@
     });
   });
 
-  var steps = document.querySelectorAll(".vbp__step");
-  var cur = 0, timer = null;
-  function setStep(i) {
-    Array.prototype.forEach.call(steps, function (s, k) { s.classList.toggle("is-active", k === i); });
-    cur = i;
+  var stepsRow = document.getElementById("vbpSteps");
+  if (stepsRow) {
+    var steps = Array.prototype.slice.call(stepsRow.querySelectorAll(".vbp__step"));
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function showSteps() {
+      steps.forEach(function (s) { s.classList.add("is-active", "is-drawing"); });
+    }
+    function animateSteps() {
+      steps.forEach(function (s, index) {
+        setTimeout(function () {
+          s.classList.add("is-active");
+          if (index < steps.length - 1) s.classList.add("is-drawing");
+        }, index * 900);
+      });
+    }
+    if (reduced || !("IntersectionObserver" in window)) showSteps();
+    else {
+      stepsRow.classList.add("is-animating");
+      steps.forEach(function (s) { s.classList.remove("is-active", "is-drawing"); });
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            animateSteps();
+            observer.unobserve(stepsRow);
+          }
+        });
+      }, { threshold: 0.25 });
+      observer.observe(stepsRow);
+    }
   }
-  function start() { stop(); timer = setInterval(function () { setStep((cur + 1) % steps.length); }, 3500); }
-  function stop() { if (timer) clearInterval(timer); timer = null; }
-  Array.prototype.forEach.call(steps, function (s, k) {
-    s.addEventListener("mouseenter", function () { stop(); setStep(k); });
-    s.addEventListener("mouseleave", start);
-    s.addEventListener("click", function () { setStep(k); });
-  });
-  if (steps.length) start();
 
   var track = document.getElementById("vbgTrack");
   if (track) {
