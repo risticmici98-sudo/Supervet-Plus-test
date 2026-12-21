@@ -43,3 +43,29 @@
     width: 100%; min-width: 0; min-height: 44px; padding: 9px 6px; font-size: 12px; justify-content: center;
   }
 }
+
+/* Uvod posebnih stranica na telefonu prati raspored kataloga proizvoda. */
+@media (max-width: 767px) {
+  .ps-hero { justify-content: flex-start; }
+  .ps-hero__inner {
+    flex: 1 0 auto; padding: 14px 16px 18px; gap: 16px;
+    justify-content: flex-start;
+  }
+  .ps-hero__text { flex: none; }
+  .ps-hero .biz__eyebrow, .vbh .vbh__pill {
+    display: flex; width: fit-content; max-width: 100%; align-self: flex-start;
+    margin: 0 auto 9px 0;
+  }
+  .ps-hero__title, .vbh__title {
+    font-size: clamp(21px, 6.1vw, 28px); line-height: 1.15;
+    margin: 0 0 9px; text-align: center;
+  }
+  .ps-hero__sub, .vbh__sub {
+    font-size: clamp(10px, 2.72vw, 12px); line-height: 1.5;
+    text-align: center; text-wrap: balance; max-width: var(--mobile-photo-width);
+    margin: 0 auto 14px;
+  }
+  .ps-hero__media { flex: 1 0 auto; align-items: center; }
+  .vbh { padding: 14px 0 0; justify-content: flex-start; }
+  .vbh__inner { width: 100%; max-width: 100%; padding: 0 16px 18px; margin: 0; }
+}
