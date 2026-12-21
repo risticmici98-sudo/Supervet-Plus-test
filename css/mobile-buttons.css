@@ -1,0 +1,45 @@
+/* Zajednicke mobilne ivice fotografija i CTA; desktop i tablet ostaju isti. */
+@media (max-width: 767px) {
+  body { --mobile-photo-width: min(calc(100vw - 68px), 480px); }
+  main .sv-btn, main .svc-tab, .pmodal__btns .sv-btn {
+    box-sizing: border-box; min-width: 0; max-width: 100%;
+    white-space: normal; overflow-wrap: anywhere; text-align: center;
+  }
+  main .sv-btn svg, .pmodal__btns .sv-btn svg { flex-shrink: 0; }
+  /* Pocetna: isti levi i desni rub kao fotografija. */
+  .hero__btns, .hero__coop, .products-teaser__btns, .biz__btns,
+  .vb__text--mobile .vb__btns, .biz .biz__bar {
+    width: var(--mobile-photo-width); max-width: 100%; margin-inline: auto;
+  }
+  .hero__coop-cards { width: 100%; max-width: 100%; }
+  .hero__btns .sv-btn, .products-teaser__btns .sv-btn, .biz__btns .sv-btn,
+  .vb__text--mobile .vb__btns .sv-btn { width: 100%; min-width: 0; }
+  .biz__bar-btn { max-width: 100%; }
+  .vg__btn { max-width: 100%; }
+  .kontakt__submit { width: 100%; max-width: 100%; }
+  /* Poslovna saradnja: postojeće fotografije kao referenca. */
+  .ps-hero__btns, .ps-cta__btns { width: var(--mobile-photo-width); max-width: 100%; margin-inline: auto; }
+  .ps-model__btn { width: 100%; max-width: 100%; }
+  /* Vas brend: foto i poziv na akciju dele istu sirinu. */
+  .vbh::after { width: var(--mobile-photo-width); margin-inline: auto; }
+  .vbh__inner .sv-btn { width: var(--mobile-photo-width); max-width: 100%; margin-inline: auto; }
+  .vbc__inner, .vbp__inner { width: var(--mobile-photo-width); max-width: 100%; padding-inline: 0; margin-inline: auto; }
+  .vbc__cta, .vbc__cta .sv-btn, .vbc__media, .vbp__media { width: 100%; max-width: 100%; }
+  .vbcta__btns, .svc-cta, .svc-tabs {
+    width: var(--mobile-photo-width); max-width: 100%; margin-inline: auto;
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px;
+  }
+  .vbcta__btns .sv-btn, .svc-cta .sv-btn, .svc-tabs .svc-tab {
+    width: 100%; min-width: 0; min-height: 44px; padding: 10px 6px; font-size: 12px; justify-content: center;
+  }
+  .svc-grid--photo { width: var(--mobile-photo-width); max-width: 100%; margin-inline: auto; }
+  /* Katalog: dugmad ne izlaze iz pojedinacnih kartica ili detalja. */
+  .pcard__body { min-width: 0; }
+  .pcard__ask { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .b2b__btns, .pmodal__btns {
+    width: 100%; max-width: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px;
+  }
+  .b2b__btns .sv-btn, .pmodal__btns .sv-btn {
+    width: 100%; min-width: 0; min-height: 44px; padding: 9px 6px; font-size: 12px; justify-content: center;
+  }
+}
